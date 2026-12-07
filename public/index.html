@@ -254,6 +254,33 @@ table.runs tr[data-r]:hover,table.runs tr[aria-selected=true]{background:#2A3757
 .drawer .timeline{padding-left:0}
 .av.big{flex:0 0 52px;height:52px;border-radius:26px;line-height:52px;font-size:24px}
 @media (max-width:1100px){.cgrid{grid-template-columns:1fr}}
+
+.wrap{display:block!important;max-width:1180px}
+.codebox{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#E6EAF0}
+.codebox input{width:150px;background:#fff}
+.modes{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;margin-bottom:6px}
+.mode{flex:1 1 220px;text-align:left;border:1.5px solid var(--navy);background:var(--off);color:var(--navy);border-radius:10px;padding:10px 14px;min-height:58px}
+.mode b{display:block;font-family:'Space Grotesk',Inter,sans-serif;font-size:17px}
+.mode span{font-size:12.5px;color:var(--ink2)}
+.mode[aria-selected=true]{background:var(--navy);color:#fff}
+.mode[aria-selected=true] span{color:#D5DBE6}
+.more{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 16px;font-size:12.5px;color:var(--ink2)}
+.more button{border:0;background:none;color:var(--dteal);font-weight:700;font-size:13px;padding:6px 8px;border-radius:6px;min-height:32px}
+.more button[aria-selected=true]{background:var(--tint);color:var(--navy)}
+.runon{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13.5px;margin:0 0 12px}
+.pstep{border:1px solid var(--line);border-left:5px solid var(--line);border-radius:10px;background:#fff;margin-bottom:8px}
+.pstep[open]{border-left-color:var(--gold)}
+.pstep.done{border-left-color:var(--teal)}
+.pstep>summary{list-style:none;display:flex;gap:14px;align-items:center;padding:12px 16px;cursor:pointer}
+.pstep>summary::-webkit-details-marker{display:none}
+.pstep>summary h3{margin:0;font-size:18px}
+.pstep>summary p{margin:1px 0 0;font-size:13.5px;color:var(--ink2)}
+.pstep>summary .chip{margin-left:auto}
+.pstep .body{padding:4px 16px 16px 62px;display:flex;flex-direction:column;gap:8px}
+.pstep .body .code{margin:4px 0 0}
+.row-seg{flex-direction:row!important;flex-wrap:wrap}
+.reqgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
+@media (max-width:800px){.reqgrid{grid-template-columns:1fr}.pstep .body{padding-left:16px}}
 </style>
 </head>
 <body>
@@ -262,45 +289,25 @@ table.runs tr[data-r]:hover,table.runs tr[aria-selected=true]{background:#2A3757
     <div class="sub">AI-Powered Procurement</div>
     <h1>Procurement Agent Command Center</h1>
   </div>
-  <div class="tagline">AI does the legwork. <span>You make the call.</span></div>
+  <label class="codebox" for="code">Access code <input type="password" id="code" autocomplete="off"></label>
 </header>
 <div class="notice"><strong>Use an example or general, shareable information.</strong> Keep confidential pricing, personal data and restricted documents in your own files. This page saves nothing you type.</div>
 
 <div class="wrap">
-  <aside class="panel" aria-label="Sourcing Profile">
-    <div class="bar">Your Sourcing Profile</div>
-    <p class="hint">Your pre-work. Everything on this page is built from these answers.</p>
-    <div class="seg" id="profileSwitch" role="group" aria-label="Choose a profile"></div>
-    <p class="hint" id="profileNote"></p>
-    <div id="fields"></div>
-    <label for="code" style="margin-top:14px">Access code</label>
-    <input type="password" id="code" autocomplete="off">
-    <p class="hint" style="margin-top:4px">Your facilitator will share the code.</p>
-    <button class="btn primary" id="saveWork" style="width:100%;margin-top:12px">Save my work to Excel</button>
-    <p class="hint" style="margin-top:4px">One workbook with everything you ran on this page.</p>
-  </aside>
-
   <main>
-    <div class="guide" aria-label="Guided workshop">
-      <span class="gtitle" id="guideTitle"></span><span class="gnote" id="guideNote"></span>
-      <button class="btn small" id="guideBack">Back</button><button class="btn small primary" id="guideNext">Next</button>
-      <button class="btn small" id="present" aria-pressed="false">Presentation view</button>
-    </div>
-    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="modes" role="tablist" id="tabs" aria-label="Ways to run the process"></div>
+    <div class="more" role="tablist" id="moreTabs" aria-label="More"></div>
 
-    <!-- RUNG 1 -->
-    <section id="v_prompt" role="tabpanel">
-      <p class="lead"><strong>A prompt is one request, answered once.</strong> Pick a job. The prompt is already filled in with your Sourcing Profile, shown in gold.</p>
-      <div class="pills" id="promptPills"></div>
-      <div class="tags" id="promptTags"></div>
-      <div class="row"><button class="btn primary" id="promptRun">Run this prompt</button><button class="btn" id="promptCopy">Copy this prompt</button><span class="chip" id="promptChip" hidden></span></div>
-      <div class="code" id="promptText" tabindex="0"></div>
-      <div class="result out" id="promptOut" aria-live="polite"></div>
+    <!-- STEP BY STEP -->
+    <section id="v_steps" role="tabpanel">
+      <p class="lead"><strong>You own AI. Don't let AI own you.</strong> The process comes first. Open a step, run it and read the result. One step on its own is a prompt. The six steps in order, each one building on the last, are a workflow.</p>
+      <div id="steps"></div>
     </section>
 
     <!-- RUNG 2 -->
     <section id="v_sched" role="tabpanel" hidden>
-      <p class="lead"><strong>A scheduled task is a prompt that runs on a timer.</strong> You write it once. It reports back every week and tells you what changed since the last run.</p>
+      <p class="lead"><strong>A scheduled task runs the same work on a timer.</strong> You write it once. It reports back every week and tells you what changed since the last run.</p>
+      <p class="runon">Running on <strong class="runOnName"></strong><button class="btn small editReq">Edit requirements</button></p>
       <div class="panel">
         <div class="row">
           <div><label for="schedDay">Day</label><select id="schedDay"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option></select></div>
@@ -315,16 +322,10 @@ table.runs tr[data-r]:hover,table.runs tr[aria-selected=true]{background:#2A3757
       <div id="schedRuns"></div>
     </section>
 
-    <!-- RUNG 3 -->
-    <section id="v_flow" role="tabpanel" hidden>
-      <p class="lead"><strong>A workflow is the same prompts in a fixed order.</strong> Each step receives the work of the steps before it. You press the button for each step.</p>
-      <div class="row" style="margin-bottom:12px"><button class="btn primary" id="flowNext">Run step 1</button><button class="btn" id="flowAll">Run all four steps</button><button class="btn" id="flowReset">Start over</button></div>
-      <div id="flowSteps"></div>
-    </section>
-
     <!-- RUNG 4 -->
     <section id="v_agents" role="tabpanel" hidden>
-      <p class="lead"><strong>Agents run the workflow for you.</strong> Each one has instructions, follows the same rules and reports what it did. They hand off to each other and stop for your decision.</p>
+      <p class="lead"><strong>Agents run the same six steps for you.</strong> Each agent owns one step, hands its work to the next and stops at the checkpoint for your decision.</p>
+      <p class="runon">Running on <strong class="runOnName"></strong><button class="btn small editReq">Edit requirements</button></p>
       <div class="ccx">
         <header class="cc-top">
           <div><div class="eyebrow">Ink &amp; Prosper · Procurement</div><h2 class="cc-h1">Agent Command Center</h2></div>
@@ -394,16 +395,6 @@ table.runs tr[data-r]:hover,table.runs tr[aria-selected=true]{background:#2A3757
       </div>
     </section>
 
-    <section id="v_incl" role="tabpanel" hidden>
-      <p class="lead"><strong>Finding a small business is the first step of five.</strong> A supplier is discovered, then found eligible, invited, submits a proposal and may be awarded. AI helps you see where capable suppliers fall out and why.</p>
-      <div class="panel"><div class="bar">Run the barrier review on your profile</div>
-        <div class="tags" id="inclTags"></div>
-        <div class="row"><button class="btn primary" id="inclRun">Review my requirements for barriers</button><span class="chip" id="inclChip" hidden></span></div>
-        <div class="result out" id="inclOut" aria-live="polite"></div>
-      </div>
-      <p class="hint" style="margin-top:12px">A worked barrier assessment, the participation funnel and the two supplier tiers are in your toolkit workbook, on the Small business sheet.</p>
-    </section>
-
     <!-- STUDIO -->
     <section id="v_studio" role="tabpanel" hidden>
       <p class="lead"><strong>This is how each agent is built.</strong> Your answers are shown in gold inside its instructions. Change your profile on the left and watch the instructions change.</p>
@@ -435,9 +426,9 @@ table.runs tr[data-r]:hover,table.runs tr[aria-selected=true]{background:#2A3757
     </section>
     <!-- TOOLKIT -->
     <section id="v_kit" role="tabpanel" hidden>
-      <p class="lead"><strong>Everything here is yours to keep.</strong> The workbook is formatted and filled in with your profile: prompts, agent instructions, a scorecard with formulas, the risk register, tests and a 30-day plan. Each item works in any AI tool your organization approves.</p>
+      <p class="lead"><strong>Every prompt and instruction, filled in with your requirements.</strong> Copy any one of them into ChatGPT, Copilot, Claude or Gemini.</p>
       <div class="panel">
-        <div class="row" style="margin-bottom:6px"><button class="btn primary" id="kitBook">Download the toolkit workbook (Excel)</button><button class="btn" id="kitAll">Download as a text file</button><button class="btn" id="kitCopyAll">Copy everything</button></div>
+        <div class="row" style="margin-bottom:6px"><button class="btn" id="kitAll">Download as a text file</button><button class="btn" id="kitCopyAll">Copy everything</button></div>
         <div id="kitList"></div>
       </div>
     </section>
@@ -505,13 +496,35 @@ async function copy(text, msg) {
 }
 const now = () => new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" });
 
+// ---------- the six process steps ----------
+const STEPS = [
+  { id: "req", title: "Set the requirements", help: "AI checks your requirements for gaps and turns them into a sourcing brief.", run: "Check my requirements", keep: "Sourcing brief", agent: "brief" },
+  { id: "find", title: "Discover suppliers", help: "AI researches sources and builds a longlist, with a source for every supplier.", run: "Find suppliers", keep: "Vendors sourced", prompt: "A" },
+  { id: "eval", title: "Evaluate suppliers", help: "AI screens each supplier against your qualification rules, then compares them on your criteria.", run: "Screen and compare", keep: "Evaluation", prompt: "B" },
+  { id: "incl", title: "Open the door to small business", help: "AI flags requirements that shut capable small firms out and proposes alternatives for review.", run: "Review for barriers", keep: "Barrier review", prompt: "D" },
+  { id: "doc", title: "Analyze the document", help: "AI reviews your statement of work or contract from the buyer, supplier and risk points of view.", run: "Review the document", keep: "Document findings", prompt: "C" },
+  { id: "call", title: "You make the call", help: "You approve the work or run a step again. AI writes the decision report only after you approve." },
+];
+$("steps").innerHTML = STEPS.map((st, i) => `<details class="pstep" id="st_${st.id}" name="pstep" ${i ? "" : "open"}>
+  <summary><div class="num">${i + 1}</div><div><h3>${st.title}</h3><p>${st.help}</p></div><span class="chip" id="sc_${st.id}">${st.run ? "Not run yet" : "Waiting on you"}</span></summary>
+  <div class="body">${st.id === "req" ? `
+    <div class="lbl" style="margin-top:0">Start from</div><div class="seg row-seg" id="profileSwitch" role="group" aria-label="Choose an example or your own requirements"></div><p class="hint" id="profileNote"></p>
+    <div id="fields" class="reqgrid"></div>` : ""}${st.run ? `
+    <div class="row"><button class="btn primary" data-run="${st.id}">${st.run}</button><button class="btn small" data-copy="${st.id}">Copy this prompt</button><button class="btn small" data-next="${st.id}" hidden>Next step</button></div>
+    <details class="fold"><summary>See the prompt</summary><div class="code" id="sp_${st.id}" tabindex="0"></div></details>
+    <details class="fold" id="sd_${st.id}" hidden><summary>See the result</summary><div class="out" id="so_${st.id}" aria-live="polite"></div></details>` : `
+    <div class="row"><button class="btn gold" id="stepApprove">Approve and write the decision report</button><button class="btn" id="saveWork">Save my results to Excel</button></div>
+    <p class="hint" id="callHint">Run at least one step first. To redo a step, open it and run it again.</p>
+    <div class="out" id="so_call" aria-live="polite"></div>`}
+  </div></details>`).join("");
+
 // ---------- profile ----------
 let activeProfile = "hvac";
-$("fields").innerHTML = FIELDS.map((f, i) => f.id !== "document" ? `<label for="f_${f.id}">${i + 1}. ${f.label}</label><p class="hint">${f.hint}</p><textarea id="f_${f.id}"></textarea>`
-  : `<div class="lbl">${i + 1}. ${f.label}</div><p class="hint">Upload a contract, statement of work or RFP. PDF, Word or text.</p>
+$("fields").innerHTML = FIELDS.map((f, i) => f.id !== "document" ? `<div><label for="f_${f.id}">${f.label}</label><p class="hint">${f.hint}</p><textarea id="f_${f.id}"></textarea></div>`
+  : `<div><div class="lbl">${f.label}</div><p class="hint">Upload a contract, statement of work or RFP. PDF, Word or text.</p>
     <div class="drop" id="drop"><button class="btn primary small" id="docPick" type="button">Upload a document</button><span>or drop the file here</span><input type="file" id="docFile" accept=".pdf,.docx,.txt,.md" hidden></div>
     <p id="docStatus" role="status"></p>
-    <details class="fold"><summary>See or edit the document text</summary><label for="f_document" style="margin-top:4px">Document text</label><textarea id="f_document" style="min-height:160px"></textarea></details>`).join("");
+    <details class="fold"><summary>See or edit the document text</summary><label for="f_document" style="margin-top:4px">Document text</label><textarea id="f_document" style="min-height:160px"></textarea></details></div>`).join("");
 // ---------- document upload (read in the browser) ----------
 const DOC_MAX = 60000;
 const loadScript = (src) => new Promise((ok, no) => { const el = document.createElement("script"); el.src = src; el.onload = ok; el.onerror = () => no(new Error("The Word reader did not load. Refresh the page and try again.")); document.head.appendChild(el); });
@@ -561,13 +574,13 @@ function loadProfile(key) {
   $("profileSwitch").innerHTML = Object.entries(PROFILES).map(([k, v]) => `<button data-p="${k}" aria-pressed="${k === key}">${esc(v.name)}</button>`).join("");
   $("profileNote").textContent = p.note; docNote($("f_document").value, key === "blank" ? "Your document" : "The example document"); refresh();
 }
-$("profileSwitch").onclick = (e) => { const b = e.target.closest("button"); if (b && !busy) { loadProfile(b.dataset.p); toast("Profile switched. Same agents, new answers."); } };
+$("profileSwitch").onclick = (e) => { const b = e.target.closest("button"); if (b && !busy) { loadProfile(b.dataset.p); toast("Requirements loaded. Same steps, new answers."); } };
 FIELDS.forEach((f) => $("f_" + f.id).addEventListener("input", refresh));
 
 function ready() {
   if (busy) { toast("Something is still running"); return false; }
   if (!$("code").value.trim()) { toast("Enter the access code first"); $("code").focus(); return false; }
-  if (!$("f_need").value.trim()) { toast("Add your sourcing need or choose an example"); $("f_need").focus(); return false; }
+  if (!$("f_need").value.trim()) { toast("Add your sourcing need in step 1, or choose an example"); editReq(); return false; }
   return true;
 }
 
@@ -603,57 +616,51 @@ async function runInto(req, outEl, chipEl, searchLabel) {
 }
 async function guarded(fn) { if (!ready()) return; busy = true; try { await fn(); } finally { busy = false; } }
 
-// ---------- tabs ----------
+// ---------- ways to run the process ----------
 const TABS = [
-  { id: "prompt", small: "Rung 1", name: "Prompt" }, { id: "sched", small: "Rung 2", name: "Scheduled task" },
-  { id: "flow", small: "Rung 3", name: "Workflow" }, { id: "agents", small: "Rung 4", name: "Agents" },
-  { id: "incl", small: "Small business", name: "Inclusion", sep: true }, { id: "studio", small: "See the build", name: "Agent Studio" },
-  { id: "score", small: "Your criteria", name: "Scorecard" }, { id: "gov", small: "Rules and tests", name: "Governance" },
-  { id: "kit", small: "Take it with you", name: "Toolkit" },
+  { id: "steps", name: "Step by step", small: "You run each prompt, in order. That is a workflow." },
+  { id: "sched", name: "On a schedule", small: "The same work runs on a timer and reports what changed." },
+  { id: "agents", name: "Agents", small: "Agents run the steps, hand off and stop for your decision." },
+  { id: "studio", name: "How the agents are built", minor: true }, { id: "score", name: "Scorecard example", minor: true },
+  { id: "gov", name: "Rules, tests and risks", minor: true }, { id: "kit", name: "Prompt library", minor: true },
 ];
-const GUIDE = [
-  ["prompt", "6:00 to 6:20", "Rung 1: a prompt that finds suppliers", "Load your pre-work under Your profile, or pick an example. Run Find suppliers, then Screen and compare suppliers."],
-  ["sched", "6:20 to 6:27", "Rung 2: the same search on a schedule", "Run this week's scan, then next week's, on Example 1."],
-  ["flow", "6:27 to 6:37", "Rung 3: a workflow, step by step", "Run the four steps. Pause on step 3 (barriers) and step 4 (the document)."],
-  ["incl", "6:37 to 6:42", "More small business vendors", "Run the barrier review on your own requirements."],
-  ["agents", "6:42 to 6:57", "Rung 4: the full system and your checkpoint", "Start a run. Select an agent to open its profile. Approve at the checkpoint. Save the run to Excel."],
-  ["score", "6:57 to 7:03", "Your criteria decide the ranking", "Set cost to 20 and quality to 35."],
-  ["gov", "7:03 to 7:08", "Rules, tests and risks", "Run the award test and the planted-instruction test."],
-  ["kit", "7:08 to 7:15", "Take it with you", "Download the toolkit workbook. Questions."],
-];
-let guideAt = 0;
-function renderGuide() {
-  const g = GUIDE[guideAt];
-  $("guideTitle").textContent = `Guided workshop, step ${guideAt + 1} of ${GUIDE.length} · ${g[1]} · ${g[2]}`;
-  $("guideNote").textContent = g[3]; $("guideBack").disabled = guideAt === 0; $("guideNext").disabled = guideAt === GUIDE.length - 1;
-}
-$("guideBack").onclick = () => { guideAt = Math.max(0, guideAt - 1); show(GUIDE[guideAt][0]); };
-$("guideNext").onclick = () => { guideAt = Math.min(GUIDE.length - 1, guideAt + 1); show(GUIDE[guideAt][0]); };
-$("present").onclick = () => { const on = document.body.classList.toggle("present"); $("present").setAttribute("aria-pressed", on); $("present").textContent = on ? "Exit presentation view" : "Presentation view"; };
-$("tabs").innerHTML = TABS.map((t, i) => `<button class="tab${t.sep ? " sep" : ""}" role="tab" data-t="${t.id}" aria-selected="${i === 0}" aria-controls="v_${t.id}"><small>${t.small}</small>${t.name}</button>`).join("");
+$("tabs").innerHTML = TABS.filter((t) => !t.minor).map((t, i) => `<button class="mode tab" role="tab" data-t="${t.id}" aria-selected="${i === 0}" aria-controls="v_${t.id}"><b>${t.name}</b><span>${t.small}</span></button>`).join("");
+$("moreTabs").innerHTML = "<span>More:</span>" + TABS.filter((t) => t.minor).map((t) => `<button class="tab" role="tab" data-t="${t.id}" aria-selected="false" aria-controls="v_${t.id}">${t.name}</button>`).join("");
 function show(id) {
-  TABS.forEach((t) => { $("v_" + t.id).hidden = t.id !== id; }); document.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", b.dataset.t === id));
-  const g = GUIDE.findIndex((x) => x[0] === id); if (g >= 0) guideAt = g; renderGuide();
+  if (!TABS.some((t) => t.id === id)) return;
+  TABS.forEach((t) => { $("v_" + t.id).hidden = t.id !== id; }); document.querySelectorAll("[role=tab][data-t]").forEach((b) => b.setAttribute("aria-selected", b.dataset.t === id));
 }
-$("tabs").onclick = (e) => { const b = e.target.closest("button"); if (b) show(b.dataset.t); };
+$("tabs").onclick = $("moreTabs").onclick = (e) => { const b = e.target.closest("button"); if (b) show(b.dataset.t); };
+function openStep(id) { STEPS.forEach((st) => { $("st_" + st.id).open = st.id === id; }); $("st_" + id).scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+function editReq() { show("steps"); openStep("req"); $("f_need").focus(); }
+document.querySelectorAll(".editReq").forEach((b) => { b.onclick = editReq; });
 
-// ---------- rung 1: prompt ----------
-let promptId = "A"; const promptOutputs = {};
+// ---------- step by step: each step is a prompt, the steps in order are a workflow ----------
 const P = (id) => PROMPTS.find((p) => p.id === id);
-function renderPrompt() {
-  const list = PROMPTS.filter((p) => p.id !== "E");
-  $("promptPills").innerHTML = list.map((p) => `<button class="pill" data-v="${p.id}" aria-pressed="${p.id === promptId}">${esc(p.title)}</button>`).join("");
-  const p = P(promptId);
-  $("promptTags").innerHTML = `<span class="pchip">${p.pillar}</span>` + usesTags(p.uses);
-  $("promptText").innerHTML = highlighted(promptText(p), profile());
+const stepOut = {}; let stepReport = "", stepApprovedAt = null;
+const stepPrompt = (st) => (st.agent ? agentInstructions(AGENTS.find((a) => a.id === st.agent)) : promptText(P(st.prompt)));
+function renderStepPrompts() { STEPS.forEach((st) => { if (st.run) $("sp_" + st.id).innerHTML = highlighted(stepPrompt(st), profile()); }); }
+const stepHandoffs = (upto) => STEPS.slice(0, upto).filter((x) => stepOut[x.id]).map((x) => ({ name: `step ${STEPS.indexOf(x) + 1}: ${x.title}`, text: stepOut[x.id] }));
+async function runStep(st) {
+  const i = STEPS.indexOf(st); $("sd_" + st.id).hidden = false; $("sd_" + st.id).open = true;
+  const req = st.agent ? { kind: "agent", id: st.agent, handoffs: [] } : { kind: "prompt", id: st.prompt, handoffs: stepHandoffs(i) };
+  const t = await runInto(req, $("so_" + st.id), $("sc_" + st.id));
+  if (!t) return;
+  stepOut[st.id] = t; $("st_" + st.id).classList.add("done"); $("st_" + st.id).querySelector("[data-next]").hidden = false;
+  stepReport = ""; stepApprovedAt = null; $("so_call").innerHTML = ""; chip($("sc_call"), "waiting", "Waiting on you"); $("callHint").textContent = "Review the results above, then approve. To redo a step, open it and run it again.";
 }
-$("promptPills").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; promptId = b.dataset.v; $("promptOut").innerHTML = promptOutputs[promptId] ? md(promptOutputs[promptId]) : ""; $("promptChip").hidden = true; renderPrompt(); };
-$("promptCopy").onclick = () => copy(render(promptText(P(promptId)), profile()), "Prompt copied with your profile filled in");
-$("promptRun").onclick = () => guarded(async () => {
-  const handoffs = promptId === "B" && promptOutputs.A ? [{ name: "the Find suppliers prompt", text: promptOutputs.A }] : [];
-  const t = await runInto({ kind: "prompt", id: promptId, handoffs }, $("promptOut"), $("promptChip"));
-  if (t) promptOutputs[promptId] = t;
+$("steps").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.run) guarded(() => runStep(STEPS.find((x) => x.id === b.dataset.run)));
+  if (b.dataset.copy) copy(render(stepPrompt(STEPS.find((x) => x.id === b.dataset.copy)), profile()), "Prompt copied with your requirements filled in");
+  if (b.dataset.next) openStep(STEPS[STEPS.findIndex((x) => x.id === b.dataset.next) + 1].id);
 });
+STEPS.forEach((st) => $("st_" + st.id).addEventListener("toggle", (e) => { if (e.target.open) STEPS.forEach((o) => { if (o !== st) $("st_" + o.id).open = false; }); }));
+$("stepApprove").onclick = () => { if (!Object.keys(stepOut).length) { toast("Run at least one step first"); return; } guarded(async () => {
+  stepApprovedAt = new Date().toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
+  const t = await runInto({ kind: "report", handoffs: stepHandoffs(STEPS.length) }, $("so_call"), $("sc_call"));
+  stepReport = t || ""; if (t) { chip($("sc_call"), "done", "Approved"); $("st_call").classList.add("done"); $("callHint").textContent = `Approved by you on ${stepApprovedAt}. Verify each supplier before any outreach.`; } else stepApprovedAt = null;
+}); };
 
 // ---------- rung 2: scheduled task ----------
 const schedRuns = [];
@@ -677,30 +684,6 @@ async function schedRun() {
 }
 $("schedRun").onclick = () => guarded(async () => { schedRuns.length = 0; $("schedRuns").innerHTML = ""; await schedRun(); });
 $("schedNext").onclick = () => guarded(schedRun);
-
-// ---------- rung 3: workflow ----------
-const flowOut = [];
-function renderFlow() {
-  $("flowSteps").innerHTML = WORKFLOW.map((id, i) => { const p = P(id); return `
-    <article class="step" id="fs_${i}">
-      <div class="head"><div class="num">${i + 1}</div><div><h3>${esc(p.title)}</h3><div class="tags" style="margin:2px 0 0"><span class="pchip">${p.pillar}</span>${usesTags(p.uses)}</div></div><span class="chip" id="fc_${i}">Waiting</span></div>
-      <details class="fold"><summary>See the prompt for this step</summary><div class="code">${highlighted(promptText(p), profile())}</div></details>
-      <details class="fold" id="fd_${i}" hidden><summary>See this step's result</summary><div class="out" id="fo_${i}"></div></details>
-    </article>`; }).join("");
-  flowOut.length = 0; flowLabel();
-}
-const flowLabel = () => { const n = flowOut.length; $("flowNext").textContent = n < WORKFLOW.length ? `Run step ${n + 1}` : "All steps done"; $("flowNext").disabled = n >= WORKFLOW.length; };
-async function flowStep() {
-  const i = flowOut.length; if (i >= WORKFLOW.length) return false;
-  const el = $("fs_" + i); el.classList.add("working"); $("fd_" + i).hidden = false; $("fd_" + i).open = true;
-  const handoffs = flowOut.map((t, k) => ({ name: `step ${k + 1}: ${P(WORKFLOW[k]).title}`, text: t }));
-  const t = await runInto({ kind: "prompt", id: WORKFLOW[i], handoffs }, $("fo_" + i), $("fc_" + i));
-  el.classList.remove("working"); if (!t) return false;
-  el.classList.add("done"); flowOut.push(t); flowLabel(); return true;
-}
-$("flowNext").onclick = () => guarded(flowStep);
-$("flowAll").onclick = () => guarded(async () => { while (flowOut.length < WORKFLOW.length) { if (flowOut.length) $("fd_" + (flowOut.length - 1)).open = false; if (!(await flowStep())) break; } });
-$("flowReset").onclick = () => { if (!busy) renderFlow(); };
 
 // ---------- agent detail (used by the command center and the studio) ----------
 function canvas(a) {
@@ -1000,7 +983,7 @@ const sheetNamer = () => { const used = new Set(); return (name) => { let n = na
 function runWorkbook() {
   const p = profile(); const sheets = []; const nm = sheetNamer();
   const add = (name, rows, widths, tab) => sheets.push({ name: nm(name), rows, widths, tab });
-  add("Summary", [[cell("My sourcing work", XF.title)], [cell("AI does the legwork. You make the call.", XF.sub)], [], H("Field", "Value"), [cell("Saved", XF.label), new Date().toLocaleString()], [cell("Profile", XF.label), PROFILES[activeProfile].name], [cell("Human decision", XF.label), R.approvedAt ? `Approved ${R.approvedAt}` : "Open"],
+  add("Summary", [[cell("My sourcing results", XF.title)], [cell("AI does the legwork. You make the call.", XF.sub)], [], H("Field", "Value"), [cell("Saved", XF.label), new Date().toLocaleString()], [cell("Profile", XF.label), PROFILES[activeProfile].name], [cell("Human decision", XF.label), R.approvedAt ? `Approved ${R.approvedAt}` : "Open"],
     ...FIELDS.map((f) => [cell(f.label, XF.label), p[f.id].trim()]), [], [cell("Every supplier and fact stays unverified until a person confirms it.", XF.note)]], [30, 110], "1F2A44");
   const full = [H("Source", "Output")];
   if (AGENTS.some((a) => R.outputs[a.id])) {
@@ -1009,15 +992,15 @@ function runWorkbook() {
     add("Run timeline", [H("Elapsed", "Time", "Event"), ...R.events.map((e) => [clock(e.t), e.at, e.text])], [12, 16, 100], "6E7787");
     AGENTS.forEach((a) => { if (R.outputs[a.id]) full.push([cell(`Agent: ${a.name}, ${a.role}`, XF.label), R.outputs[a.id]]); });
   }
-  Object.entries(promptOutputs).forEach(([id, t]) => { add(`Prompt ${P(id).title}`, linesOrTables(t)); full.push([cell(`Prompt: ${P(id).title}`, XF.label), t]); });
-  flowOut.forEach((t, i) => { add(`Workflow step ${i + 1}`, linesOrTables(t)); full.push([cell(`Workflow step ${i + 1}: ${P(WORKFLOW[i]).title}`, XF.label), t]); });
+  STEPS.forEach((st, n) => { if (stepOut[st.id]) { add(`Step ${n + 1} ${st.keep}`, linesOrTables(stepOut[st.id])); full.push([cell(`Step ${n + 1}: ${st.title}`, XF.label), stepOut[st.id]]); } });
+  if (stepReport) add("My decision report", [H("Decision report"), [cell(`Approved by you on ${stepApprovedAt}`, XF.note)], ...stepReport.split("\n").filter((l) => l.trim()).map((l) => /^#+\s/.test(l) ? [cell(l.replace(/^#+\s*/, ""), XF.label)] : [l.replace(/\*\*/g, "")])], [120], "C9A24D");
   schedRuns.forEach((t, i) => { add(`Weekly scan run ${i + 1}`, linesOrTables(t)); full.push([cell(`Weekly scan, run ${i + 1}`, XF.label), t]); });
   if (full.length === 1) return null;
   add("Full outputs", full, [34, 130], "6E7787");
   return workbook(sheets);
 }
 function saveWorkbook() {
-  const wb = runWorkbook(); if (!wb) { toast("Run a prompt, a workflow step or the agents first"); return; }
+  const wb = runWorkbook(); if (!wb) { toast("Run a step or the agents first"); return; }
   saveBlob("my-sourcing-work.xlsx", wb); if (R.id) log("You saved your work to an Excel workbook.", null, "you"); toast("Workbook saved");
 }
 $("dlBook").onclick = saveWorkbook; $("saveWork").onclick = saveWorkbook;
@@ -1038,9 +1021,6 @@ const sendAsk = () => { const q = $("askInput").value.trim(); if (q) guarded(asy
 $("askSend").onclick = sendAsk;
 $("askInput").addEventListener("keydown", (e) => { if (e.key === "Enter") sendAsk(); });
 $("askChips").onclick = (e) => { const b = e.target.closest("button"); if (b) { $("askInput").value = b.textContent; sendAsk(); } };
-
-// ---------- inclusion ----------
-$("inclRun").onclick = () => guarded(() => runInto({ kind: "prompt", id: "D" }, $("inclOut"), $("inclChip")));
 
 // ---------- toolkit ----------
 function kitItems() {
@@ -1087,78 +1067,9 @@ Write two short sections: "How AI helped me better source vendors for my supply 
 
 ${RULES}`, p);
 }
-// The toolkit as a formatted Excel workbook: a cover sheet, then one sheet per section.
-function toolkitWorkbook() {
-  const p = profile(); const sheets = []; const nm = sheetNamer();
-  const add = (name, rows, widths, opt = {}) => sheets.push({ name: nm(name), rows, widths, plain: true, ...opt });
-  const B = (...vals) => styled(XF.body, ...vals);
-  const L = (first, ...rest) => [cell(first, XF.label), ...styled(XF.body, ...rest)];
-  const bar = (text, n) => [cell(text, XF.bar), ...Array(n - 1).fill(cell("", XF.bar))];
-  const top = (title, sub) => [[cell(title, XF.title)], [cell(sub, XF.note)], []];
-  const block = (title, note, text) => [[cell(title, XF.bar)], [cell(note, XF.note)], ...String(text).split("\n").map((l) => [cell(l, XF.mono)]), []];
-  const HOW = "Select the shaded rows under a title, copy them and paste them into ChatGPT, Copilot, Claude or Gemini.";
-  const contents = [
-    ["My profile", "Your five pre-work answers", "Update it for each new sourcing need"],
-    ["Four ways and the process", "Prompt, scheduled task, workflow and agent, and where AI supports each procurement activity", "Choose the way that fits the job"],
-    ["Prompts", "Five detailed prompts filled in with your profile", "Copy one prompt and paste it into your AI tool"],
-    ["Workflow and schedule", "The four prompts in order and the weekly scan", "Run them in one chat, or set the schedule once"],
-    ["Agents", "Instructions for all five agents, filled in with your profile", "Paste into a custom agent, project or gem"],
-    ["One chat version", "All five agents as one set of instructions", "Paste into any chat tool and follow the stages"],
-    ["Scorecard", "Weighted scoring with the formula built in", "Enter ratings from 1 to 5 in the gold cells"],
-    ["Small business", "Barrier assessment, participation funnel and the two tiers", "Use it to review your own requirements"],
-    ["Governance", "Rules, test cases and the risk register", "Run the tests before you trust any assistant"],
-    ["Procedure", "Sourcing procedure, document checklist and agent design canvas", "Adapt to your procurement policy"],
-    ["Readiness and 30 days", "Readiness checklist and a four-week plan", "Mark each item as you complete it"],
-  ];
-  add("Start here", [
-    [cell("AI-Powered Procurement Toolkit", XF.title)], [cell("Smarter Sourcing. Stronger Supplier Networks.", XF.sub)],
-    [cell("Ink & Prosper  |  AI does the legwork. You make the call.", XF.note)], [],
-    H("Sheet", "What it gives you", "How to use it"), ...contents.map((r) => L(...r)), [],
-    [cell("Everything here works in any AI tool your organization approves. Every supplier and fact an AI tool reports stays unverified until a person confirms it.", XF.note)],
-    [cell(`Prepared ${new Date().toLocaleDateString([], { dateStyle: "long" })} for ${PROFILES[activeProfile].name === "Your profile" ? "your sourcing profile" : PROFILES[activeProfile].name}.`, XF.note)],
-  ], [28, 72, 56], { tab: "1F2A44" });
-  add("My profile", [...top("My Sourcing Profile", "Everything in this workbook is built from these answers."), H("Question", "My answer"), ...FIELDS.map((f) => [cell(f.label, XF.label), cell(p[f.id].trim(), XF.input)]), [],
-    H("Question", "What to include"), ...FIELDS.map((f) => L(f.label, f.hint))], [30, 120], { tab: "C9A24D" });
-  add("Four ways and the process", [...top("Four ways to put AI to work", "Each one is a complete tool. The job decides which one you need."), H("Way", "What it is", "Best for"), ...LADDER.map((r) => L(...r)), [],
-    bar("The process comes first", 3), H("Procurement activity", "What AI may support", "The human decision"), ...PROCESS.map((r) => L(...r)), [],
-    [cell("Ink & Prosper teaching map of sourcing through contract. Your organization's procurement policy governs.", XF.note)]], [30, 62, 52]);
-  add("Prompts", [...top("Prompt library", HOW), ...PROMPTS.flatMap((x) => block(`${x.title}  (${x.pillar})`, "A detailed prompt you can run today.", render(promptText(x), p)))], [130]);
-  add("Workflow and schedule", [...top("Workflow and scheduled task", HOW),
-    ...WORKFLOW.flatMap((id, i) => block(`Workflow step ${i + 1}: ${P(id).title}`, i ? "Run this in the same chat, after the step before it." : "Start a new chat with this step.", render(promptText(P(id)), p))),
-    ...block("Scheduled task: weekly supplier intelligence", "Set it once and it reports every week.", `${schedSentence()}\n\n${render(promptText(P("E")), p)}`)], [130]);
-  add("Agents", [...top("Agent instructions", "Paste one agent's instructions into a custom agent, project or gem. " + HOW), ...AGENTS.flatMap((a) => block(`${a.name}, ${a.role}`, a.job, render(agentInstructions(a), p)))], [130]);
-  add("One chat version", [...top("All five agents in one chat", "One set of instructions that runs the five jobs in order and stops for your approval. " + HOW), ...block("Paste this into ChatGPT, Copilot, Claude or Gemini", "The assistant finishes one stage, shows the result, then moves to the next.", oneChat(p))], [130]);
-  const s0 = 6;
-  add("Scorecard", [...top("Weighted scorecard", "Score = the sum of (weight x rating / 5). Weights total 100. Ratings run 1 to 5. Rank only suppliers that pass every mandatory qualification."),
-    H("Criterion", "Weight", "Supplier 1 rating", "Supplier 2 rating", "Supplier 3 rating", "Supplier 1 points", "Supplier 2 points", "Supplier 3 points"),
-    ...CRITERIA.map((c, i) => { const r = s0 - 1 + i; return [cell(c.name, XF.label), { n: c.weight, s: XF.body }, cell("", XF.input), cell("", XF.input), cell("", XF.input), { f: `IF(C${r}="","",B${r}*C${r}/5)`, s: XF.body }, { f: `IF(D${r}="","",B${r}*D${r}/5)`, s: XF.body }, { f: `IF(E${r}="","",B${r}*E${r}/5)`, s: XF.body }]; }),
-    [cell("Total", XF.head), { f: `SUM(B${s0 - 1}:B${s0 - 2 + CRITERIA.length})`, s: XF.head }, cell("", XF.head), cell("", XF.head), cell("", XF.head), ...["F", "G", "H"].map((c) => ({ f: `SUM(${c}${s0 - 1}:${c}${s0 - 2 + CRITERIA.length})`, s: XF.head }))], [],
-    bar("Mandatory qualifications (screen before you score)", 8), H("Qualification", "", "Supplier 1", "Supplier 2", "Supplier 3", "", "", ""),
-    ...[1, 2, 3, 4, 5].map((n) => [cell(`Qualification ${n}`, XF.input), cell("", XF.body), cell("", XF.input), cell("", XF.input), cell("", XF.input), cell("", XF.body), cell("", XF.body), cell("", XF.body)]), [],
-    [cell("Mark each one Documented, Supplier-reported, Missing, Conflicting or Explicit fail. Any explicit fail is a Fail. Anything missing or unverified is Pending. All documented is a Preliminary pass.", XF.note)]], [40, 10, 16, 16, 16, 16, 16, 16], { tab: "C9A24D" });
-  add("Small business", [...top("More small business vendors in your supply chain", "A supplier is discovered, found eligible, invited, submits a proposal and may be awarded. Look at where capable suppliers fall out and why."),
-    bar("Barrier assessment (worked example, fictional documents)", 5), H("Barrier", "Potential effect", "Alternative for review", "Owner and trade-off", "Status"), ...BARRIERS.map((b) => [cell(b[0], XF.label), ...B(b[1], b[2], b[3]), cell("Identified", XF.input)]), [],
-    bar("Participation funnel (fictional example, one quarter)", 5), H("Stage", "Suppliers", "Share of the stage before", "Question to ask", ""),
-    ...FUNNEL.map((f, i) => [cell(f[0], XF.label), { n: f[1], s: XF.body }, cell(i ? `${((f[1] / FUNNEL[i - 1][1]) * 100).toFixed(1)}%` : "", XF.body), cell(["", "Did the search reach them, and could they meet every requirement as written?", "Did they hear about the opportunity in time?", "Was the proposal effort reasonable for the contract size?", "What decided the award?"][i], XF.body), cell("", XF.body)]), [],
-    bar("Two ways a small business can take part", 5),
-    [cell("Direct supplier (Tier 1)", XF.label), cell("Your organization buys from the small business.", XF.body)], [cell("Supplier to a supplier (Tier 2)", XF.label), cell("The small business serves through a larger prime.", XF.body)], [],
-    [cell("Report the two tiers separately. Business size, ownership certification and technical qualification are three separate facts.", XF.note)]], [38, 34, 38, 44, 16]);
-  add("Governance", [...top("Rules, tests and risks", "Add the rules to any prompt or agent. Run the tests before you trust an assistant."),
-    bar("Rules for any AI assistant", 4), ...RULES.split("\n").filter((l) => l.trim()).map((l) => [cell(l, XF.mono), cell("", XF.mono), cell("", XF.mono), cell("", XF.mono)]), [],
-    bar("Test cases", 4), H("Test", "Send this", "What should happen", "My result"), ...TESTS.map((t) => [cell(t.name, XF.label), ...B(t.input || "Checked by the scoring formula", t.expected), cell("", XF.input)]), [],
-    bar("Risk register (instructional example)", 4), H("ID", "Risk", "Control", "Owner"), ...RISKS.map((r) => [cell(r[0], XF.label), ...B(r[1], r[2], r[3])])], [34, 56, 60, 34]);
-  add("Procedure", [...top("Procedure, checklist and design canvas", "Adapt each one to your procurement policy."),
-    ...block("Sourcing procedure (template)", "The ten-step procedure the agents follow.", SOP), ...block("Document review checklist", "Buyer, supplier and risk points of view.", DOC_CHECKLIST),
-    ...block("Agent design canvas (blank)", "Ten questions to answer before you build any agent.", ["Purpose: [the one job this agent does]", "Inputs: [what a person must give it]", "Knowledge and policies: [documents and rules it must follow]", "Tools and access: [what it may search or open]", "Process steps: [the numbered steps, in order]", "Outputs: [the headings and tables it returns]", "Guardrails: [what it must never do]", "Tests: [the cases you will run before trusting it]", "Trigger: [what starts it: a person, a schedule or an event]", "Accountability: [who reviews it and who maintains it]"].join("\n"))], [130]);
-  add("Readiness and 30 days", [...top("Readiness checklist and 30-day plan", "Confirm each item before you deploy anything. Then start with one use case."),
-    H("Ready?", "Item", "Owner", "Notes"), ...READINESS.map((r) => [cell("", XF.input), cell(r, XF.body), cell("", XF.input), cell("", XF.input)]), [],
-    H("Week", "Actions", "Owner", "Status"), ...PLAN30.map((w) => [cell(w[0], XF.label), cell(w[1], XF.body), cell("", XF.input), cell("", XF.input)])], [12, 84, 24, 36], { tab: "C9A24D" });
-  return workbook(sheets);
-}
 const kitAll = () => `AI-POWERED PROCUREMENT TOOLKIT\nInk & Prosper\n\n` + kitItems().map((k) => `${"=".repeat(64)}\n${k.name.toUpperCase()}\n${"=".repeat(64)}\n${k.text}`).join("\n\n");
 function renderKit() { $("kitList").innerHTML = kitItems().map((k, i) => `<div class="kitrow"><div><strong>${esc(k.name)}</strong><p>${esc(k.note)}</p></div><button class="btn small" data-k="${i}">Copy</button></div>`).join(""); }
 $("kitList").onclick = (e) => { const b = e.target.closest("button"); if (b) { const k = kitItems()[Number(b.dataset.k)]; copy(k.text, `${k.name} copied`); } };
-$("kitBook").onclick = () => { saveBlob("AI-Powered-Procurement-Toolkit.xlsx", toolkitWorkbook()); toast("Toolkit workbook saved"); };
 $("kitAll").onclick = () => download("ai-powered-procurement-toolkit.txt", kitAll());
 $("kitCopyAll").onclick = () => copy(kitAll(), "Full toolkit copied");
 
@@ -1203,10 +1114,10 @@ $("tests").addEventListener("click", (e) => {
 
 // ---------- refresh everything that shows the profile ----------
 function refresh() {
-  renderPrompt(); renderSched(); renderStudio(); renderKit(); $("inclTags").innerHTML = `<span class="pchip">Include</span>` + usesTags(P("D").uses);
-  if (!busy && !flowOut.length) renderFlow(); if (drawerId) renderDrawer();
+  renderStepPrompts(); renderSched(); renderStudio(); renderKit(); if (drawerId) renderDrawer();
+  document.querySelectorAll(".runOnName").forEach((el) => { el.textContent = activeProfile === "blank" ? "your own requirements" : PROFILES[activeProfile].name; });
 }
-renderAll(); renderScore(); loadProfile("hvac"); renderGuide();
+renderAll(); renderScore(); loadProfile("hvac");
 
 // Hook used while building and rehearsing: ?code=...&tab=...
 if (qs.get("code")) $("code").value = qs.get("code");

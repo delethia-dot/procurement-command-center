@@ -45,7 +45,7 @@ export const PROFILES = {
     smallbiz: "We have never searched for small packaging suppliers. Barrier: our minimum order sizes and a single-supplier habit. Goal: invite at least two qualified small businesses to quote.",
     document: "",
   },
-  blank: { name: "Your profile", note: "Type your own pre-work answers. Keep them general and shareable.", need: "", musts: "", criteria: "", smallbiz: "", document: "" },
+  blank: { name: "My own requirements", note: "Paste your pre-work answers. Keep them general and shareable.", need: "", musts: "", criteria: "", smallbiz: "", document: "" },
 };
 
 export const RULES = `RULES
