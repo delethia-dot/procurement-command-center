@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Procurement Agent Command Center | Ink &amp; Prosper</title>
+<title>AI-Powered Procurement Center | Ink &amp; Prosper</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231F2A44'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23C9A24D'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
@@ -178,7 +178,7 @@ body.present .out,body.present .lead{font-size:17px}
 .ccx .node.s-working{border-color:var(--ok);box-shadow:0 0 0 2px rgba(111,183,179,.25)}
 .ccx .node.s-done{border-color:#4C8A8A}
 .ccx .node.s-error{border-color:var(--bad)}
-.ccx .node.you{cursor:default;border-style:dashed}
+.ccx .node.you,.ccx .node.trig{cursor:default;border-style:dashed}
 .ccx .node.you.s-wait{border-color:var(--gold);border-style:solid;box-shadow:0 0 0 2px rgba(201,162,77,.25)}
 .ccx .st{font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px;color:var(--mu);white-space:nowrap}
 .sd{flex:0 0 8px;width:8px;height:8px;border-radius:4px;background:#6E7787;display:inline-block}
@@ -190,8 +190,8 @@ body.present .out,body.present .lead{font-size:17px}
 .ccx .map .who{flex-direction:column;align-items:flex-start;gap:6px}
 .ccx .map .av{flex:none;width:34px}
 .ccx .map .st{white-space:normal;line-height:1.2}
-.ccx .node{min-width:104px!important;padding:10px 9px}
-.ccx .edge{flex:0 0 58px;border-top:2px dashed #5A6788}
+.ccx .node{min-width:96px!important;padding:10px 8px}
+.ccx .edge{flex:0 0 46px;border-top:2px dashed #5A6788}
 .ccx .edge span{position:absolute;left:0;right:6px;top:-19px;font-size:10.5px;font-weight:600;text-align:center;color:var(--mu);white-space:nowrap}
 .ccx .edge.live{border-top:3px solid var(--ok)}
 .ccx .edge.live span{color:var(--ok)}
@@ -286,8 +286,8 @@ table.runs tr[data-r]:hover,table.runs tr[aria-selected=true]{background:#2A3757
 <body>
 <header class="top">
   <div>
-    <div class="sub">AI-Powered Procurement</div>
-    <h1>Procurement Agent Command Center</h1>
+    <div class="sub">Smarter Sourcing. Stronger Supplier Networks.</div>
+    <h1>AI-Powered Procurement Center</h1>
   </div>
   <label class="codebox" for="code">Access code <input type="password" id="code" autocomplete="off"></label>
 </header>
@@ -300,7 +300,8 @@ table.runs tr[data-r]:hover,table.runs tr[aria-selected=true]{background:#2A3757
 
     <!-- STEP BY STEP -->
     <section id="v_steps" role="tabpanel">
-      <p class="lead"><strong>You own AI. Don't let AI own you.</strong> The process comes first. Open a step, run it and read the result. One step on its own is a prompt. The six steps in order, each one building on the last, are a workflow.</p>
+      <p class="lead"><strong>You own AI. Don't let AI own you.</strong> See what is possible, from supplier discovery to document analysis to building a stronger supplier network. There are three ways to run the same process, so you can choose the one that fits your skills and what your company allows.</p>
+      <p class="hint" style="font-size:13.5px;margin:-4px 0 12px">Open a step and run it. One step on its own is a prompt. The six steps in order, each building on the last, are a workflow.</p>
       <div id="steps"></div>
     </section>
 
@@ -338,7 +339,7 @@ table.runs tr[data-r]:hover,table.runs tr[aria-selected=true]{background:#2A3757
         <section class="card2" aria-labelledby="mapH">
           <div class="card-head"><h3 id="mapH">Live handoff map</h3><span class="small muted" id="mapScope"></span></div>
           <div class="map" id="map"></div>
-          <p class="small muted" style="margin:0">Solid lines are handoffs recorded in this run. Dashed lines have not happened yet. Select an agent to open its profile.</p>
+          <p class="small muted" style="margin:0">Agents wait for a trigger. Here the trigger is you choosing Start a run. In daily use it can be a new sourcing request, a schedule or an event such as a contract nearing renewal. Select an agent to open its profile.</p>
         </section>
 
         <div class="cgrid">
@@ -397,7 +398,7 @@ table.runs tr[data-r]:hover,table.runs tr[aria-selected=true]{background:#2A3757
 
     <!-- STUDIO -->
     <section id="v_studio" role="tabpanel" hidden>
-      <p class="lead"><strong>This is how each agent is built.</strong> Your answers are shown in gold inside its instructions. Change your profile on the left and watch the instructions change.</p>
+      <p class="lead"><strong>This is how each agent is built.</strong> Your requirements are shown in gold inside its instructions. These instructions are an example. Copy them, then add to or edit them to fit your company's needs, policies and requirements.</p>
       <div class="pills" id="studioPills"></div>
       <div class="panel" id="studioPanel"></div>
     </section>
@@ -416,7 +417,7 @@ table.runs tr[data-r]:hover,table.runs tr[aria-selected=true]{background:#2A3757
 
     <!-- GOVERNANCE -->
     <section id="v_gov" role="tabpanel" hidden>
-      <p class="lead"><strong>Governance is what makes this safe to use.</strong> These are the rules every agent follows, the tests that check them and the risks they control.</p>
+      <p class="lead"><strong>Governance is what makes this safe to use.</strong> This is an example of what a governance structure includes: the rules every agent follows, the tests that check them and the risks they control. Add to it or edit it to fit your company's needs and requirements.</p>
       <div class="panel"><div class="bar">The rules every agent follows</div><ul id="rulesList" style="margin:0;padding-left:20px;font-size:14px"></ul></div>
       <div class="panel" style="margin-top:14px"><div class="bar">Test the agents</div>
         <p class="hint">Six tests run against the live agents and you judge the result. Three check the scoring formula and grade themselves.</p>
@@ -719,7 +720,7 @@ $("studioPills").onclick = (e) => { const b = e.target.closest("button"); if (b)
 // ---------- rung 4: agent command center ----------
 const WORK = { brief: "The sourcing brief", scout: "Vendors sourced", evaluator: "Vendors screened and evaluated", opendoor: "Small business barriers and options", docs: "Document review" };
 const KEEP_OPEN = ["scout", "evaluator"];
-const GATE_LABEL = { brief: "brief", scout: "longlist", evaluator: "scorecard", opendoor: "barriers", docs: "doc review" };
+const GATE_LABEL = { brief: "brief", scout: "longlist", evaluator: "scores", opendoor: "barriers", docs: "review" };
 const STATE = { idle: ["Idle", ""], running: ["Running", "run"], checkpoint: ["Waiting on you", "wait"], approved: ["Approved", "ok"], attention: ["Needs attention", "bad"] };
 const runs = [];
 const blankRun = () => ({ id: 0, started: null, at: "", profile: "", state: "idle", trigger: "", events: [], outputs: {}, status: {}, report: "", approvedAt: null, alerts: [] });
@@ -746,7 +747,7 @@ function renderKpis() {
 function renderMap() {
   $("mapScope").textContent = R.id ? `Run ${R.id} · ${R.profile}` : "No run yet";
   const you = R.state === "approved" ? ["done", "Approved"] : R.state === "checkpoint" ? ["wait", "Decision needed"] : ["waiting", "Waiting"];
-  $("map").innerHTML = AGENTS.map((a) => { const s = R.status[a.id]; return `
+  $("map").innerHTML = `<div class="node trig s-${R.id ? "done" : "waiting"}"><span class="who"><span class="av" style="background:transparent;border:1.5px solid var(--gold);color:var(--gold)">T</span><span><span class="nm">Trigger</span><br><span class="rl">Request, schedule or event</span></span></span><span class="st"><i class="sd"></i>${R.id ? "Request received" : "Waiting"}</span></div><div class="edge${R.id ? " live" : ""}" aria-hidden="true"><span>request</span></div>` + AGENTS.map((a) => { const s = R.status[a.id]; return `
     <button class="node s-${stClass(s)}" data-a="${a.id}" aria-label="${a.name}, ${a.role}. ${stLabel(s)}. Open profile">
       <span class="who"><span class="av" style="background:${a.color}">${a.name[0]}</span><span><span class="nm">${a.name}</span><br><span class="rl">${a.role}</span></span></span>
       <span class="st"><i class="sd"></i><span id="mc_${a.id}">${stLabel(s)}</span></span>
@@ -796,12 +797,12 @@ function renderDrawer() {
       <button class="btn small" id="drawerClose">Close</button></div>
     <p>${esc(a.job)}</p>
     <h4>What ${a.name} does</h4><ol>${steps.map((x) => `<li>${esc(x.length > 260 ? x.slice(0, 260) + " ..." : x)}</li>`).join("")}</ol>
-    <h4>What starts ${a.name}</h4><p>${prev ? `${prev.name} finishes and hands over ${esc(prev.handoff)}.` : "A buyer starts a run from their Sourcing Profile. The same run can start on a schedule."}</p>
+    <h4>What starts ${a.name}</h4><p>${prev ? `${prev.name} finishes and hands over ${esc(prev.handoff)}.` : "The trigger: a new sourcing request with its requirements. The same run can start on a schedule or from an event."}</p>
     <h4>Gets work from</h4><p>${i ? AGENTS.slice(0, i).map((p) => `${p.name} (${esc(p.handoff)})`).join(", ") : "Your Sourcing Profile"}</p>
     <h4>Hands work to</h4><p>${next ? `${next.name}, ${next.role}` : "You, at the checkpoint"}: ${esc(a.handoff)}</p>
     <h4>Tools</h4><p>${a.search ? "Web search, up to three searches per run" : "None. It reads only what it is given"}</p>
     <div class="tags">${usesTags(a.uses)}</div>
-    <details class="fold" data-k="instr" ${keep.instr ? "open" : ""}><summary>Instructions, with your answers in gold</summary><div class="row" style="margin:6px 0"><button class="btn small" id="drawerCopy">Copy these instructions</button></div><div class="code" tabindex="0">${highlighted(agentInstructions(a), profile())}</div></details>
+    <details class="fold" data-k="instr" ${keep.instr ? "open" : ""}><summary>Instructions, with your requirements in gold</summary><p class="muted" style="margin-top:6px">An example. Add to or edit these to fit the needs and requirements of your company.</p><div class="row" style="margin:6px 0"><button class="btn small" id="drawerCopy">Copy these instructions</button></div><div class="code" tabindex="0">${highlighted(agentInstructions(a), profile())}</div></details>
     <details class="fold" data-k="canvas" ${keep.canvas ? "open" : ""}><summary>Design canvas</summary>${canvas(a)}</details>
     <h4>In this run</h4>${acts.length ? `<ol class="timeline" style="max-height:none">${acts.map((e) => `<li><span class="t">${clock(e.t)}</span><span class="mk mk-${e.mark}">${e.mark}</span><span>${esc(e.text)}</span></li>`).join("")}</ol>` : `<p class="muted">No activity in this run yet.</p>`}
     ${R.outputs[a.id] ? `<div class="row"><button class="btn primary small" id="drawerJump">See ${a.name}'s output</button></div>` : ""}`;
