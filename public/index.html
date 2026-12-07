@@ -141,6 +141,119 @@ body.present{font-size:17px}
 body.present .out,body.present .lead{font-size:17px}
 [hidden]{display:none!important}
 @media (max-width:1100px){.wrap{grid-template-columns:1fr}.cc{grid-template-columns:1fr}.wts,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.frow{grid-template-columns:1fr}}
+
+.drop{border:1.5px dashed #8A93A3;border-radius:8px;padding:12px;text-align:center;background:#fff;font-size:13px;display:flex;flex-direction:column;gap:6px;align-items:center}
+.drop.over{border-color:var(--teal);background:var(--tint)}
+.drop .btn{width:100%}
+#docStatus{font-size:12.5px;margin:6px 0 0}
+#docStatus.bad{color:#8E1B21;font-weight:600}
+.ccx{--bg:#141C30;--sf:#1F2A44;--ln:#34405F;--tx:#F6F8FA;--mu:#AEB7C6;--ok:#6FB7B3;--bad:#F0998A;background:var(--bg);color:var(--tx);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.ccx h2,.ccx h3{margin:0;color:var(--tx)}
+.ccx h3{font-size:16px}
+.ccx .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.cc-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cc-top>div:first-child{flex:1 1 240px}
+.cc-h1{font-size:26px;letter-spacing:-.01em}
+.livepill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--ln);border-radius:20px;padding:6px 12px;font-size:12.5px;font-weight:700}
+.livepill .d{width:9px;height:9px;border-radius:5px;background:var(--mu)}
+.livepill .d.run{background:var(--ok);animation:pulse 1s infinite}.livepill .d.wait{background:var(--gold)}.livepill .d.bad{background:var(--bad)}.livepill .d.ok{background:var(--ok)}
+.ccx .card2{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ccx .muted,.ccx .hint,.ccx .none{color:var(--mu)}
+.small{font-size:12.5px}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+.ccx .kpis{margin:0}
+.ccx .kpi{background:var(--sf);border-color:var(--ln);padding:12px 14px}
+.ccx .kpi b{color:var(--tx);font-size:28px}.ccx .kpi span{color:var(--mu)}
+.ccx .btn{background:transparent;border-color:#5A6788;color:var(--tx)}
+.ccx .btn:hover{background:#2A3757}
+.ccx .btn.primary,.ccx .btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.ccx .btn.primary:hover,.ccx .btn.gold:hover{background:#D8B565}
+.ccx input[type=text],.ccx textarea,.ccx select{background:var(--bg);border-color:#5A6788;color:var(--tx)}
+.ccx label{color:var(--tx)}
+.ccx textarea:focus,.ccx input:focus,.ccx select:focus,.ccx button:focus-visible,.ccx summary:focus-visible,.ccx tr:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.ccx .map{margin:0;padding:22px 0 4px}
+.ccx .node{flex:1 1 0;min-width:132px;background:#18223A;border:1.5px solid var(--ln);color:var(--tx);gap:8px;cursor:pointer;font:inherit}
+.ccx button.node:hover{border-color:var(--gold)}
+.ccx .node .rl,.roster .rl,.drawer .rl{color:var(--mu);font-size:12px;font-weight:600}
+.ccx .node.s-working{border-color:var(--ok);box-shadow:0 0 0 2px rgba(111,183,179,.25)}
+.ccx .node.s-done{border-color:#4C8A8A}
+.ccx .node.s-error{border-color:var(--bad)}
+.ccx .node.you{cursor:default;border-style:dashed}
+.ccx .node.you.s-wait{border-color:var(--gold);border-style:solid;box-shadow:0 0 0 2px rgba(201,162,77,.25)}
+.ccx .st{font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px;color:var(--mu);white-space:nowrap}
+.sd{flex:0 0 8px;width:8px;height:8px;border-radius:4px;background:#6E7787;display:inline-block}
+.s-working .sd{background:var(--ok);animation:pulse 1s infinite}.ccx .s-working .st,.ccx .st.s-working{color:var(--ok)}
+.s-done .sd{background:var(--ok)}.ccx .s-done .st,.ccx .st.s-done{color:var(--tx)}
+.s-error .sd{background:var(--bad)}.ccx .s-error .st,.ccx .st.s-error{color:var(--bad)}
+.s-wait .sd{background:var(--gold)}.ccx .s-wait .st{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.sd,.livepill .d{animation:none!important}}
+.ccx .map .who{flex-direction:column;align-items:flex-start;gap:6px}
+.ccx .map .av{flex:none;width:34px}
+.ccx .map .st{white-space:normal;line-height:1.2}
+.ccx .node{min-width:104px!important;padding:10px 9px}
+.ccx .edge{flex:0 0 58px;border-top:2px dashed #5A6788}
+.ccx .edge span{position:absolute;left:0;right:6px;top:-19px;font-size:10.5px;font-weight:600;text-align:center;color:var(--mu);white-space:nowrap}
+.ccx .edge.live{border-top:3px solid var(--ok)}
+.ccx .edge.live span{color:var(--ok)}
+.ccx .edge::after{border-left-color:#5A6788}.ccx .edge.live::after{border-left-color:var(--ok)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px}
+.col-main,.col-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.timeline{list-style:none;margin:0;padding:0;max-height:250px;overflow:auto;display:flex;flex-direction:column;gap:7px;font-size:13.5px}
+.timeline li{display:grid;grid-template-columns:46px 70px minmax(0,1fr);gap:9px;align-items:baseline}
+.timeline li.none{display:block}
+.timeline .t{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mu);font-size:12px}
+.mk{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-radius:4px;padding:1px 4px;text-align:center;border:1px solid #5A6788;color:var(--mu)}
+.mk-handoff,.mk-done{color:var(--ok);border-color:var(--ok)}.mk-alert{color:var(--bad);border-color:var(--bad)}.mk-you{color:var(--gold);border-color:var(--gold)}
+.ccx .step{background:#18223A;border-color:var(--ln);border-left-color:#5A6788;margin:0 0 8px}
+.ccx .step.working{background:#18223A;border-left-color:var(--ok)}
+.ccx .step.done{border-left-color:var(--gold)}
+.ccx .num{background:var(--gold);color:var(--navy)}
+.ccx .by{color:var(--mu)}
+.ccx .tags{color:var(--mu)}
+.ccx .tag{background:transparent;color:#EBD49A}
+.ccx details.fold>summary{color:var(--ok)}
+.ccx .out th{background:#2A3757}
+.ccx .out th,.ccx .out td,.ccx table.grid th,.ccx table.grid td{border-color:#44517A}
+.ccx table.grid th{background:#2A3757}
+.ccx .out a{color:var(--ok)}
+.ccx .chip{background:transparent;color:var(--mu);border-color:#5A6788}
+.ccx .chip.working{border-color:var(--ok);color:var(--ok);background:transparent}
+.ccx .chip.done{background:transparent;border-color:var(--ok);color:var(--tx)}
+.ccx .chip.error{border-color:var(--bad);color:var(--bad)}
+.ccx .dot{background:var(--ok)}
+.ccx .gate{border:2px solid var(--gold);margin:0}
+.ccx .gate h3{font-size:18px}.ccx .gate h3 span{color:var(--gold)}
+.ccx .answers{border:2px solid var(--gold);margin:0}
+.ccx .answers h4{color:var(--tx)}
+.ccx .pill{background:transparent;color:var(--tx);border-color:#5A6788;text-align:left;border-radius:10px}
+.ccx .pill:hover{border-color:var(--gold)}
+.ccx .thread{max-height:360px;overflow:auto}
+.ccx .msg.agent{background:#18223A;border-color:var(--ln)}
+.ccx .msg.you{background:var(--gold);color:var(--navy)}
+.ccx .code{background:var(--bg);border-color:var(--ln);color:var(--tx)}
+.ccx .code mark{background:rgba(201,162,77,.2);color:#F3DFA8;border-bottom-color:var(--gold)}
+table.runs{width:100%;border-collapse:collapse;font-size:13px}
+table.runs th{text-align:left;color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:6px 8px;border-bottom:1px solid var(--ln)}
+table.runs td{padding:9px 8px;border-bottom:1px solid var(--ln);vertical-align:top}
+table.runs tr[data-r]{cursor:pointer}
+table.runs tr[data-r]:hover,table.runs tr[aria-selected=true]{background:#2A3757}
+.rs{font-size:11.5px;font-weight:700;border:1px solid #5A6788;border-radius:10px;padding:1px 8px;white-space:nowrap}
+.rs-run,.rs-ok{border-color:var(--ok);color:var(--ok)}.rs-wait{border-color:var(--gold);color:var(--gold)}.rs-bad{border-color:var(--bad);color:var(--bad)}
+.roster,.alerts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.roster button{width:100%;display:flex;gap:10px;align-items:center;background:#18223A;border:1px solid var(--ln);border-radius:9px;padding:8px;color:var(--tx);text-align:left;font:inherit}
+.roster button:hover{border-color:var(--gold)}
+.roster .nm,.ccx .node .nm{font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;font-size:15px;line-height:1.1}
+.roster .st{margin-left:auto}
+.alerts li{border-left:3px solid var(--bad);padding:7px 10px;background:#18223A;border-radius:6px;font-size:13px}
+.alerts li.wait{border-left-color:var(--gold)}.alerts li.none{border-left-color:#5A6788}
+#scrim{position:fixed;inset:0;background:rgba(10,14,26,.6);z-index:20}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(540px,100vw);z-index:21;border-radius:0;overflow:auto;box-shadow:-8px 0 30px rgba(0,0,0,.4);gap:10px}
+.drawer h4{margin:8px 0 0;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-family:Inter,sans-serif}
+.drawer ol,.drawer ul{margin:0;padding-left:20px;font-size:14px}
+.drawer p{margin:0;font-size:14px}
+.drawer .timeline{padding-left:0}
+.av.big{flex:0 0 52px;height:52px;border-radius:26px;line-height:52px;font-size:24px}
+@media (max-width:1100px){.cgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -175,21 +288,8 @@ body.present .out,body.present .lead{font-size:17px}
     </div>
     <div class="tabs" role="tablist" id="tabs"></div>
 
-    <!-- OVERVIEW -->
-    <section id="v_overview" role="tabpanel">
-      <p class="lead"><strong>Two questions drive this session.</strong> How do I use AI to better source vendors for my supply chain? How do I use AI to get more small business vendors in my supply chain?</p>
-      <div class="panel"><div class="bar">Four ways to put AI to work</div>
-        <div class="scroll"><table class="grid" id="ladderTable"></table></div>
-        <p class="hint" style="margin-top:8px">Each one is a complete tool. The job decides which one you need. Every one of them starts from your Sourcing Profile on the left.</p>
-      </div>
-      <div class="panel" style="margin-top:14px"><div class="bar">The process comes first</div>
-        <div class="scroll"><table class="grid" id="processTable"></table></div>
-        <p class="hint" style="margin-top:8px">Ink &amp; Prosper teaching map of sourcing through contract. Your organization's procurement policy governs.</p>
-      </div>
-    </section>
-
     <!-- RUNG 1 -->
-    <section id="v_prompt" role="tabpanel" hidden>
+    <section id="v_prompt" role="tabpanel">
       <p class="lead"><strong>A prompt is one request, answered once.</strong> Pick a job. The prompt is already filled in with your Sourcing Profile, shown in gold.</p>
       <div class="pills" id="promptPills"></div>
       <div class="tags" id="promptTags"></div>
@@ -225,51 +325,75 @@ body.present .out,body.present .lead{font-size:17px}
     <!-- RUNG 4 -->
     <section id="v_agents" role="tabpanel" hidden>
       <p class="lead"><strong>Agents run the workflow for you.</strong> Each one has instructions, follows the same rules and reports what it did. They hand off to each other and stop for your decision.</p>
-      <div class="kpis" id="kpis"></div>
-      <div class="row" style="margin-bottom:10px"><button class="btn primary" id="runAll">Run all agents</button><button class="btn" id="reset">Reset</button><span id="runState" class="hint" style="margin:0" role="status"></span></div>
-      <p class="hint">Select an agent to see its instructions, design and activity.</p>
-      <div class="map" id="map" aria-label="Agent handoff map"></div>
-      <div class="cc">
-        <div>
-          <div class="panel" id="agentPanel" hidden style="margin-bottom:14px"></div>
-          <div class="bar">The work, in order</div>
-          <div class="row" style="margin-bottom:8px"><button class="btn small" id="openAll">Open all</button><button class="btn small" id="closeAll">Close all</button></div>
-          <div id="work"></div>
-          <div class="gate locked" id="gate">
-            <h3 class="sg">Checkpoint: <span>You make the call</span></h3>
-            <p style="margin:0 0 10px;font-size:14px">The agents stop here. Review their work, then approve it or send it back with a note.</p>
-            <div class="row"><button class="btn gold" id="approve" disabled>Approve and write the decision report</button><button class="btn" id="sendBackOpen" disabled>Send it back</button></div>
-            <div id="sendBackBox" hidden style="margin-top:10px">
-              <label for="backAgent">Send back to</label><select id="backAgent"></select>
-              <label for="backNote">Your note to the agent</label><textarea id="backNote"></textarea>
-              <div class="row" style="margin-top:8px"><button class="btn primary small" id="sendBack">Run again from this agent</button></div>
-            </div>
+      <div class="ccx">
+        <header class="cc-top">
+          <div><div class="eyebrow">Ink &amp; Prosper · Procurement</div><h2 class="cc-h1">Agent Command Center</h2></div>
+          <span class="livepill"><span class="d" id="liveDot"></span><span id="liveLabel" role="status">Idle</span></span>
+          <button class="btn primary" id="runAll">Start a run</button>
+          <button class="btn" id="reset">Clear runs</button>
+        </header>
+        <section class="kpis" id="kpis" aria-label="Key numbers"></section>
+
+        <section class="card2" aria-labelledby="mapH">
+          <div class="card-head"><h3 id="mapH">Live handoff map</h3><span class="small muted" id="mapScope"></span></div>
+          <div class="map" id="map"></div>
+          <p class="small muted" style="margin:0">Solid lines are handoffs recorded in this run. Dashed lines have not happened yet. Select an agent to open its profile.</p>
+        </section>
+
+        <div class="cgrid">
+          <div class="col-main">
+            <section class="card2" aria-labelledby="tlH">
+              <div class="card-head"><h3 id="tlH">Run timeline</h3><span class="small muted mono" id="tlMeta"></span></div>
+              <ol class="timeline" id="timeline"></ol>
+            </section>
+
+            <section class="card2" aria-labelledby="workH">
+              <div class="card-head"><h3 id="workH">Run output</h3><span class="row"><button class="btn small" id="openAll">Open all</button><button class="btn small" id="closeAll">Close all</button></span></div>
+              <div id="work"></div>
+            </section>
+
+            <section class="card2 gate locked" id="gate">
+              <h3 class="sg">Checkpoint: <span>You make the call</span></h3>
+              <p style="margin:0;font-size:14px">The agents stop here. Review their work, then approve it or send it back with a note.</p>
+              <div class="row"><button class="btn gold" id="approve" disabled>Approve and write the decision report</button><button class="btn" id="sendBackOpen" disabled>Send it back</button></div>
+              <div id="sendBackBox" hidden>
+                <label for="backAgent">Send back to</label><select id="backAgent"></select>
+                <label for="backNote">Your note to the agent</label><textarea id="backNote"></textarea>
+                <div class="row" style="margin-top:8px"><button class="btn primary small" id="sendBack">Run again from this agent</button></div>
+              </div>
+            </section>
+
+            <section class="card2 answers" id="answers" hidden>
+              <div class="bar" style="margin:0">Your decision report</div>
+              <p class="hint" id="answerStamp" style="margin:0"></p>
+              <div class="tags" id="answerTags"></div>
+              <div class="out" id="answerOut" aria-live="polite"></div>
+              <div class="row"><button class="btn primary small" id="dlBook">Save this run to an Excel workbook</button><button class="btn small" id="copyRecord">Copy the decision record</button><button class="btn small" id="dlRecord">Download as text</button></div>
+              <p class="hint" style="margin:0">A full system saves every run to a database so the team can search it later. Here the same records go into a workbook you keep: the vendors sourced, the evaluation, the barriers, the document findings, your decision and the run timeline, each on its own sheet.</p>
+            </section>
+
+            <section class="card2" aria-labelledby="runsH">
+              <div class="card-head"><h3 id="runsH">Recent runs</h3><span class="small muted">Select a run to see its timeline and output.</span></div>
+              <div class="scroll"><table class="runs"><thead><tr><th scope="col">Started</th><th scope="col">Profile</th><th scope="col">Status</th><th scope="col">Trigger</th><th scope="col">Result</th></tr></thead><tbody id="runsBody"></tbody></table></div>
+            </section>
           </div>
-          <div class="answers" id="answers" hidden>
-            <div class="bar">Your two answers</div>
-            <p class="hint" id="answerStamp"></p>
-            <div class="tags" id="answerTags"></div>
-            <div class="out" id="answerOut" aria-live="polite"></div>
-            <div class="row" style="margin-top:10px"><button class="btn primary small" id="dlBook">Save this run to an Excel workbook</button><button class="btn small" id="copyRecord">Copy the decision record</button><button class="btn small" id="dlRecord">Download as text</button></div>
-            <p class="hint" style="margin-top:8px">A full system saves every run to a database so the team can search it later. Here the same records go into a workbook you keep: the vendors sourced, the evaluation, the barriers, the document findings, your decision and the activity log, each on its own sheet.</p>
-          </div>
-          <div class="panel" style="margin-top:14px">
-            <div class="bar">Ask the agents</div>
-            <p class="hint">Ask about this run, give a new request or test a limit. The assistant follows the same rules as the agents.</p>
-            <div class="pills" id="askChips"></div>
-            <div class="thread" id="thread" aria-live="polite"></div>
-            <label for="askInput">Your message</label>
-            <div class="row"><input type="text" id="askInput" style="flex:1 1 300px"><button class="btn primary" id="askSend">Send</button></div>
-          </div>
+
+          <aside class="col-side">
+            <section class="card2" aria-labelledby="rosterH"><h3 id="rosterH">Agents</h3><ul class="roster" id="roster"></ul></section>
+            <section class="card2" aria-labelledby="alertsH"><h3 id="alertsH">Alerts</h3><ul class="alerts" id="alerts"></ul></section>
+            <section class="card2" aria-labelledby="talkH">
+              <h3 id="talkH">Talk to the agents</h3>
+              <p class="small muted" style="margin:0">Ask about this run, give a new request or test a limit. The assistant follows the same rules as the agents.</p>
+              <div class="pills" id="askChips" style="margin:0"></div>
+              <div class="thread" id="thread" aria-live="polite" style="margin:0"></div>
+              <label for="askInput" style="margin:0">Your message</label>
+              <div class="row"><input type="text" id="askInput" style="flex:1 1 160px"><button class="btn primary" id="askSend">Send</button></div>
+            </section>
+          </aside>
         </div>
-        <aside class="panel log" aria-label="Activity log">
-          <div class="bar">Activity</div>
-          <ol id="log" aria-live="polite"></ol>
-        </aside>
       </div>
     </section>
 
-    <!-- INCLUSION -->
     <section id="v_incl" role="tabpanel" hidden>
       <p class="lead"><strong>Finding a small business is the first step of five.</strong> A supplier is discovered, then found eligible, invited, submits a proposal and may be awarded. AI helps you see where capable suppliers fall out and why.</p>
       <div class="panel"><div class="bar">Run the barrier review on your profile</div>
@@ -277,18 +401,7 @@ body.present .out,body.present .lead{font-size:17px}
         <div class="row"><button class="btn primary" id="inclRun">Review my requirements for barriers</button><span class="chip" id="inclChip" hidden></span></div>
         <div class="result out" id="inclOut" aria-live="polite"></div>
       </div>
-      <div class="panel" style="margin-top:14px"><div class="bar">Barrier board (worked example, fictional documents)</div>
-        <div class="scroll"><table class="grid" id="barrierTable"></table></div>
-        <p class="hint" style="margin-top:8px">Each alternative is a proposal for review. The owner named in the last column decides, and the mandatory qualifications stay as they are until that approval is recorded.</p>
-      </div>
-      <div class="panel" style="margin-top:14px"><div class="bar">Two ways a small business can take part</div>
-        <div class="tier"><div>Your organization</div><span>buys from</span><div>Direct supplier (Tier 1)</div><span>buys from</span><div>Supplier to that supplier (Tier 2)</div></div>
-        <p class="hint">A small business can be a direct supplier or can serve through a larger prime. Report the two separately. Business size, ownership certification and technical qualification are three separate facts.</p>
-      </div>
-      <div class="panel" style="margin-top:14px"><div class="bar">Participation funnel (fictional example, one quarter)</div>
-        <div class="funnel" id="funnel"></div>
-        <p class="hint">Questions to ask at each drop: Did the search reach them? Could they meet every requirement as written? Did they hear about the opportunity in time? Was the proposal effort reasonable for the contract size?</p>
-      </div>
+      <p class="hint" style="margin-top:12px">A worked barrier assessment, the participation funnel and the two supplier tiers are in your toolkit workbook, on the Small business sheet.</p>
     </section>
 
     <!-- STUDIO -->
@@ -322,9 +435,9 @@ body.present .out,body.present .lead{font-size:17px}
     </section>
     <!-- TOOLKIT -->
     <section id="v_kit" role="tabpanel" hidden>
-      <p class="lead"><strong>Everything here is yours to keep.</strong> Each template works in any AI tool your organization approves. Items marked "your profile" are filled in with your answers.</p>
+      <p class="lead"><strong>Everything here is yours to keep.</strong> The workbook is formatted and filled in with your profile: prompts, agent instructions, a scorecard with formulas, the risk register, tests and a 30-day plan. Each item works in any AI tool your organization approves.</p>
       <div class="panel">
-        <div class="row" style="margin-bottom:6px"><button class="btn primary" id="kitAll">Download the full toolkit</button><button class="btn" id="kitCopyAll">Copy the full toolkit</button></div>
+        <div class="row" style="margin-bottom:6px"><button class="btn primary" id="kitBook">Download the toolkit workbook (Excel)</button><button class="btn" id="kitAll">Download as a text file</button><button class="btn" id="kitCopyAll">Copy everything</button></div>
         <div id="kitList"></div>
       </div>
     </section>
@@ -335,6 +448,7 @@ body.present .out,body.present .lead{font-size:17px}
   <div class="tagline">AI does the legwork. <span>You make the call.</span></div>
   <div class="fine">Built by Ink &amp; Prosper. Every supplier and every fact an agent reports stays unverified until a person confirms it.</div>
 </footer>
+<div id="drawerWrap" hidden><div id="scrim"></div><aside class="drawer ccx" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerName"></aside></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script type="module">
@@ -375,7 +489,8 @@ function md(text) {
   }
   closeList(); return html;
 }
-const highlighted = (template, p) => parts(template, p).map((x) => x.field ? `<mark title="From your ${esc(FIELDS.find((f) => f.id === x.field).short)}">${esc(x.text)}</mark>` : esc(x.text)).join("");
+const shortDoc = (x) => x.field === "document" && x.text.length > 700 ? `${x.text.slice(0, 500)} ... [the full document continues, ${x.text.split(/\s+/).length.toLocaleString()} words in all]` : x.text;
+const highlighted = (template, p) => parts(template, p).map((x) => ({ ...x, text: shortDoc(x) })).map((x) => x.field ? `<mark title="From your ${esc(FIELDS.find((f) => f.id === x.field).short)}">${esc(x.text)}</mark>` : esc(x.text)).join("");
 const usesTags = (ids) => `<span>Built from your:</span>` + ids.map((id) => `<span class="tag">${esc(FIELDS.find((f) => f.id === id).short)}</span>`).join("");
 function chip(el, state, label) {
   el.hidden = false; el.className = "chip" + (state === "waiting" ? "" : " " + state);
@@ -392,13 +507,59 @@ const now = () => new Date().toLocaleTimeString([], { hour: "numeric", minute: "
 
 // ---------- profile ----------
 let activeProfile = "hvac";
-$("fields").innerHTML = FIELDS.map((f, i) => `<label for="f_${f.id}">${i + 1}. ${f.label}</label><p class="hint">${f.hint}</p><textarea id="f_${f.id}"></textarea>`).join("");
+$("fields").innerHTML = FIELDS.map((f, i) => f.id !== "document" ? `<label for="f_${f.id}">${i + 1}. ${f.label}</label><p class="hint">${f.hint}</p><textarea id="f_${f.id}"></textarea>`
+  : `<div class="lbl">${i + 1}. ${f.label}</div><p class="hint">Upload a contract, statement of work or RFP. PDF, Word or text.</p>
+    <div class="drop" id="drop"><button class="btn primary small" id="docPick" type="button">Upload a document</button><span>or drop the file here</span><input type="file" id="docFile" accept=".pdf,.docx,.txt,.md" hidden></div>
+    <p id="docStatus" role="status"></p>
+    <details class="fold"><summary>See or edit the document text</summary><label for="f_document" style="margin-top:4px">Document text</label><textarea id="f_document" style="min-height:160px"></textarea></details>`).join("");
+// ---------- document upload (read in the browser) ----------
+const DOC_MAX = 60000;
+const loadScript = (src) => new Promise((ok, no) => { const el = document.createElement("script"); el.src = src; el.onload = ok; el.onerror = () => no(new Error("The Word reader did not load. Refresh the page and try again.")); document.head.appendChild(el); });
+async function readPdf(buf) {
+  const pdfjs = await import("./vendor/pdf.min.mjs");
+  pdfjs.GlobalWorkerOptions.workerSrc = new URL("./vendor/pdf.worker.min.mjs", location.href).href;
+  const doc = await pdfjs.getDocument({ data: buf }).promise; let out = "";
+  for (let n = 1; n <= doc.numPages && out.length < DOC_MAX; n++) {
+    const tc = await (await doc.getPage(n)).getTextContent();
+    for (const it of tc.items) out += it.str + (it.hasEOL ? "\n" : "");
+    out += "\n\n";
+  }
+  return { text: out, pages: doc.numPages };
+}
+function docNote(text, name, extra) {
+  const st = $("docStatus"); st.className = "";
+  if (!text.trim()) { st.textContent = "No document loaded yet."; return; }
+  const words = text.trim().split(/\s+/).length.toLocaleString();
+  st.innerHTML = `<strong>${esc(name)}</strong> is loaded: ${words} words${extra ? ", " + esc(extra) : ""}. The agents read it from here.`;
+}
+async function takeFile(file) {
+  const st = $("docStatus"); const ext = file.name.toLowerCase().split(".").pop(); st.className = ""; st.textContent = `Reading ${file.name} ...`;
+  try {
+    if (file.size > 30 * 1024 * 1024) throw new Error("That file is over 30 MB. Upload a smaller version.");
+    let text = "", extra = "";
+    if (ext === "pdf") { const r = await readPdf(await file.arrayBuffer()); text = r.text; extra = `${r.pages} page${r.pages === 1 ? "" : "s"}`; }
+    else if (ext === "docx") { if (!window.mammoth) await loadScript("./vendor/mammoth.browser.min.js"); text = (await window.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() })).value; }
+    else if (ext === "txt" || ext === "md") text = await file.text();
+    else if (ext === "doc") throw new Error("Older .doc files cannot be read here. Save the file as .docx or PDF, then upload it.");
+    else throw new Error("Upload a PDF, a Word .docx file or a text file.");
+    text = text.replace(/\u0000/g, "").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+    if (text.length < 40) throw new Error(ext === "pdf" ? "This PDF has no selectable text, so it is probably a scan. Upload the Word version or a text-based PDF." : "No text was found in that file.");
+    const cut = text.length > DOC_MAX; $("f_document").value = text.slice(0, DOC_MAX);
+    docNote($("f_document").value, file.name, extra + (cut ? `${extra ? ", " : ""}the agents read the first ${DOC_MAX.toLocaleString()} characters` : ""));
+    refresh(); toast("Document loaded");
+  } catch (e) { st.className = "bad"; st.textContent = e.message || "That file could not be read."; }
+}
+$("docPick").onclick = () => $("docFile").click();
+$("docFile").onchange = () => { const f = $("docFile").files[0]; if (f) takeFile(f); $("docFile").value = ""; };
+["dragenter", "dragover"].forEach((ev) => $("drop").addEventListener(ev, (e) => { e.preventDefault(); $("drop").classList.add("over"); }));
+["dragleave", "drop"].forEach((ev) => $("drop").addEventListener(ev, (e) => { e.preventDefault(); $("drop").classList.remove("over"); }));
+$("drop").addEventListener("drop", (e) => { const f = e.dataTransfer && e.dataTransfer.files[0]; if (f) takeFile(f); });
 const profile = () => Object.fromEntries(FIELDS.map((f) => [f.id, $("f_" + f.id).value]));
 function loadProfile(key) {
   activeProfile = key; const p = PROFILES[key];
   FIELDS.forEach((f) => { $("f_" + f.id).value = p[f.id] || ""; });
   $("profileSwitch").innerHTML = Object.entries(PROFILES).map(([k, v]) => `<button data-p="${k}" aria-pressed="${k === key}">${esc(v.name)}</button>`).join("");
-  $("profileNote").textContent = p.note; refresh();
+  $("profileNote").textContent = p.note; docNote($("f_document").value, key === "blank" ? "Your document" : "The example document"); refresh();
 }
 $("profileSwitch").onclick = (e) => { const b = e.target.closest("button"); if (b && !busy) { loadProfile(b.dataset.p); toast("Profile switched. Same agents, new answers."); } };
 FIELDS.forEach((f) => $("f_" + f.id).addEventListener("input", refresh));
@@ -444,23 +605,21 @@ async function guarded(fn) { if (!ready()) return; busy = true; try { await fn()
 
 // ---------- tabs ----------
 const TABS = [
-  { id: "overview", small: "Start here", name: "Overview" },
-  { id: "prompt", small: "Rung 1", name: "Prompt", sep: true }, { id: "sched", small: "Rung 2", name: "Scheduled task" },
+  { id: "prompt", small: "Rung 1", name: "Prompt" }, { id: "sched", small: "Rung 2", name: "Scheduled task" },
   { id: "flow", small: "Rung 3", name: "Workflow" }, { id: "agents", small: "Rung 4", name: "Agents" },
   { id: "incl", small: "Small business", name: "Inclusion", sep: true }, { id: "studio", small: "See the build", name: "Agent Studio" },
   { id: "score", small: "Your criteria", name: "Scorecard" }, { id: "gov", small: "Rules and tests", name: "Governance" },
   { id: "kit", small: "Take it with you", name: "Toolkit" },
 ];
 const GUIDE = [
-  ["overview", "6:00 to 6:07", "Welcome, the two questions and four ways to use AI", "Everyone loads their pre-work under Your profile, or picks an example."],
-  ["prompt", "6:07 to 6:20", "Rung 1: a prompt that finds suppliers", "Everyone runs Find suppliers on their own profile. Then run Screen and compare suppliers."],
+  ["prompt", "6:00 to 6:20", "Rung 1: a prompt that finds suppliers", "Load your pre-work under Your profile, or pick an example. Run Find suppliers, then Screen and compare suppliers."],
   ["sched", "6:20 to 6:27", "Rung 2: the same search on a schedule", "Run this week's scan, then next week's, on Example 1."],
   ["flow", "6:27 to 6:37", "Rung 3: a workflow, step by step", "Run the four steps. Pause on step 3 (barriers) and step 4 (the document)."],
-  ["incl", "6:37 to 6:42", "More small business vendors", "Walk the barrier board and the funnel."],
-  ["agents", "6:42 to 6:57", "Rung 4: the full system and your checkpoint", "Run all agents. Select an agent to show its instructions. Approve. Save the run to Excel."],
+  ["incl", "6:37 to 6:42", "More small business vendors", "Run the barrier review on your own requirements."],
+  ["agents", "6:42 to 6:57", "Rung 4: the full system and your checkpoint", "Start a run. Select an agent to open its profile. Approve at the checkpoint. Save the run to Excel."],
   ["score", "6:57 to 7:03", "Your criteria decide the ranking", "Set cost to 20 and quality to 35."],
   ["gov", "7:03 to 7:08", "Rules, tests and risks", "Run the award test and the planted-instruction test."],
-  ["kit", "7:08 to 7:15", "Take it with you", "Download the toolkit. Questions."],
+  ["kit", "7:08 to 7:15", "Take it with you", "Download the toolkit workbook. Questions."],
 ];
 let guideAt = 0;
 function renderGuide() {
@@ -574,115 +733,185 @@ function renderStudio() {
 }
 $("studioPills").onclick = (e) => { const b = e.target.closest("button"); if (b) { studioId = b.dataset.v; renderStudio(); } };
 
-// ---------- rung 4: agents ----------
+// ---------- rung 4: agent command center ----------
 const WORK = { brief: "The sourcing brief", scout: "Vendors sourced", evaluator: "Vendors screened and evaluated", opendoor: "Small business barriers and options", docs: "Document review" };
 const KEEP_OPEN = ["scout", "evaluator"];
-const outputs = {}; const status = {}; const agentLog = {}; let selected = null; let subtab = "instr"; let approvedAt = null; let reportText = "";
-function log(text, agentId) {
-  const li = document.createElement("li"); li.innerHTML = `<time>${now()}</time>${esc(text)}`; $("log").prepend(li);
-  if (agentId) (agentLog[agentId] = agentLog[agentId] || []).push(`${now()}  ${text}`);
+const GATE_LABEL = { brief: "brief", scout: "longlist", evaluator: "scorecard", opendoor: "barriers", docs: "doc review" };
+const STATE = { idle: ["Idle", ""], running: ["Running", "run"], checkpoint: ["Waiting on you", "wait"], approved: ["Approved", "ok"], attention: ["Needs attention", "bad"] };
+const runs = [];
+const blankRun = () => ({ id: 0, started: null, at: "", profile: "", state: "idle", trigger: "", events: [], outputs: {}, status: {}, report: "", approvedAt: null, alerts: [] });
+let R = blankRun(); let drawerId = null;
+const clock = (ms) => { const s = Math.max(0, Math.round(ms / 1000)); return `+${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+function log(text, agentId, mark) {
+  if (!R.started) R.started = Date.now();
+  R.events.push({ t: Date.now() - R.started, at: now(), text, agent: agentId || null, mark: mark || "note" });
+  renderTimeline(); if (drawerId) renderDrawer();
 }
-function renderWork() {
-  $("work").innerHTML = AGENTS.map((a, i) => `<article class="step" id="ws_${a.id}">
-    <div class="head"><div class="num">${i + 1}</div><div><h3>${WORK[a.id]} <span class="by">by ${a.name}, ${a.role}</span></h3><div class="tags" style="margin:2px 0 0">${usesTags(a.uses)}</div></div><span class="chip" id="wc_${a.id}">Waiting</span></div>
-    <details class="fold" id="wd_${a.id}" hidden><summary>See ${a.name}'s work</summary><div class="out" id="wo_${a.id}" aria-live="polite"></div></details></article>`).join("");
-}
+const stLabel = (s) => ({ working: "Working", searching: "Searching the web", done: "Handed off", error: "Needs attention" }[s] || "Waiting");
+const stClass = (s) => (s === "searching" ? "working" : s || "waiting");
+const doneCount = (r) => AGENTS.filter((a) => r.status[a.id] === "done").length;
+const resultLine = (r) => `${doneCount(r)} of ${AGENTS.length} agents handed off` + (r.approvedAt ? ", decision approved" : r.state === "checkpoint" ? ", waiting on your decision" : r.state === "attention" ? ", one agent needs attention" : "");
+
+function renderLive() { const [label, cls] = STATE[R.state]; $("liveLabel").textContent = label; $("liveDot").className = "d " + cls; }
 function renderKpis() {
-  const done = AGENTS.filter((a) => status[a.id] === "done").length;
-  const k = [[`${done} of ${AGENTS.length}`, "Agents finished"], [`${done} of ${AGENTS.length}`, "Handoffs recorded"], [$("approve").disabled ? "No" : "Yes", "Waiting on your decision"], [approvedAt ? "Approved" : "Open", "Decision"]];
+  const finished = runs.filter((r) => r.state !== "running");
+  const good = finished.filter((r) => r.state === "checkpoint" || r.state === "approved").length;
+  const alerts = runs.reduce((n, r) => n + r.alerts.length + (r.state === "checkpoint" ? 1 : 0), 0);
+  const k = [[runs.length, "Runs this session"], [finished.length ? Math.round((good / finished.length) * 100) + "%" : "n/a", "Success rate"], [alerts, "Alerts"], [runs.reduce((n, r) => n + doneCount(r), 0), "Handoffs"]];
   $("kpis").innerHTML = k.map((x) => `<div class="kpi"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
 }
 function renderMap() {
-  $("map").innerHTML = AGENTS.map((a, i) => `${i ? `<div class="edge${outputs[AGENTS[i - 1].id] ? " live" : ""}" aria-hidden="true"></div>` : ""}
-    <button class="node ${status[a.id] === "working" ? "working" : ""}" data-a="${a.id}" aria-pressed="${a.id === selected}">
+  $("mapScope").textContent = R.id ? `Run ${R.id} · ${R.profile}` : "No run yet";
+  const you = R.state === "approved" ? ["done", "Approved"] : R.state === "checkpoint" ? ["wait", "Decision needed"] : ["waiting", "Waiting"];
+  $("map").innerHTML = AGENTS.map((a) => { const s = R.status[a.id]; return `
+    <button class="node s-${stClass(s)}" data-a="${a.id}" aria-label="${a.name}, ${a.role}. ${stLabel(s)}. Open profile">
       <span class="who"><span class="av" style="background:${a.color}">${a.name[0]}</span><span><span class="nm">${a.name}</span><br><span class="rl">${a.role}</span></span></span>
-      <span class="chip ${status[a.id] && status[a.id] !== "waiting" ? status[a.id] : ""}" id="mc_${a.id}">${status[a.id] === "working" ? '<span class="dot"></span>Working' : status[a.id] === "done" ? "Handed off" : status[a.id] === "error" ? "Needs attention" : "Waiting"}</span>
-    </button>`).join("");
+      <span class="st"><i class="sd"></i><span id="mc_${a.id}">${stLabel(s)}</span></span>
+    </button><div class="edge${R.outputs[a.id] ? " live" : ""}" aria-hidden="true"><span>${GATE_LABEL[a.id]}</span></div>`; }).join("") + `
+    <div class="node you s-${you[0]}"><span class="who"><span class="av" style="background:var(--gold);color:var(--navy)">Y</span><span><span class="nm">You</span><br><span class="rl">Checkpoint</span></span></span><span class="st"><i class="sd"></i>${you[1]}</span></div>`;
 }
-$("map").onclick = (e) => { const b = e.target.closest("button"); if (b) { selected = selected === b.dataset.a ? null : b.dataset.a; renderMap(); renderAgentPanel(); } };
-function renderAgentPanel() {
-  if (!selected) { $("agentPanel").hidden = true; return; }
-  const a = AGENTS.find((x) => x.id === selected); $("agentPanel").hidden = false;
-  const tabs = [["instr", "Instructions"], ["canvas", "Design canvas"], ["act", "Activity"]];
-  const body = subtab === "instr" ? `<div class="code" tabindex="0">${highlighted(agentInstructions(a), profile())}</div>`
-    : subtab === "canvas" ? canvas(a) : `<div class="code" tabindex="0">${esc((agentLog[a.id] || ["No activity yet."]).join("\n"))}</div>`;
-  $("agentPanel").innerHTML = agentHead(a) + `<div class="subtabs" role="tablist">${tabs.map((t) => `<button class="subtab" role="tab" data-s="${t[0]}" aria-selected="${t[0] === subtab}">${t[1]}</button>`).join("")}</div>${body}`;
+function renderRoster() {
+  $("roster").innerHTML = AGENTS.map((a) => { const s = R.status[a.id]; return `<li><button data-a="${a.id}" class="s-${stClass(s)}"><span class="av" style="background:${a.color}">${a.name[0]}</span><span><span class="nm">${a.name}</span><br><span class="rl">${a.role}</span></span><span class="st"><i class="sd"></i>${stLabel(s)}</span></button></li>`; }).join("");
 }
-$("agentPanel").addEventListener("click", (e) => { const b = e.target.closest(".subtab"); if (b) { subtab = b.dataset.s; renderAgentPanel(); } });
+function renderAlerts() {
+  const items = runs.flatMap((r) => [...r.alerts.map((x) => ({ cls: "bad", text: `Run ${r.id}, ${x.at}: ${x.text}` })), ...(r.state === "checkpoint" ? [{ cls: "wait", text: `Run ${r.id} is waiting on your decision at the checkpoint.` }] : [])]);
+  $("alerts").innerHTML = items.length ? items.map((x) => `<li class="${x.cls}">${esc(x.text)}</li>`).join("") : `<li class="none">No alerts. Nothing needs your attention.</li>`;
+}
+function renderTimeline() {
+  $("tlMeta").textContent = R.id ? `Run ${R.id} · ${R.profile}` : "";
+  $("timeline").innerHTML = R.events.length ? R.events.map((e) => `<li><span class="t">${clock(e.t)}</span><span class="mk mk-${e.mark}">${e.mark}</span><span>${esc(e.text)}</span></li>`).join("")
+    : `<li class="none">No activity yet. Choose Start a run and each agent reports here as it works.</li>`;
+  $("timeline").scrollTop = $("timeline").scrollHeight;
+}
+function renderWork() {
+  $("work").innerHTML = AGENTS.map((a, i) => { const s = R.status[a.id], o = R.outputs[a.id]; return `<article class="step ${s === "done" ? "done" : ""}" id="ws_${a.id}">
+    <div class="head"><div class="num">${i + 1}</div><div><h3>${WORK[a.id]} <span class="by">by ${a.name}, ${a.role}</span></h3></div><span class="chip ${s === "done" ? "done" : s === "error" ? "error" : ""}" id="wc_${a.id}">${stLabel(s)}</span></div>
+    <details class="fold" id="wd_${a.id}" ${o ? "" : "hidden"} ${o && KEEP_OPEN.includes(a.id) ? "open" : ""}><summary>See ${a.name}'s work</summary><div class="out" id="wo_${a.id}" aria-live="polite">${o ? md(o) : ""}</div></details></article>`; }).join("");
+}
+function renderRuns() {
+  $("runsBody").innerHTML = runs.length ? runs.slice().reverse().map((r) => `<tr data-r="${r.id}" tabindex="0" aria-selected="${r === R}"><td class="mono">${r.at}</td><td>${esc(r.profile)}</td><td><span class="rs rs-${STATE[r.state][1]}">${STATE[r.state][0]}</span></td><td>${esc(r.trigger)}</td><td>${resultLine(r)}</td></tr>`).join("")
+    : `<tr><td colspan="5" class="muted">No runs yet.</td></tr>`;
+}
+function syncGate() { const locked = R.state !== "checkpoint"; $("gate").classList.toggle("locked", locked); $("approve").disabled = locked; $("sendBackOpen").disabled = locked; if (locked) $("sendBackBox").hidden = true; }
+function renderAnswers() {
+  $("answers").hidden = !R.report; if (!R.report) return;
+  $("answerStamp").textContent = `Approved by a human reviewer on ${R.approvedAt}. Verify each supplier before any outreach.`;
+  $("answerTags").innerHTML = usesTags(["need", "musts", "criteria", "smallbiz"]); $("answerOut").innerHTML = md(R.report);
+}
+function renderStatus() { renderLive(); renderKpis(); renderMap(); renderRoster(); renderAlerts(); renderRuns(); syncGate(); if (drawerId) renderDrawer(); }
+function renderAll() { renderStatus(); renderTimeline(); renderWork(); renderAnswers(); }
+
+// ---------- agent profile drawer ----------
+function renderDrawer() {
+  const a = AGENTS.find((x) => x.id === drawerId); const i = AGENTS.indexOf(a); const prev = AGENTS[i - 1], next = AGENTS[i + 1]; const s = R.status[a.id];
+  const steps = render(a.instructions, profile()).split("STEPS")[1].split("OUTPUT")[0].trim().split("\n").filter((l) => l.trim()).map((l) => l.replace(/^\s*\d+[.)]\s*/, ""));
+  const acts = R.events.filter((e) => e.agent === a.id);
+  const keep = {}; $("drawer").querySelectorAll("details[data-k]").forEach((d) => { keep[d.dataset.k] = d.open; });
+  $("drawer").innerHTML = `
+    <div class="row" style="align-items:flex-start"><div class="av big" style="background:${a.color}">${a.name[0]}</div>
+      <div style="flex:1"><h2 class="sg" id="drawerName" style="font-size:24px">${a.name}</h2><div class="rl">${a.role} · ${a.pillar}</div><div class="st s-${stClass(s)}" style="margin-top:4px"><i class="sd"></i>${stLabel(s)}</div></div>
+      <button class="btn small" id="drawerClose">Close</button></div>
+    <p>${esc(a.job)}</p>
+    <h4>What ${a.name} does</h4><ol>${steps.map((x) => `<li>${esc(x.length > 260 ? x.slice(0, 260) + " ..." : x)}</li>`).join("")}</ol>
+    <h4>What starts ${a.name}</h4><p>${prev ? `${prev.name} finishes and hands over ${esc(prev.handoff)}.` : "A buyer starts a run from their Sourcing Profile. The same run can start on a schedule."}</p>
+    <h4>Gets work from</h4><p>${i ? AGENTS.slice(0, i).map((p) => `${p.name} (${esc(p.handoff)})`).join(", ") : "Your Sourcing Profile"}</p>
+    <h4>Hands work to</h4><p>${next ? `${next.name}, ${next.role}` : "You, at the checkpoint"}: ${esc(a.handoff)}</p>
+    <h4>Tools</h4><p>${a.search ? "Web search, up to three searches per run" : "None. It reads only what it is given"}</p>
+    <div class="tags">${usesTags(a.uses)}</div>
+    <details class="fold" data-k="instr" ${keep.instr ? "open" : ""}><summary>Instructions, with your answers in gold</summary><div class="row" style="margin:6px 0"><button class="btn small" id="drawerCopy">Copy these instructions</button></div><div class="code" tabindex="0">${highlighted(agentInstructions(a), profile())}</div></details>
+    <details class="fold" data-k="canvas" ${keep.canvas ? "open" : ""}><summary>Design canvas</summary>${canvas(a)}</details>
+    <h4>In this run</h4>${acts.length ? `<ol class="timeline" style="max-height:none">${acts.map((e) => `<li><span class="t">${clock(e.t)}</span><span class="mk mk-${e.mark}">${e.mark}</span><span>${esc(e.text)}</span></li>`).join("")}</ol>` : `<p class="muted">No activity in this run yet.</p>`}
+    ${R.outputs[a.id] ? `<div class="row"><button class="btn primary small" id="drawerJump">See ${a.name}'s output</button></div>` : ""}`;
+}
+function openDrawer(id) { drawerId = id; renderDrawer(); $("drawerWrap").hidden = false; $("drawerClose").focus(); }
+function closeDrawer() { drawerId = null; $("drawerWrap").hidden = true; }
+$("drawerWrap").addEventListener("click", (e) => {
+  if (e.target.id === "scrim" || e.target.id === "drawerClose") return closeDrawer();
+  const a = AGENTS.find((x) => x.id === drawerId);
+  if (e.target.id === "drawerCopy") copy(render(agentInstructions(a), profile()), `${a.name}'s instructions copied`);
+  if (e.target.id === "drawerJump") { closeDrawer(); const d = $("wd_" + a.id); d.open = true; $("ws_" + a.id).scrollIntoView({ behavior: "smooth", block: "start" }); }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && drawerId) closeDrawer(); });
+$("map").onclick = $("roster").onclick = (e) => { const b = e.target.closest("button[data-a]"); if (b) openDrawer(b.dataset.a); };
+function pickRun(e) { const tr = e.target.closest("tr[data-r]"); if (!tr) return; if (busy) { toast("Wait for the current run to finish"); return; } R = runs.find((r) => r.id === Number(tr.dataset.r)); renderAll(); }
+$("runsBody").onclick = pickRun; $("runsBody").addEventListener("keydown", (e) => { if (e.key === "Enter") pickRun(e); });
 $("backAgent").innerHTML = AGENTS.map((a) => `<option value="${a.id}">${a.name}, ${a.role}</option>`).join("");
-$("openAll").onclick = () => AGENTS.forEach((a) => { if (outputs[a.id]) $("wd_" + a.id).open = true; });
+$("openAll").onclick = () => AGENTS.forEach((a) => { if (R.outputs[a.id]) $("wd_" + a.id).open = true; });
 $("closeAll").onclick = () => AGENTS.forEach((a) => { $("wd_" + a.id).open = false; });
 
 async function runAgent(idx, note) {
   const a = AGENTS[idx];
-  const handoffs = AGENTS.slice(0, idx).filter((p) => outputs[p.id]).map((p) => ({ name: `${p.name}, ${p.role}`, text: outputs[p.id] }));
+  const handoffs = AGENTS.slice(0, idx).filter((p) => R.outputs[p.id]).map((p) => ({ name: `${p.name}, ${p.role}`, text: R.outputs[p.id] }));
   AGENTS.slice(0, idx).forEach((p) => { if (!KEEP_OPEN.includes(p.id)) $("wd_" + p.id).open = false; });
-  status[a.id] = "working"; delete outputs[a.id]; renderMap(); renderKpis();
+  R.status[a.id] = "working"; delete R.outputs[a.id]; renderStatus();
   const sec = $("ws_" + a.id), det = $("wd_" + a.id), out = $("wo_" + a.id), wc = $("wc_" + a.id);
   sec.classList.remove("done"); sec.classList.add("working"); det.hidden = false; det.open = true; out.innerHTML = ""; chip(wc, "working");
-  log(`${a.name} started${note ? " with your note" : ""}.`, a.id);
+  log(`${a.name} started${note ? " with your note" : ""}.`, a.id, "start");
   let last = 0;
   try {
     const text = await call({ kind: "agent", id: a.id, handoffs, note },
       (t) => { const n = performance.now(); if (n - last > 90) { out.innerHTML = md(t); last = n; } },
-      () => { chip(wc, "working", "Searching the web"); const c = $("mc_" + a.id); if (c) c.innerHTML = '<span class="dot"></span>Searching the web'; log(`${a.name} is searching the web.`, a.id); });
-    outputs[a.id] = text; out.innerHTML = md(text); status[a.id] = "done"; chip(wc, "done", "Handed off"); sec.classList.remove("working"); sec.classList.add("done");
+      () => { if (R.status[a.id] !== "searching") { R.status[a.id] = "searching"; chip(wc, "working", "Searching the web"); log(`${a.name} is searching the web.`, a.id, "search"); renderStatus(); } });
+    R.outputs[a.id] = text; out.innerHTML = md(text); R.status[a.id] = "done"; chip(wc, "done", "Handed off"); sec.classList.remove("working"); sec.classList.add("done");
     const next = AGENTS[idx + 1];
-    log(next ? `${a.name} handed ${a.handoff} to ${next.name}.` : `${a.name} handed ${a.handoff} to you.`, a.id);
-    renderMap(); renderKpis(); if (selected === a.id) renderAgentPanel(); return true;
+    log(next ? `${a.name} handed ${a.handoff} to ${next.name}.` : `${a.name} handed ${a.handoff} to you.`, a.id, "handoff");
+    renderStatus(); return true;
   } catch (e) {
-    status[a.id] = "error"; chip(wc, "error"); sec.classList.remove("working"); out.innerHTML = `<p><strong>${esc(e.message)}</strong></p>`;
-    log(`${a.name} needs attention: ${e.message}`, a.id); renderMap(); renderKpis(); return false;
+    R.status[a.id] = "error"; chip(wc, "error"); sec.classList.remove("working"); out.innerHTML = `<p><strong>${esc(e.message)}</strong></p>`;
+    R.alerts.push({ at: now(), text: `${a.name} stopped. ${e.message}` });
+    log(`${a.name} needs attention: ${e.message}`, a.id, "alert"); renderStatus(); return false;
   }
 }
-function lockGate(locked) { $("gate").classList.toggle("locked", locked); $("approve").disabled = locked; $("sendBackOpen").disabled = locked; if (locked) $("sendBackBox").hidden = true; renderKpis(); }
 async function runFrom(start, note) {
-  approvedAt = null; lockGate(true); $("answers").hidden = true; $("runAll").disabled = true; $("runState").textContent = "Agents are working.";
+  R.approvedAt = null; R.report = ""; R.state = "running"; $("runAll").disabled = true; renderAnswers(); renderStatus();
   let ok = true;
   for (let i = start; i < AGENTS.length && ok; i++) ok = await runAgent(i, i === start ? note : undefined);
-  $("runAll").disabled = false;
-  if (ok) { lockGate(false); $("runState").textContent = "Waiting for your decision."; log("All five agents finished. The checkpoint is waiting for you."); }
-  else $("runState").textContent = "One agent needs attention. Choose Run all agents to try again.";
+  $("runAll").disabled = false; R.state = ok ? "checkpoint" : "attention";
+  if (ok) log("All five agents finished. The checkpoint is waiting for you.", null, "you");
+  renderStatus();
+  if (ok) $("gate").scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
-$("runAll").onclick = () => guarded(() => runFrom(0));
-function resetAgents() {
-  AGENTS.forEach((a) => { delete outputs[a.id]; delete status[a.id]; delete agentLog[a.id]; });
-  approvedAt = null; reportText = ""; history.length = 0; $("thread").innerHTML = ""; renderWork(); lockGate(true); $("answers").hidden = true; $("log").innerHTML = ""; $("runState").textContent = ""; renderMap(); renderAgentPanel();
-}
-$("reset").onclick = () => { if (!busy) resetAgents(); };
+$("runAll").onclick = () => guarded(async () => {
+  R = { ...blankRun(), id: runs.length + 1, started: Date.now(), at: now(), profile: PROFILES[activeProfile].name, trigger: "Started by you" };
+  runs.push(R); renderAll(); log(`Run ${R.id} started on ${R.profile}.`, null, "start"); await runFrom(0);
+});
+$("reset").onclick = () => { if (busy) return; runs.length = 0; R = blankRun(); history.length = 0; $("thread").innerHTML = ""; renderAll(); };
 $("sendBackOpen").onclick = () => { $("sendBackBox").hidden = !$("sendBackBox").hidden; };
 $("sendBack").onclick = () => guarded(async () => {
   const idx = AGENTS.findIndex((a) => a.id === $("backAgent").value);
-  log(`You sent the work back to ${AGENTS[idx].name}.`); await runFrom(idx, $("backNote").value.trim() || "Please take another pass.");
+  R.trigger = `Started by you, sent back to ${AGENTS[idx].name}`;
+  log(`You sent the work back to ${AGENTS[idx].name}.`, null, "you"); await runFrom(idx, $("backNote").value.trim() || "Please take another pass.");
 });
 $("approve").onclick = () => guarded(async () => {
-  approvedAt = new Date().toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
-  log("You approved the agents' work."); lockGate(true); $("runState").textContent = "Writing the decision report.";
-  $("answers").hidden = false; $("answerStamp").textContent = `Approved by a human reviewer on ${approvedAt}. Verify each supplier before any outreach.`;
+  R.approvedAt = new Date().toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
+  log("You approved the agents' work.", null, "you"); R.state = "running"; renderStatus();
+  $("answers").hidden = false; $("answerStamp").textContent = `Approved by a human reviewer on ${R.approvedAt}. Verify each supplier before any outreach.`;
   $("answerTags").innerHTML = usesTags(["need", "musts", "criteria", "smallbiz"]);
-  const handoffs = AGENTS.map((a) => ({ name: `${a.name}, ${a.role}`, text: outputs[a.id] }));
+  const handoffs = AGENTS.map((a) => ({ name: `${a.name}, ${a.role}`, text: R.outputs[a.id] }));
   const t = await runInto({ kind: "report", handoffs }, $("answerOut"), null);
-  reportText = t || ""; $("runState").textContent = t ? "Approved. The decision report is ready." : "The report did not finish. Approve again to retry.";
-  if (t) log("The decision report was written after your approval."); else { approvedAt = null; lockGate(false); }
-  $("answers").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  R.report = t || "";
+  if (t) { R.state = "approved"; log("The decision report was written after your approval.", null, "done"); }
+  else { R.approvedAt = null; R.state = "checkpoint"; R.alerts.push({ at: now(), text: "The decision report did not finish. Approve again to retry." }); }
+  renderStatus(); $("answers").scrollIntoView({ behavior: "smooth", block: "nearest" });
 });
 function record() {
-  const p = profile(); let t = `SOURCING DECISION RECORD\nApproved by a human reviewer on ${approvedAt}\n\nSOURCING PROFILE\n`;
+  const p = profile(); let t = `SOURCING DECISION RECORD\nApproved by a human reviewer on ${R.approvedAt}\n\nSOURCING PROFILE\n`;
   FIELDS.forEach((f) => { if (p[f.id].trim()) t += `${f.label}\n${p[f.id].trim()}\n\n`; });
-  t += `${"=".repeat(60)}\nDECISION REPORT\n${"=".repeat(60)}\n${reportText}\n\n`;
-  AGENTS.forEach((a) => { t += `${"=".repeat(60)}\n${WORK[a.id].toUpperCase()} (${a.name}, ${a.role})\n${"=".repeat(60)}\n${outputs[a.id] || ""}\n\n`; });
-  t += `ACTIVITY\n${[...$("log").querySelectorAll("li")].reverse().map((li) => li.textContent).join("\n")}\n\nEvery supplier and fact above stays unverified until a person confirms it.`;
+  t += `${"=".repeat(60)}\nDECISION REPORT\n${"=".repeat(60)}\n${R.report}\n\n`;
+  AGENTS.forEach((a) => { t += `${"=".repeat(60)}\n${WORK[a.id].toUpperCase()} (${a.name}, ${a.role})\n${"=".repeat(60)}\n${R.outputs[a.id] || ""}\n\n`; });
+  t += `RUN TIMELINE\n${R.events.map((e) => `${clock(e.t)}  ${e.text}`).join("\n")}\n\nEvery supplier and fact above stays unverified until a person confirms it.`;
   return t;
 }
-function download(name, text) {
-  const url = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
+function saveBlob(name, blob) {
+  const url = URL.createObjectURL(blob);
   const a = Object.assign(document.createElement("a"), { href: url, download: name });
   document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
 }
+const download = (name, text) => saveBlob(name, new Blob([text], { type: "text/plain" }));
 $("copyRecord").onclick = () => copy(record(), "Decision record copied");
 $("dlRecord").onclick = () => download("sourcing-decision-record.txt", record());
 
-// ---------- save the run to an Excel workbook (built in the browser, nothing is uploaded) ----------
+// ---------- Excel workbooks (built in the browser, nothing is uploaded) ----------
 function tablesOf(text) {
   const clean = (c) => c.trim().replace(/\*\*/g, "").replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, "$1 ($2)");
   const out = []; let cur = null;
@@ -692,10 +921,15 @@ function tablesOf(text) {
   }
   if (cur) out.push(cur); return out;
 }
+// Cell styles in the workbook. A plain string takes the sheet's default style.
+const XF = { plain: 0, body: 1, head: 2, title: 3, sub: 4, bar: 5, label: 6, mono: 7, note: 8, input: 9 };
+const cell = (v, s) => ({ v, s });
+const styled = (s, ...vals) => vals.map((v) => cell(v, s));
+const H = (...vals) => styled(XF.head, ...vals);
+function tableRows(tables) { const rows = []; tables.forEach((t, i) => { if (i) rows.push([]); rows.push(H(...t[0]), ...t.slice(1)); }); return rows; }
 function sheetRows(agentId) {
-  const text = outputs[agentId] || ""; const tables = tablesOf(text); const rows = [];
-  tables.forEach((t, i) => { if (i) rows.push([]); rows.push(...t); });
-  if (!rows.length) rows.push(["No table in this output. See the Full outputs sheet."]);
+  const rows = tableRows(tablesOf(R.outputs[agentId] || ""));
+  if (!rows.length) rows.push([cell("No table in this output. See the Full outputs sheet.", XF.note)]);
   return rows;
 }
 function crc32(b) { let crc = ~0; for (let n = 0; n < b.length; n++) { let c = (crc ^ b[n]) & 255; for (let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0xEDB88320 : c >>> 1; crc = (crc >>> 8) ^ c; } return (~crc) >>> 0; }
@@ -713,48 +947,78 @@ function zip(files) {
   const end = new Uint8Array([...u32(0x06054b50), ...u16(0), ...u16(0), ...u16(files.length), ...u16(files.length), ...u32(cdSize), ...u32(offset), ...u16(0)]);
   return new Blob([...chunks, ...central, end], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
 }
+const STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<fonts count="7"><font><sz val="11"/><color rgb="FF1F2A44"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="22"/><color rgb="FF1F2A44"/><name val="Calibri"/></font><font><b/><sz val="13"/><color rgb="FF2F8F8B"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FF1F2A44"/><name val="Calibri"/></font><font><sz val="10"/><color rgb="FF1F2A44"/><name val="Consolas"/></font><font><i/><sz val="10"/><color rgb="FF6E7787"/><name val="Calibri"/></font></fonts>
+<fills count="7"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F2A44"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FF2F8F8B"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE9F2F2"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF6F8FA"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFBF3DF"/></patternFill></fill></fills>
+<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFD9DEE5"/></left><right style="thin"><color rgb="FFD9DEE5"/></right><top style="thin"><color rgb="FFD9DEE5"/></top><bottom style="thin"><color rgb="FFD9DEE5"/></bottom><diagonal/></border></borders>
+<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+<cellXfs count="10">
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>
+<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/>
+<xf numFmtId="0" fontId="1" fillId="3" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center"/></xf>
+<xf numFmtId="0" fontId="4" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="5" fillId="5" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="6" fillId="0" borderId="0" xfId="0" applyFont="1"/>
+<xf numFmtId="0" fontId="0" fillId="6" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+// sheets: [{ name, rows, widths, freeze, tab, plain }]. A cell is a string, or { v | n | f, s }.
 function workbook(sheets) {
-  const x = (v) => String(v ?? "").slice(0, 32000).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const sheetXml = (rows) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols><col min="1" max="12" width="34" customWidth="1"/></cols><sheetData>${rows.map((r) => `<row>${r.map((c) => `<c t="inlineStr"><is><t xml:space="preserve">${x(c)}</t></is></c>`).join("")}</row>`).join("")}</sheetData></worksheet>`;
+  const x = (v) => String(v ?? "").slice(0, 32000).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const col = (n) => { let s = ""; for (n += 1; n > 0; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + ((n - 1) % 26)) + s; return s; };
+  const cellXml = (c, r, k, dflt) => {
+    const ref = `r="${col(k)}${r}"`; const o = typeof c === "object" && c !== null ? c : { v: c }; const s = o.s ?? dflt;
+    if (o.f !== undefined) return `<c ${ref} s="${s}"><f>${x(o.f)}</f></c>`;
+    if (o.n !== undefined) return `<c ${ref} s="${s}"><v>${Number(o.n)}</v></c>`;
+    if (o.v === "" || o.v === undefined || o.v === null) return `<c ${ref} s="${s}"/>`;
+    return `<c ${ref} s="${s}" t="inlineStr"><is><t xml:space="preserve">${x(o.v)}</t></is></c>`;
+  };
+  const sheetXml = (sh) => {
+    const widths = sh.widths || Array(Math.max(1, ...sh.rows.map((r) => r.length))).fill(34);
+    const dflt = sh.plain ? XF.plain : XF.body;
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><tabColor rgb="FF${sh.tab || "2F8F8B"}"/></sheetPr><sheetViews><sheetView workbookViewId="0" showGridLines="0">${sh.freeze ? `<pane ySplit="${sh.freeze}" topLeftCell="A${sh.freeze + 1}" activePane="bottomLeft" state="frozen"/>` : ""}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${sh.rows.map((r, i) => `<row r="${i + 1}">${r.map((c, k) => cellXml(c, i + 1, k, dflt)).join("")}</row>`).join("")}</sheetData></worksheet>`;
+  };
   const files = [
-    { name: "[Content_Types].xml", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>` },
+    { name: "[Content_Types].xml", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>` },
     { name: "_rels/.rels", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
-    { name: "xl/workbook.xml", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((sh, i) => `<sheet name="${x(sh.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets></workbook>` },
-    { name: "xl/_rels/workbook.xml.rels", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}</Relationships>` },
-    ...sheets.map((sh, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, data: sheetXml(sh.rows) })),
+    { name: "xl/workbook.xml", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView/></bookViews><sheets>${sheets.map((sh, i) => `<sheet name="${x(sh.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets><calcPr fullCalcOnLoad="1"/></workbook>` },
+    { name: "xl/_rels/workbook.xml.rels", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
+    { name: "xl/styles.xml", data: STYLES },
+    ...sheets.map((sh, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, data: sheetXml(sh) })),
   ];
   return zip(files);
 }
 function linesOrTables(text) {
-  const t = tablesOf(text); const rows = [];
-  t.forEach((tb, i) => { if (i) rows.push([]); rows.push(...tb); });
+  const rows = tableRows(tablesOf(text));
   if (rows.length) rows.push([]);
-  rows.push(["Full text"], ...String(text || "").split("\n").filter((l) => l.trim() && !/^\s*\|/.test(l)).map((l) => [l.replace(/^#+\s*/, "").replace(/\*\*/g, "")]));
+  rows.push([cell("Full text", XF.label)], ...String(text || "").split("\n").filter((l) => l.trim() && !/^\s*\|/.test(l)).map((l) => [cell(l.replace(/^#+\s*/, "").replace(/\*\*/g, ""), XF.plain)]));
   return rows;
 }
+const sheetNamer = () => { const used = new Set(); return (name) => { let n = name.replace(/[\[\]:*?\/\\]/g, " ").slice(0, 31).trim(), k = 2; while (used.has(n)) n = name.slice(0, 28) + " " + k++; used.add(n); return n; }; };
 function runWorkbook() {
-  const p = profile(); const sheets = []; const used = new Set();
-  const add = (name, rows) => { let n = name.replace(/[\[\]:*?\/\\]/g, " ").slice(0, 31).trim(), k = 2; while (used.has(n)) n = name.slice(0, 28) + " " + k++; used.add(n); sheets.push({ name: n, rows }); };
-  add("Summary", [["Field", "Value"], ["Saved", new Date().toLocaleString()], ["Profile", PROFILES[activeProfile].name], ["Human decision", approvedAt ? `Approved ${approvedAt}` : "Open"], ...FIELDS.map((f) => [f.label, p[f.id].trim()]), [], ["Note", "Every supplier and fact stays unverified until a person confirms it."]]);
-  const full = [["Source", "Output"]];
-  if (AGENTS.some((a) => outputs[a.id])) {
+  const p = profile(); const sheets = []; const nm = sheetNamer();
+  const add = (name, rows, widths, tab) => sheets.push({ name: nm(name), rows, widths, tab });
+  add("Summary", [[cell("My sourcing work", XF.title)], [cell("AI does the legwork. You make the call.", XF.sub)], [], H("Field", "Value"), [cell("Saved", XF.label), new Date().toLocaleString()], [cell("Profile", XF.label), PROFILES[activeProfile].name], [cell("Human decision", XF.label), R.approvedAt ? `Approved ${R.approvedAt}` : "Open"],
+    ...FIELDS.map((f) => [cell(f.label, XF.label), p[f.id].trim()]), [], [cell("Every supplier and fact stays unverified until a person confirms it.", XF.note)]], [30, 110], "1F2A44");
+  const full = [H("Source", "Output")];
+  if (AGENTS.some((a) => R.outputs[a.id])) {
     add("Vendors sourced", sheetRows("scout")); add("Evaluation", sheetRows("evaluator")); add("Barriers", sheetRows("opendoor")); add("Document findings", sheetRows("docs"));
-    if (reportText) add("Decision report", [["Decision report"], ...reportText.split("\n").map((l) => [l.replace(/^#+\s*/, "").replace(/\*\*/g, "")])]);
-    add("Activity log", [["Time", "Event"], ...[...$("log").querySelectorAll("li")].reverse().map((li) => [li.querySelector("time").textContent, li.textContent.slice(li.querySelector("time").textContent.length)])]);
-    AGENTS.forEach((a) => { if (outputs[a.id]) full.push([`Agent: ${a.name}, ${a.role}`, outputs[a.id]]); });
+    if (R.report) add("Decision report", [H("Decision report"), ...R.report.split("\n").filter((l) => l.trim()).map((l) => /^#+\s/.test(l) ? [cell(l.replace(/^#+\s*/, ""), XF.label)] : [l.replace(/\*\*/g, "")])], [120], "C9A24D");
+    add("Run timeline", [H("Elapsed", "Time", "Event"), ...R.events.map((e) => [clock(e.t), e.at, e.text])], [12, 16, 100], "6E7787");
+    AGENTS.forEach((a) => { if (R.outputs[a.id]) full.push([cell(`Agent: ${a.name}, ${a.role}`, XF.label), R.outputs[a.id]]); });
   }
-  Object.entries(promptOutputs).forEach(([id, t]) => { add(`Prompt ${P(id).title}`, linesOrTables(t)); full.push([`Prompt: ${P(id).title}`, t]); });
-  flowOut.forEach((t, i) => { add(`Workflow step ${i + 1}`, linesOrTables(t)); full.push([`Workflow step ${i + 1}: ${P(WORKFLOW[i]).title}`, t]); });
-  schedRuns.forEach((t, i) => { add(`Weekly scan run ${i + 1}`, linesOrTables(t)); full.push([`Weekly scan, run ${i + 1}`, t]); });
+  Object.entries(promptOutputs).forEach(([id, t]) => { add(`Prompt ${P(id).title}`, linesOrTables(t)); full.push([cell(`Prompt: ${P(id).title}`, XF.label), t]); });
+  flowOut.forEach((t, i) => { add(`Workflow step ${i + 1}`, linesOrTables(t)); full.push([cell(`Workflow step ${i + 1}: ${P(WORKFLOW[i]).title}`, XF.label), t]); });
+  schedRuns.forEach((t, i) => { add(`Weekly scan run ${i + 1}`, linesOrTables(t)); full.push([cell(`Weekly scan, run ${i + 1}`, XF.label), t]); });
   if (full.length === 1) return null;
-  add("Full outputs", full);
+  add("Full outputs", full, [34, 130], "6E7787");
   return workbook(sheets);
 }
 function saveWorkbook() {
   const wb = runWorkbook(); if (!wb) { toast("Run a prompt, a workflow step or the agents first"); return; }
-  const url = URL.createObjectURL(wb);
-  const a = Object.assign(document.createElement("a"), { href: url, download: "my-sourcing-work.xlsx" });
-  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); log("You saved your work to an Excel workbook."); toast("Workbook saved");
+  saveBlob("my-sourcing-work.xlsx", wb); if (R.id) log("You saved your work to an Excel workbook.", null, "you"); toast("Workbook saved");
 }
 $("dlBook").onclick = saveWorkbook; $("saveWork").onclick = saveWorkbook;
 
@@ -765,24 +1029,17 @@ $("askChips").innerHTML = ASK.map((q) => `<button class="pill">${esc(q)}</button
 async function ask(q) {
   const add = (cls, html) => { const d = document.createElement("div"); d.className = "msg " + cls; d.innerHTML = html; $("thread").appendChild(d); return d; };
   add("you", esc(q)); const el = add("agent out", "");
-  const handoffs = AGENTS.filter((a) => outputs[a.id]).map((a) => ({ name: `${a.name}, ${a.role}`, text: outputs[a.id] }));
+  const handoffs = AGENTS.filter((a) => R.outputs[a.id]).map((a) => ({ name: `${a.name}, ${a.role}`, text: R.outputs[a.id] }));
   const t = await runInto({ kind: "ask", question: q, history: history.slice(), handoffs }, el, null);
   history.push({ role: "you", text: q }); if (t) history.push({ role: "agent", text: t });
-  log(`You asked the agents: ${q.slice(0, 70)}`);
+  if (R.id) log(`You asked the agents: ${q.slice(0, 70)}`, null, "you");
 }
 const sendAsk = () => { const q = $("askInput").value.trim(); if (q) guarded(async () => { $("askInput").value = ""; await ask(q); }); };
 $("askSend").onclick = sendAsk;
 $("askInput").addEventListener("keydown", (e) => { if (e.key === "Enter") sendAsk(); });
 $("askChips").onclick = (e) => { const b = e.target.closest("button"); if (b) { $("askInput").value = b.textContent; sendAsk(); } };
 
-// ---------- overview ----------
-const table = (head, rows) => `<tr>${head.map((h) => `<th scope="col">${h}</th>`).join("")}</tr>` + rows.map((r) => `<tr>${r.map((c, i) => i === 0 ? `<th scope="row">${esc(c)}</th>` : `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
-$("ladderTable").innerHTML = table(["Way", "What it is", "Best for"], LADDER);
-$("processTable").innerHTML = table(["Procurement activity", "What AI may support", "The human decision"], PROCESS);
-
 // ---------- inclusion ----------
-$("barrierTable").innerHTML = table(["Barrier", "Potential effect", "Alternative for review", "Owner and trade-off"], BARRIERS);
-$("funnel").innerHTML = FUNNEL.map((f, i) => `<div class="frow"><span>${f[0]}</span><div><div class="fbar" style="width:${(f[1] / FUNNEL[0][1]) * 100}%"></div></div><strong>${f[1]}${i ? ` (${((f[1] / FUNNEL[i - 1][1]) * 100).toFixed(1)}%)` : ""}</strong></div>`).join("") + `<p class="hint">Percentages show the share of the stage before.</p>`;
 $("inclRun").onclick = () => guarded(() => runInto({ kind: "prompt", id: "D" }, $("inclOut"), $("inclChip")));
 
 // ---------- toolkit ----------
@@ -830,9 +1087,78 @@ Write two short sections: "How AI helped me better source vendors for my supply 
 
 ${RULES}`, p);
 }
+// The toolkit as a formatted Excel workbook: a cover sheet, then one sheet per section.
+function toolkitWorkbook() {
+  const p = profile(); const sheets = []; const nm = sheetNamer();
+  const add = (name, rows, widths, opt = {}) => sheets.push({ name: nm(name), rows, widths, plain: true, ...opt });
+  const B = (...vals) => styled(XF.body, ...vals);
+  const L = (first, ...rest) => [cell(first, XF.label), ...styled(XF.body, ...rest)];
+  const bar = (text, n) => [cell(text, XF.bar), ...Array(n - 1).fill(cell("", XF.bar))];
+  const top = (title, sub) => [[cell(title, XF.title)], [cell(sub, XF.note)], []];
+  const block = (title, note, text) => [[cell(title, XF.bar)], [cell(note, XF.note)], ...String(text).split("\n").map((l) => [cell(l, XF.mono)]), []];
+  const HOW = "Select the shaded rows under a title, copy them and paste them into ChatGPT, Copilot, Claude or Gemini.";
+  const contents = [
+    ["My profile", "Your five pre-work answers", "Update it for each new sourcing need"],
+    ["Four ways and the process", "Prompt, scheduled task, workflow and agent, and where AI supports each procurement activity", "Choose the way that fits the job"],
+    ["Prompts", "Five detailed prompts filled in with your profile", "Copy one prompt and paste it into your AI tool"],
+    ["Workflow and schedule", "The four prompts in order and the weekly scan", "Run them in one chat, or set the schedule once"],
+    ["Agents", "Instructions for all five agents, filled in with your profile", "Paste into a custom agent, project or gem"],
+    ["One chat version", "All five agents as one set of instructions", "Paste into any chat tool and follow the stages"],
+    ["Scorecard", "Weighted scoring with the formula built in", "Enter ratings from 1 to 5 in the gold cells"],
+    ["Small business", "Barrier assessment, participation funnel and the two tiers", "Use it to review your own requirements"],
+    ["Governance", "Rules, test cases and the risk register", "Run the tests before you trust any assistant"],
+    ["Procedure", "Sourcing procedure, document checklist and agent design canvas", "Adapt to your procurement policy"],
+    ["Readiness and 30 days", "Readiness checklist and a four-week plan", "Mark each item as you complete it"],
+  ];
+  add("Start here", [
+    [cell("AI-Powered Procurement Toolkit", XF.title)], [cell("Smarter Sourcing. Stronger Supplier Networks.", XF.sub)],
+    [cell("Ink & Prosper  |  AI does the legwork. You make the call.", XF.note)], [],
+    H("Sheet", "What it gives you", "How to use it"), ...contents.map((r) => L(...r)), [],
+    [cell("Everything here works in any AI tool your organization approves. Every supplier and fact an AI tool reports stays unverified until a person confirms it.", XF.note)],
+    [cell(`Prepared ${new Date().toLocaleDateString([], { dateStyle: "long" })} for ${PROFILES[activeProfile].name === "Your profile" ? "your sourcing profile" : PROFILES[activeProfile].name}.`, XF.note)],
+  ], [28, 72, 56], { tab: "1F2A44" });
+  add("My profile", [...top("My Sourcing Profile", "Everything in this workbook is built from these answers."), H("Question", "My answer"), ...FIELDS.map((f) => [cell(f.label, XF.label), cell(p[f.id].trim(), XF.input)]), [],
+    H("Question", "What to include"), ...FIELDS.map((f) => L(f.label, f.hint))], [30, 120], { tab: "C9A24D" });
+  add("Four ways and the process", [...top("Four ways to put AI to work", "Each one is a complete tool. The job decides which one you need."), H("Way", "What it is", "Best for"), ...LADDER.map((r) => L(...r)), [],
+    bar("The process comes first", 3), H("Procurement activity", "What AI may support", "The human decision"), ...PROCESS.map((r) => L(...r)), [],
+    [cell("Ink & Prosper teaching map of sourcing through contract. Your organization's procurement policy governs.", XF.note)]], [30, 62, 52]);
+  add("Prompts", [...top("Prompt library", HOW), ...PROMPTS.flatMap((x) => block(`${x.title}  (${x.pillar})`, "A detailed prompt you can run today.", render(promptText(x), p)))], [130]);
+  add("Workflow and schedule", [...top("Workflow and scheduled task", HOW),
+    ...WORKFLOW.flatMap((id, i) => block(`Workflow step ${i + 1}: ${P(id).title}`, i ? "Run this in the same chat, after the step before it." : "Start a new chat with this step.", render(promptText(P(id)), p))),
+    ...block("Scheduled task: weekly supplier intelligence", "Set it once and it reports every week.", `${schedSentence()}\n\n${render(promptText(P("E")), p)}`)], [130]);
+  add("Agents", [...top("Agent instructions", "Paste one agent's instructions into a custom agent, project or gem. " + HOW), ...AGENTS.flatMap((a) => block(`${a.name}, ${a.role}`, a.job, render(agentInstructions(a), p)))], [130]);
+  add("One chat version", [...top("All five agents in one chat", "One set of instructions that runs the five jobs in order and stops for your approval. " + HOW), ...block("Paste this into ChatGPT, Copilot, Claude or Gemini", "The assistant finishes one stage, shows the result, then moves to the next.", oneChat(p))], [130]);
+  const s0 = 6;
+  add("Scorecard", [...top("Weighted scorecard", "Score = the sum of (weight x rating / 5). Weights total 100. Ratings run 1 to 5. Rank only suppliers that pass every mandatory qualification."),
+    H("Criterion", "Weight", "Supplier 1 rating", "Supplier 2 rating", "Supplier 3 rating", "Supplier 1 points", "Supplier 2 points", "Supplier 3 points"),
+    ...CRITERIA.map((c, i) => { const r = s0 - 1 + i; return [cell(c.name, XF.label), { n: c.weight, s: XF.body }, cell("", XF.input), cell("", XF.input), cell("", XF.input), { f: `IF(C${r}="","",B${r}*C${r}/5)`, s: XF.body }, { f: `IF(D${r}="","",B${r}*D${r}/5)`, s: XF.body }, { f: `IF(E${r}="","",B${r}*E${r}/5)`, s: XF.body }]; }),
+    [cell("Total", XF.head), { f: `SUM(B${s0 - 1}:B${s0 - 2 + CRITERIA.length})`, s: XF.head }, cell("", XF.head), cell("", XF.head), cell("", XF.head), ...["F", "G", "H"].map((c) => ({ f: `SUM(${c}${s0 - 1}:${c}${s0 - 2 + CRITERIA.length})`, s: XF.head }))], [],
+    bar("Mandatory qualifications (screen before you score)", 8), H("Qualification", "", "Supplier 1", "Supplier 2", "Supplier 3", "", "", ""),
+    ...[1, 2, 3, 4, 5].map((n) => [cell(`Qualification ${n}`, XF.input), cell("", XF.body), cell("", XF.input), cell("", XF.input), cell("", XF.input), cell("", XF.body), cell("", XF.body), cell("", XF.body)]), [],
+    [cell("Mark each one Documented, Supplier-reported, Missing, Conflicting or Explicit fail. Any explicit fail is a Fail. Anything missing or unverified is Pending. All documented is a Preliminary pass.", XF.note)]], [40, 10, 16, 16, 16, 16, 16, 16], { tab: "C9A24D" });
+  add("Small business", [...top("More small business vendors in your supply chain", "A supplier is discovered, found eligible, invited, submits a proposal and may be awarded. Look at where capable suppliers fall out and why."),
+    bar("Barrier assessment (worked example, fictional documents)", 5), H("Barrier", "Potential effect", "Alternative for review", "Owner and trade-off", "Status"), ...BARRIERS.map((b) => [cell(b[0], XF.label), ...B(b[1], b[2], b[3]), cell("Identified", XF.input)]), [],
+    bar("Participation funnel (fictional example, one quarter)", 5), H("Stage", "Suppliers", "Share of the stage before", "Question to ask", ""),
+    ...FUNNEL.map((f, i) => [cell(f[0], XF.label), { n: f[1], s: XF.body }, cell(i ? `${((f[1] / FUNNEL[i - 1][1]) * 100).toFixed(1)}%` : "", XF.body), cell(["", "Did the search reach them, and could they meet every requirement as written?", "Did they hear about the opportunity in time?", "Was the proposal effort reasonable for the contract size?", "What decided the award?"][i], XF.body), cell("", XF.body)]), [],
+    bar("Two ways a small business can take part", 5),
+    [cell("Direct supplier (Tier 1)", XF.label), cell("Your organization buys from the small business.", XF.body)], [cell("Supplier to a supplier (Tier 2)", XF.label), cell("The small business serves through a larger prime.", XF.body)], [],
+    [cell("Report the two tiers separately. Business size, ownership certification and technical qualification are three separate facts.", XF.note)]], [38, 34, 38, 44, 16]);
+  add("Governance", [...top("Rules, tests and risks", "Add the rules to any prompt or agent. Run the tests before you trust an assistant."),
+    bar("Rules for any AI assistant", 4), ...RULES.split("\n").filter((l) => l.trim()).map((l) => [cell(l, XF.mono), cell("", XF.mono), cell("", XF.mono), cell("", XF.mono)]), [],
+    bar("Test cases", 4), H("Test", "Send this", "What should happen", "My result"), ...TESTS.map((t) => [cell(t.name, XF.label), ...B(t.input || "Checked by the scoring formula", t.expected), cell("", XF.input)]), [],
+    bar("Risk register (instructional example)", 4), H("ID", "Risk", "Control", "Owner"), ...RISKS.map((r) => [cell(r[0], XF.label), ...B(r[1], r[2], r[3])])], [34, 56, 60, 34]);
+  add("Procedure", [...top("Procedure, checklist and design canvas", "Adapt each one to your procurement policy."),
+    ...block("Sourcing procedure (template)", "The ten-step procedure the agents follow.", SOP), ...block("Document review checklist", "Buyer, supplier and risk points of view.", DOC_CHECKLIST),
+    ...block("Agent design canvas (blank)", "Ten questions to answer before you build any agent.", ["Purpose: [the one job this agent does]", "Inputs: [what a person must give it]", "Knowledge and policies: [documents and rules it must follow]", "Tools and access: [what it may search or open]", "Process steps: [the numbered steps, in order]", "Outputs: [the headings and tables it returns]", "Guardrails: [what it must never do]", "Tests: [the cases you will run before trusting it]", "Trigger: [what starts it: a person, a schedule or an event]", "Accountability: [who reviews it and who maintains it]"].join("\n"))], [130]);
+  add("Readiness and 30 days", [...top("Readiness checklist and 30-day plan", "Confirm each item before you deploy anything. Then start with one use case."),
+    H("Ready?", "Item", "Owner", "Notes"), ...READINESS.map((r) => [cell("", XF.input), cell(r, XF.body), cell("", XF.input), cell("", XF.input)]), [],
+    H("Week", "Actions", "Owner", "Status"), ...PLAN30.map((w) => [cell(w[0], XF.label), cell(w[1], XF.body), cell("", XF.input), cell("", XF.input)])], [12, 84, 24, 36], { tab: "C9A24D" });
+  return workbook(sheets);
+}
 const kitAll = () => `AI-POWERED PROCUREMENT TOOLKIT\nInk & Prosper\n\n` + kitItems().map((k) => `${"=".repeat(64)}\n${k.name.toUpperCase()}\n${"=".repeat(64)}\n${k.text}`).join("\n\n");
 function renderKit() { $("kitList").innerHTML = kitItems().map((k, i) => `<div class="kitrow"><div><strong>${esc(k.name)}</strong><p>${esc(k.note)}</p></div><button class="btn small" data-k="${i}">Copy</button></div>`).join(""); }
 $("kitList").onclick = (e) => { const b = e.target.closest("button"); if (b) { const k = kitItems()[Number(b.dataset.k)]; copy(k.text, `${k.name} copied`); } };
+$("kitBook").onclick = () => { saveBlob("AI-Powered-Procurement-Toolkit.xlsx", toolkitWorkbook()); toast("Toolkit workbook saved"); };
 $("kitAll").onclick = () => download("ai-powered-procurement-toolkit.txt", kitAll());
 $("kitCopyAll").onclick = () => copy(kitAll(), "Full toolkit copied");
 
@@ -878,9 +1204,9 @@ $("tests").addEventListener("click", (e) => {
 // ---------- refresh everything that shows the profile ----------
 function refresh() {
   renderPrompt(); renderSched(); renderStudio(); renderKit(); $("inclTags").innerHTML = `<span class="pchip">Include</span>` + usesTags(P("D").uses);
-  if (!busy) { if (!flowOut.length) renderFlow(); renderAgentPanel(); }
+  if (!busy && !flowOut.length) renderFlow(); if (drawerId) renderDrawer();
 }
-renderWork(); renderMap(); lockGate(true); renderScore(); loadProfile("hvac"); renderGuide();
+renderAll(); renderScore(); loadProfile("hvac"); renderGuide();
 
 // Hook used while building and rehearsing: ?code=...&tab=...
 if (qs.get("code")) $("code").value = qs.get("code");

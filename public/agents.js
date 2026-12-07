@@ -360,7 +360,8 @@ export function score(supplier, weights) {
 
 // ---------- Building what runs ----------
 const clip = (s, n) => String(s || "").slice(0, n);
-const value = (profile, id) => (profile && profile[id] && String(profile[id]).trim() ? clip(String(profile[id]).trim(), 6000) : "Not provided");
+// An uploaded contract or statement of work can be long, so the document field gets more room than the typed answers.
+const value = (profile, id) => (profile && profile[id] && String(profile[id]).trim() ? clip(String(profile[id]).trim(), id === "document" ? 60000 : 6000) : "Not provided");
 
 // Splits a template into plain text and profile fields, so the page can highlight the inserted answers.
 export function parts(template, profile) {
