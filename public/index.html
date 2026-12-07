@@ -388,7 +388,7 @@ table.runs tr[data-r]:hover,table.runs tr[aria-selected=true]{background:#2A3757
             <section class="card2" aria-labelledby="alertsH"><h3 id="alertsH">Alerts</h3><ul class="alerts" id="alerts"></ul></section>
             <section class="card2" aria-labelledby="talkH">
               <h3 id="talkH">Talk to the agents</h3>
-              <p class="small muted" style="margin:0">Ask about this run, give a new request or test a limit. The assistant follows the same rules as the agents.</p>
+              <p class="small muted" style="margin:0">Ask about this run, give a new request or test a limit. The agent that answers follows the same rules as the five agents.</p>
               <div class="pills" id="askChips" style="margin:0"></div>
               <div class="thread" id="thread" aria-live="polite" style="margin:0"></div>
               <label for="askInput" style="margin:0">Your message</label>
@@ -503,10 +503,10 @@ const now = () => new Date().toLocaleTimeString([], { hour: "numeric", minute: "
 // ---------- the six process steps ----------
 const STEPS = [
   { id: "req", title: "Set the requirements", help: "AI checks your requirements for gaps and turns them into a sourcing brief.", run: "Check my requirements", keep: "Sourcing brief", agent: "brief" },
-  { id: "find", title: "Discover suppliers", help: "AI researches sources and builds a longlist, with a source for every supplier.", run: "Find suppliers", keep: "Vendors sourced", prompt: "A" },
-  { id: "eval", title: "Evaluate suppliers", help: "AI screens each supplier against your qualification rules, then compares them on your criteria.", run: "Screen and compare", keep: "Evaluation", prompt: "B" },
+  { id: "doc", title: "Analyze the document", help: "AI reviews your statement of work or contract from the buyer, supplier and risk points of view before it goes to market.", run: "Review the document", keep: "Document findings", prompt: "C" },
   { id: "incl", title: "Open the door to small business", help: "AI flags requirements that shut capable small firms out and proposes alternatives for review.", run: "Review for barriers", keep: "Barrier review", prompt: "D" },
-  { id: "doc", title: "Analyze the document", help: "AI reviews your statement of work or contract from the buyer, supplier and risk points of view.", run: "Review the document", keep: "Document findings", prompt: "C" },
+  { id: "find", title: "Discover suppliers", help: "AI researches sources, including the small business channels from step 3, and builds a longlist with a source for every supplier.", run: "Find suppliers", keep: "Vendors sourced", prompt: "A" },
+  { id: "eval", title: "Evaluate suppliers", help: "AI screens each supplier against your qualification rules, then compares them on your criteria.", run: "Screen and compare", keep: "Evaluation", prompt: "B" },
   { id: "call", title: "You make the call", help: "You approve the work or run a step again. AI writes the decision report only after you approve." },
 ];
 $("steps").innerHTML = STEPS.map((st, i) => `<details class="pstep" id="st_${st.id}" name="pstep" ${i ? "" : "open"}>
@@ -1005,7 +1005,7 @@ function runWorkbook() {
     ...FIELDS.map((f) => [cell(f.label, XF.label), p[f.id].trim()]), [], [cell("Every supplier and fact stays unverified until a person confirms it.", XF.note)]], [30, 110], "1F2A44");
   const full = [H("Source", "Output")];
   if (AGENTS.some((a) => R.outputs[a.id])) {
-    add("Vendors sourced", sheetRows("scout")); add("Evaluation", sheetRows("evaluator")); add("Barriers", sheetRows("opendoor")); add("Document findings", sheetRows("docs"));
+    add("Document findings", sheetRows("docs")); add("Barriers", sheetRows("opendoor")); add("Vendors sourced", sheetRows("scout")); add("Evaluation", sheetRows("evaluator"));
     if (R.report) add("Decision report", [H("Decision report"), ...R.report.split("\n").filter((l) => l.trim()).map((l) => /^#+\s/.test(l) ? [cell(l.replace(/^#+\s*/, ""), XF.label)] : [l.replace(/\*\*/g, "")])], [120], "C9A24D");
     add("Run timeline", [H("Elapsed", "Time", "Event"), ...R.events.map((e) => [clock(e.t), e.at, e.text])], [12, 16, 100], "6E7787");
     AGENTS.forEach((a) => { if (R.outputs[a.id]) full.push([cell(`Agent: ${a.name}, ${a.role}`, XF.label), R.outputs[a.id]]); });
@@ -1057,8 +1057,8 @@ function kitItems() {
     { name: "Weighted scorecard (template)", note: "The fixed formula behind the Scorecard tab.", text: `Score = the sum of (weight x rating / 5) across criteria. Weights total 100. Ratings run 1 to 5.\nOnly suppliers with a preliminary pass and a rating on every criterion are ranked. Ties stay ties.\n\nCriterion | Weight | Rating (1 to 5) | Points\n${CRITERIA.map((c) => `${c.name} | ${c.weight} | [ ] | [ ]`).join("\n")}` },
     { name: "Barrier assessment (template with examples)", note: "Requirement, effect, alternative, owner.", text: `Barrier | Potential effect | Alternative for review | Owner and trade-off | Status\n${BARRIERS.map((b) => b.join(" | ") + " | Identified").join("\n")}` },
     { name: "Document review checklist", note: "Buyer, supplier and risk points of view.", text: DOC_CHECKLIST },
-    { name: "Rules for any AI assistant", note: "Add these to any prompt or agent.", text: RULES },
-    { name: "Test cases", note: "Run these before you trust an assistant.", text: TESTS.map((t) => `${t.name}\n${t.input ? "Send: " + t.input + "\n" : ""}Should happen: ${t.expected}`).join("\n\n") },
+    { name: "Rules for any AI agent", note: "Add these to any prompt or agent.", text: RULES },
+    { name: "Test cases", note: "Run these before you trust an agent.", text: TESTS.map((t) => `${t.name}\n${t.input ? "Send: " + t.input + "\n" : ""}Should happen: ${t.expected}`).join("\n\n") },
     { name: "Risk register", note: "Ten risks, their controls and owners.", text: `ID | Risk | Control | Owner\n${RISKS.map((r) => r.join(" | ")).join("\n")}` },
     { name: "Readiness checklist", note: "Confirm each item before you deploy anything.", text: READINESS.map((r) => `[ ] ${r}`).join("\n") },
     { name: "30-day action plan", note: "One use case, four weeks.", text: PLAN30.map((w) => `${w[0]}: ${w[1]}`).join("\n") },
@@ -1066,7 +1066,7 @@ function kitItems() {
 }
 function oneChat(p) {
   const steps = AGENTS.map((a, i) => `STAGE ${i + 1}: ${a.role.toUpperCase()}\n${a.instructions.split("STEPS")[1].split("OUTPUT")[0].trim()}\nReturn: ${a.instructions.split("OUTPUT")[1].trim()}`).join("\n\n");
-  return render(`You are my sourcing assistant. You will do five jobs in order, the way a team of five agents would. Finish one stage, show me the result, then go to the next.
+  return render(`You are my sourcing agent. You will do five jobs in order, the way a team of five agents would. Finish one stage, show me the result, then go to the next.
 
 MY SOURCING PROFILE
 Sourcing need: {{need}}
