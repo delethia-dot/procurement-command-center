@@ -238,7 +238,7 @@ WHAT TO DO
 4. Leave unknown evidence unknown.
 
 HOW TO ANSWER
-Headings: Mandatory qualification screen (table), Comparative evaluation, Review queue, Questions for suppliers, Needs my decision. No award recommendation.`,
+Headings: Mandatory qualification screen (table), Comparative evaluation, Review queue, Questions for suppliers, Needs my decision. No award recommendation. This is a preliminary screen of available evidence. It is not an evaluation of formal bids received through a solicitation.`,
   },
   {
     id: "D", title: "Review barriers to small business participation", pillar: "Include", search: false, uses: ["smallbiz", "musts", "document"],
