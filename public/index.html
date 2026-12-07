@@ -284,6 +284,10 @@ table.runs tr[data-r]:hover,table.runs tr[aria-selected=true]{background:#2A3757
 .row-seg{flex-direction:row!important;flex-wrap:wrap}
 .reqgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
 @media (max-width:800px){.reqgrid{grid-template-columns:1fr}.pstep .body{padding-left:16px}}
+.props{display:flex;flex-direction:column}
+.prop{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:6px;font-size:13.5px;background:#fff}
+.ccx .prop{background:#18223A;border-color:var(--ln)}
+.ccx .edge.ask{border-top:3px solid var(--gold)}.ccx .edge.ask span{color:var(--gold)}.ccx .edge.ask::after{border-left-color:var(--gold)}
 </style>
 </head>
 <body>
@@ -294,7 +298,7 @@ table.runs tr[data-r]:hover,table.runs tr[aria-selected=true]{background:#2A3757
   </div>
   <div class="codebox"><label for="code">Access code</label><input type="password" id="code" autocomplete="off"><button class="btn small gold" id="codeGo" type="button">Enter</button><span id="codeMsg" role="status"></span></div>
 </header>
-<div class="notice"><strong>Use an example or general, shareable information.</strong> Keep confidential pricing, personal data and restricted documents in your own files. This page saves nothing you type.</div>
+<div class="notice"><strong>Use an example or general, shareable information.</strong> What you type and any document you upload is sent to the Claude AI service to produce your results. This page keeps no copy. Keep confidential pricing, personal data and restricted documents in your own files.</div>
 
 <div class="wrap">
   <main>
@@ -304,7 +308,7 @@ table.runs tr[data-r]:hover,table.runs tr[aria-selected=true]{background:#2A3757
     <!-- STEP BY STEP -->
     <section id="v_steps" role="tabpanel">
       <p class="lead"><strong>You own AI. Don't let AI own you.</strong> See what is possible, from supplier discovery to document analysis to building a stronger supplier network. There are three ways to run the same process, so you can choose the one that fits your skills and what your company allows.</p>
-      <p class="hint" style="font-size:13.5px;margin:-4px 0 12px">Open a step and run it. One step on its own is a prompt. The six steps in order, each building on the last, are a workflow.</p>
+      <p class="hint" style="font-size:13.5px;margin:-4px 0 12px">Open a step and run it. One step on its own is a prompt. The six steps in order, each building on the last, are a workflow. They cover the sourcing work that comes before a formal solicitation.</p>
       <div id="steps"></div>
     </section>
 
@@ -312,6 +316,7 @@ table.runs tr[data-r]:hover,table.runs tr[aria-selected=true]{background:#2A3757
     <section id="v_sched" role="tabpanel" hidden>
       <p class="lead"><strong>A scheduled task runs the same work on a timer.</strong> You write it once. It reports back every week and tells you what changed since the last run.</p>
       <p class="runon">Running on <strong class="runOnName"></strong><button class="btn small editReq">Edit requirements</button></p>
+      <p class="hint" style="font-size:13px;margin:-4px 0 12px"><strong>This view is a demonstration of a scheduled task.</strong> Each run here is a real AI run that you start. In daily use, a scheduling tool starts it on the day and time you set. A weekly run is a periodic check, so it reports what it finds at that moment.</p>
       <div class="panel">
         <div class="row">
           <div><label for="schedDay">Day</label><select id="schedDay"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option></select></div>
@@ -357,10 +362,18 @@ table.runs tr[data-r]:hover,table.runs tr[aria-selected=true]{background:#2A3757
               <div id="work"></div>
             </section>
 
+            <section class="card2 gate" id="gate1" hidden>
+              <h3 class="sg">Approval: <span>Proposed changes to your requirements</span></h3>
+              <p style="margin:0;font-size:14px">Olivia proposed these changes. Nothing changes until you approve it. Sloane searches only against what you approve.</p>
+              <div id="gate1List" class="props"></div>
+              <div class="row"><button class="btn gold" id="gate1Go">Record my decisions and continue</button></div>
+            </section>
+
             <section class="card2 gate locked" id="gate">
               <h3 class="sg">Checkpoint: <span>You make the call</span></h3>
-              <p style="margin:0;font-size:14px">The agents stop here. Review their work, then approve it or send it back with a note.</p>
-              <div class="row"><button class="btn gold" id="approve" disabled>Approve and write the decision report</button><button class="btn" id="sendBackOpen" disabled>Send it back</button></div>
+              <p style="margin:0;font-size:14px">The agents stop here. Review their work, choose the next step, or send the work back with a note.</p>
+              <label for="runDecision" style="margin:0">Your decision</label><select id="runDecision" style="max-width:520px"></select>
+              <div class="row"><button class="btn gold" id="approve" disabled>Record my decision and write the report</button><button class="btn" id="sendBackOpen" disabled>Send it back</button></div>
               <div id="sendBackBox" hidden>
                 <label for="backAgent">Send back to</label><select id="backAgent"></select>
                 <label for="backNote">Your note to the agent</label><textarea id="backNote"></textarea>
@@ -505,9 +518,9 @@ const STEPS = [
   { id: "req", title: "Set the requirements", help: "AI checks your requirements for gaps and turns them into a sourcing brief.", run: "Check my requirements", keep: "Sourcing brief", agent: "brief" },
   { id: "doc", title: "Analyze the document", help: "AI reviews your statement of work or contract from the buyer, supplier and risk points of view before it goes to market.", run: "Review the document", keep: "Document findings", prompt: "C" },
   { id: "incl", title: "Open the door to small business", help: "AI flags requirements that shut capable small firms out and proposes alternatives for review.", run: "Review for barriers", keep: "Barrier review", prompt: "D" },
-  { id: "find", title: "Discover suppliers", help: "AI researches sources, including the small business channels from step 3, and builds a longlist with a source for every supplier.", run: "Find suppliers", keep: "Vendors sourced", prompt: "A" },
-  { id: "eval", title: "Evaluate suppliers", help: "AI screens each supplier against your qualification rules, then compares them on your criteria.", run: "Screen and compare", keep: "Evaluation", prompt: "B" },
-  { id: "call", title: "You make the call", help: "You approve the work or run a step again. AI writes the decision report only after you approve." },
+  { id: "find", title: "Discover suppliers", help: "AI researches sources, including the small business channels from step 3, and builds a longlist of candidates with a source for each one.", run: "Find suppliers", keep: "Vendors sourced", prompt: "A" },
+  { id: "eval", title: "Screen and evaluate suppliers", help: "AI gives each candidate a preliminary screen against your mandatory qualifications, then compares the ones that pass on your criteria.", run: "Screen and compare", keep: "Evaluation", prompt: "B" },
+  { id: "call", title: "You make the call", help: "You choose the next step or run a step again. AI writes the decision report only after you decide." },
 ];
 $("steps").innerHTML = STEPS.map((st, i) => `<details class="pstep" id="st_${st.id}" name="pstep" ${i ? "" : "open"}>
   <summary><div class="num">${i + 1}</div><div><h3>${st.title}</h3><p>${st.help}</p></div><span class="chip" id="sc_${st.id}">${st.run ? "Not run yet" : "Waiting on you"}</span></summary>
@@ -516,8 +529,9 @@ $("steps").innerHTML = STEPS.map((st, i) => `<details class="pstep" id="st_${st.
     <div id="fields" class="reqgrid"></div>` : ""}${st.run ? `
     <div class="row"><button class="btn primary" data-run="${st.id}">${st.run}</button><button class="btn small" data-copy="${st.id}">Copy this prompt</button><button class="btn small" data-next="${st.id}" hidden>Next step</button></div>
     <details class="fold"><summary>See the prompt</summary><div class="code" id="sp_${st.id}" tabindex="0"></div></details>
-    <details class="fold" id="sd_${st.id}" hidden><summary>See the result</summary><div class="out" id="so_${st.id}" aria-live="polite"></div></details>` : `
-    <div class="row"><button class="btn gold" id="stepApprove">Approve and write the decision report</button><button class="btn" id="saveWork">Save my results to Excel</button></div>
+    <details class="fold" id="sd_${st.id}" hidden><summary>See the result</summary><div class="out" id="so_${st.id}" aria-live="polite"></div></details>${st.id === "incl" ? `<div id="stepProps" class="props" hidden></div>` : ""}` : `
+    <label for="stepDecision" style="margin-top:0">Your decision</label><select id="stepDecision" style="max-width:520px"></select>
+    <div class="row"><button class="btn gold" id="stepApprove">Record my decision and write the report</button><button class="btn" id="saveWork">Save my results to Excel</button></div>
     <p class="hint" id="callHint">Run at least one step first. To redo a step, open it and run it again.</p>
     <div class="out" id="so_call" aria-live="polite"></div>`}
   </div></details>`).join("");
@@ -658,13 +672,26 @@ const P = (id) => PROMPTS.find((p) => p.id === id);
 const stepOut = {}; let stepReport = "", stepApprovedAt = null;
 const stepPrompt = (st) => (st.agent ? agentInstructions(AGENTS.find((a) => a.id === st.agent)) : promptText(P(st.prompt)));
 function renderStepPrompts() { STEPS.forEach((st) => { if (st.run) $("sp_" + st.id).innerHTML = highlighted(stepPrompt(st), profile()); }); }
-const stepHandoffs = (upto) => STEPS.slice(0, upto).filter((x) => stepOut[x.id]).map((x) => ({ name: `step ${STEPS.indexOf(x) + 1}: ${x.title}`, text: stepOut[x.id] }));
+const DECISIONS = ["Proceed to verify the candidates", "Prepare supplier engagement or a request for information", "Revise the requirements", "Expand the research", "Refer to Legal, Risk, Finance or Operations", "Hold"];
+// Proposed changes come from the barrier review. Nothing changes the requirements until the buyer approves it.
+function proposalsOf(text) {
+  const m = String(text || "").split(/proposed changes for approval/i)[1]; if (!m) return [];
+  const out = []; for (const l of m.split("\n").slice(1)) { const x = l.trim(); if (!x) { if (out.length) break; continue; } const hit = x.match(/^(?:[-*]\s*)?\(?\d+[.)]\s+(.*)$/); if (hit) out.push(hit[1].replace(/\*\*/g, "").trim()); else if (out.length) break; }
+  return out.slice(0, 4);
+}
+const propsHtml = (list, picked, pre) => list.map((p, k) => `<div class="prop"><span>${esc(p)}</span><select id="${pre}${k}" aria-label="Decision on proposal ${k + 1}">${["Hold", "Approved", "Rejected"].map((o) => `<option${(picked[k] || "Hold") === o ? " selected" : ""}>${o}</option>`).join("")}</select></div>`).join("");
+const readProps = (list, pre) => list.map((p, k) => ({ text: p, decision: $(pre + k) ? $(pre + k).value : "Hold" }));
+const decisionsText = (d) => d.length ? d.map((x) => `${x.decision}: ${x.text}`).join("\n") + "\nApply only the changes marked Approved. Rejected and held proposals leave the requirements as written." : "No proposed changes were approved. The requirements stand as written.";
+let stepProposals = [];
+const stepDecisions = () => readProps(stepProposals, "sp_dec");
+const stepHandoffs = (upto) => { const h = STEPS.slice(0, upto).filter((x) => stepOut[x.id]).map((x) => ({ name: `step ${STEPS.indexOf(x) + 1}: ${x.title}`, text: stepOut[x.id] })); if (stepOut.incl && upto > STEPS.findIndex((x) => x.id === "incl")) h.push({ name: "the buyer's decisions on proposed changes", text: decisionsText(stepDecisions()) }); return h; };
 async function runStep(st) {
   const i = STEPS.indexOf(st); $("sd_" + st.id).hidden = false; $("sd_" + st.id).open = true;
   const req = st.agent ? { kind: "agent", id: st.agent, handoffs: [] } : { kind: "prompt", id: st.prompt, handoffs: stepHandoffs(i) };
   const t = await runInto(req, $("so_" + st.id), $("sc_" + st.id));
   if (!t) return;
-  stepOut[st.id] = t; $("st_" + st.id).classList.add("done"); $("st_" + st.id).querySelector("[data-next]").hidden = false;
+  stepOut[st.id] = t; $("st_" + st.id).classList.add("done");
+  if (st.id === "incl") { stepProposals = proposalsOf(t); $("stepProps").hidden = !stepProposals.length; $("stepProps").innerHTML = stepProposals.length ? `<div class="lbl" style="margin:0">Your approval</div><p class="hint">Approve, reject or hold each proposed change. The next steps use only what you approve.</p>${propsHtml(stepProposals, [], "sp_dec")}` : ""; } $("st_" + st.id).querySelector("[data-next]").hidden = false;
   stepReport = ""; stepApprovedAt = null; $("so_call").innerHTML = ""; chip($("sc_call"), "waiting", "Waiting on you"); $("callHint").textContent = "Review the results above, then approve. To redo a step, open it and run it again.";
 }
 $("steps").addEventListener("click", (e) => {
@@ -674,10 +701,11 @@ $("steps").addEventListener("click", (e) => {
   if (b.dataset.next) openStep(STEPS[STEPS.findIndex((x) => x.id === b.dataset.next) + 1].id);
 });
 STEPS.forEach((st) => $("st_" + st.id).addEventListener("toggle", (e) => { if (e.target.open) STEPS.forEach((o) => { if (o !== st) $("st_" + o.id).open = false; }); }));
+$("stepDecision").innerHTML = DECISIONS.map((d) => `<option>${d}</option>`).join("");
 $("stepApprove").onclick = () => { if (!Object.keys(stepOut).length) { toast("Run at least one step first"); return; } guarded(async () => {
   stepApprovedAt = new Date().toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
-  const t = await runInto({ kind: "report", handoffs: stepHandoffs(STEPS.length) }, $("so_call"), $("sc_call"));
-  stepReport = t || ""; if (t) { chip($("sc_call"), "done", "Approved"); $("st_call").classList.add("done"); $("callHint").textContent = `Approved by you on ${stepApprovedAt}. Verify each supplier before any outreach.`; } else stepApprovedAt = null;
+  const t = await runInto({ kind: "report", handoffs: [...stepHandoffs(STEPS.length), { name: "the buyer's decision at the checkpoint", text: $("stepDecision").value }] }, $("so_call"), $("sc_call"));
+  stepReport = t || ""; if (t) { chip($("sc_call"), "done", "Decided"); $("st_call").classList.add("done"); $("callHint").textContent = `Decision recorded by you on ${stepApprovedAt}: ${$("stepDecision").value}. Verify each candidate before any outreach.`; } else stepApprovedAt = null;
 }); };
 
 // ---------- rung 2: scheduled task ----------
@@ -709,7 +737,7 @@ function canvas(a) {
   const out = a.instructions.split("OUTPUT")[1].trim();
   const rows = [
     ["Purpose", a.job], ["Inputs", a.uses.map((id) => FIELDS.find((f) => f.id === id).short).join(", ")],
-    ["Knowledge", "The buyer's Sourcing Profile and the handoffs from earlier agents"],
+    ["Knowledge", "The buyer's approved requirements and the handoffs from earlier agents"],
     ["Tools and access", a.search ? "Web search, up to three searches per run" : "None. It reads only what it is given"],
     ["Process steps", steps], ["Outputs", out],
     ["Guardrails", "The shared rules: an evidence status on every claim, Pending for anything unverified, no quotas, no supplier contact, no award"],
@@ -735,12 +763,13 @@ function renderStudio() {
 $("studioPills").onclick = (e) => { const b = e.target.closest("button"); if (b) { studioId = b.dataset.v; renderStudio(); } };
 
 // ---------- rung 4: agent command center ----------
-const WORK = { brief: "The sourcing brief", scout: "Vendors sourced", evaluator: "Vendors screened and evaluated", opendoor: "Small business barriers and options", docs: "Document review" };
+const WORK = { brief: "The sourcing brief", scout: "Vendors sourced (candidates)", evaluator: "Vendors screened and evaluated (preliminary)", opendoor: "Small business barriers and options", docs: "Document review" };
 const KEEP_OPEN = ["scout", "evaluator"];
 const GATE_LABEL = { brief: "brief", scout: "longlist", evaluator: "scores", opendoor: "barriers", docs: "review" };
-const STATE = { idle: ["Idle", ""], running: ["Running", "run"], checkpoint: ["Waiting on you", "wait"], approved: ["Approved", "ok"], attention: ["Needs attention", "bad"] };
+const STATE = { idle: ["Idle", ""], running: ["Running", "run"], review: ["Waiting on you", "wait"], checkpoint: ["Waiting on you", "wait"], approved: ["Decision recorded", "ok"], attention: ["Needs attention", "bad"] };
+const OI = AGENTS.findIndex((a) => a.id === "opendoor");
 const runs = [];
-const blankRun = () => ({ id: 0, started: null, at: "", profile: "", state: "idle", trigger: "", events: [], outputs: {}, status: {}, report: "", approvedAt: null, alerts: [] });
+const blankRun = () => ({ id: 0, started: null, at: "", profile: "", state: "idle", trigger: "", events: [], outputs: {}, status: {}, report: "", approvedAt: null, alerts: [], proposals: [], decisions: null, decision: "" });
 let R = blankRun(); let drawerId = null;
 const clock = (ms) => { const s = Math.max(0, Math.round(ms / 1000)); return `+${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
 function log(text, agentId, mark) {
@@ -751,13 +780,13 @@ function log(text, agentId, mark) {
 const stLabel = (s) => ({ working: "Working", searching: "Searching the web", done: "Handed off", error: "Needs attention" }[s] || "Waiting");
 const stClass = (s) => (s === "searching" ? "working" : s || "waiting");
 const doneCount = (r) => AGENTS.filter((a) => r.status[a.id] === "done").length;
-const resultLine = (r) => `${doneCount(r)} of ${AGENTS.length} agents handed off` + (r.approvedAt ? ", decision approved" : r.state === "checkpoint" ? ", waiting on your decision" : r.state === "attention" ? ", one agent needs attention" : "");
+const resultLine = (r) => `${doneCount(r)} of ${AGENTS.length} agents handed off` + (r.approvedAt ? ", decision recorded" : r.state === "review" ? ", waiting on your approval of proposed changes" : r.state === "checkpoint" ? ", waiting on your decision" : r.state === "attention" ? ", one agent needs attention" : "");
 
 function renderLive() { const [label, cls] = STATE[R.state]; $("liveLabel").textContent = label; $("liveDot").className = "d " + cls; }
 function renderKpis() {
   const finished = runs.filter((r) => r.state !== "running");
-  const good = finished.filter((r) => r.state === "checkpoint" || r.state === "approved").length;
-  const alerts = runs.reduce((n, r) => n + r.alerts.length + (r.state === "checkpoint" ? 1 : 0), 0);
+  const good = finished.filter((r) => ["review", "checkpoint", "approved"].includes(r.state)).length;
+  const alerts = runs.reduce((n, r) => n + r.alerts.length + (r.state === "checkpoint" || r.state === "review" ? 1 : 0), 0);
   const k = [[runs.length, "Runs this session"], [finished.length ? Math.round((good / finished.length) * 100) + "%" : "n/a", "Success rate"], [alerts, "Alerts"], [runs.reduce((n, r) => n + doneCount(r), 0), "Handoffs"]];
   $("kpis").innerHTML = k.map((x) => `<div class="kpi"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
 }
@@ -768,14 +797,14 @@ function renderMap() {
     <button class="node s-${stClass(s)}" data-a="${a.id}" aria-label="${a.name}, ${a.role}. ${stLabel(s)}. Open profile">
       <span class="who"><span class="av" style="background:${a.color}">${a.name[0]}</span><span><span class="nm">${a.name}</span><br><span class="rl">${a.role}</span></span></span>
       <span class="st"><i class="sd"></i><span id="mc_${a.id}">${stLabel(s)}</span></span>
-    </button><div class="edge${R.outputs[a.id] ? " live" : ""}" aria-hidden="true"><span>${GATE_LABEL[a.id]}</span></div>`; }).join("") + `
+    </button><div class="edge${a.id === "opendoor" && R.state === "review" ? " ask" : R.outputs[a.id] && (a.id !== "opendoor" || R.decisions) ? " live" : ""}" aria-hidden="true"><span>${a.id === "opendoor" && (R.state === "review" || R.decisions) ? "approval" : GATE_LABEL[a.id]}</span></div>`; }).join("") + `
     <div class="node you s-${you[0]}"><span class="who"><span class="av" style="background:var(--gold);color:var(--navy)">Y</span><span><span class="nm">You</span><br><span class="rl">Checkpoint</span></span></span><span class="st"><i class="sd"></i>${you[1]}</span></div>`;
 }
 function renderRoster() {
   $("roster").innerHTML = AGENTS.map((a) => { const s = R.status[a.id]; return `<li><button data-a="${a.id}" class="s-${stClass(s)}"><span class="av" style="background:${a.color}">${a.name[0]}</span><span><span class="nm">${a.name}</span><br><span class="rl">${a.role}</span></span><span class="st"><i class="sd"></i>${stLabel(s)}</span></button></li>`; }).join("");
 }
 function renderAlerts() {
-  const items = runs.flatMap((r) => [...r.alerts.map((x) => ({ cls: "bad", text: `Run ${r.id}, ${x.at}: ${x.text}` })), ...(r.state === "checkpoint" ? [{ cls: "wait", text: `Run ${r.id} is waiting on your decision at the checkpoint.` }] : [])]);
+  const items = runs.flatMap((r) => [...r.alerts.map((x) => ({ cls: "bad", text: `Run ${r.id}, ${x.at}: ${x.text}` })), ...(r.state === "review" ? [{ cls: "wait", text: `Run ${r.id} is waiting on your approval of proposed changes.` }] : []), ...(r.state === "checkpoint" ? [{ cls: "wait", text: `Run ${r.id} is waiting on your decision at the checkpoint.` }] : [])]);
   $("alerts").innerHTML = items.length ? items.map((x) => `<li class="${x.cls}">${esc(x.text)}</li>`).join("") : `<li class="none">No alerts. Nothing needs your attention.</li>`;
 }
 function renderTimeline() {
@@ -793,10 +822,16 @@ function renderRuns() {
   $("runsBody").innerHTML = runs.length ? runs.slice().reverse().map((r) => `<tr data-r="${r.id}" tabindex="0" aria-selected="${r === R}"><td class="mono">${r.at}</td><td>${esc(r.profile)}</td><td><span class="rs rs-${STATE[r.state][1]}">${STATE[r.state][0]}</span></td><td>${esc(r.trigger)}</td><td>${resultLine(r)}</td></tr>`).join("")
     : `<tr><td colspan="5" class="muted">No runs yet.</td></tr>`;
 }
-function syncGate() { const locked = R.state !== "checkpoint"; $("gate").classList.toggle("locked", locked); $("approve").disabled = locked; $("sendBackOpen").disabled = locked; if (locked) $("sendBackBox").hidden = true; }
+let gate1Key = "";
+function syncGate1() {
+  const show = R.state === "review"; $("gate1").hidden = !show; if (!show) { gate1Key = ""; return; }
+  const key = R.id + "|" + R.proposals.join("|"); if (key === gate1Key) return; gate1Key = key;
+  $("gate1List").innerHTML = propsHtml(R.proposals, [], "rp_dec");
+}
+function syncGate() { syncGate1(); const locked = R.state !== "checkpoint"; $("gate").classList.toggle("locked", locked); $("approve").disabled = locked; $("sendBackOpen").disabled = locked; if (locked) $("sendBackBox").hidden = true; }
 function renderAnswers() {
   $("answers").hidden = !R.report; if (!R.report) return;
-  $("answerStamp").textContent = `Approved by a human reviewer on ${R.approvedAt}. Verify each supplier before any outreach.`;
+  $("answerStamp").textContent = `Decision recorded by a human reviewer on ${R.approvedAt}: ${R.decision}. Verify each candidate before any outreach.`;
   $("answerTags").innerHTML = usesTags(["need", "musts", "criteria", "smallbiz"]); $("answerOut").innerHTML = md(R.report);
 }
 function renderStatus() { renderLive(); renderKpis(); renderMap(); renderRoster(); renderAlerts(); renderRuns(); syncGate(); if (drawerId) renderDrawer(); }
@@ -815,7 +850,7 @@ function renderDrawer() {
     <p>${esc(a.job)}</p>
     <h4>What ${a.name} does</h4><ol>${steps.map((x) => `<li>${esc(x.length > 260 ? x.slice(0, 260) + " ..." : x)}</li>`).join("")}</ol>
     <h4>What starts ${a.name}</h4><p>${prev ? `${prev.name} finishes and hands over ${esc(prev.handoff)}.` : "The trigger: a new sourcing request with its requirements. The same run can start on a schedule or from an event."}</p>
-    <h4>Gets work from</h4><p>${i ? AGENTS.slice(0, i).map((p) => `${p.name} (${esc(p.handoff)})`).join(", ") : "Your Sourcing Profile"}</p>
+    <h4>Gets work from</h4><p>${i ? AGENTS.slice(0, i).map((p) => `${p.name} (${esc(p.handoff)})`).join(", ") : "Your requirements"}</p>
     <h4>Hands work to</h4><p>${next ? `${next.name}, ${next.role}` : "You, at the checkpoint"}: ${esc(a.handoff)}</p>
     <h4>Tools</h4><p>${a.search ? "Web search, up to three searches per run" : "None. It reads only what it is given"}</p>
     <div class="tags">${usesTags(a.uses)}</div>
@@ -843,6 +878,7 @@ $("closeAll").onclick = () => AGENTS.forEach((a) => { $("wd_" + a.id).open = fal
 async function runAgent(idx, note) {
   const a = AGENTS[idx];
   const handoffs = AGENTS.slice(0, idx).filter((p) => R.outputs[p.id]).map((p) => ({ name: `${p.name}, ${p.role}`, text: R.outputs[p.id] }));
+  if (idx > OI && R.decisions) handoffs.push({ name: "the buyer's decisions on proposed changes", text: decisionsText(R.decisions) });
   AGENTS.slice(0, idx).forEach((p) => { if (!KEEP_OPEN.includes(p.id)) $("wd_" + p.id).open = false; });
   R.status[a.id] = "working"; delete R.outputs[a.id]; renderStatus();
   const sec = $("ws_" + a.id), det = $("wd_" + a.id), out = $("wo_" + a.id), wc = $("wc_" + a.id);
@@ -855,7 +891,7 @@ async function runAgent(idx, note) {
       () => { if (R.status[a.id] !== "searching") { R.status[a.id] = "searching"; chip(wc, "working", "Searching the web"); log(`${a.name} is searching the web.`, a.id, "search"); renderStatus(); } });
     R.outputs[a.id] = text; out.innerHTML = md(text); R.status[a.id] = "done"; chip(wc, "done", "Handed off"); sec.classList.remove("working"); sec.classList.add("done");
     const next = AGENTS[idx + 1];
-    log(next ? `${a.name} handed ${a.handoff} to ${next.name}.` : `${a.name} handed ${a.handoff} to you.`, a.id, "handoff");
+    log(a.id === "opendoor" && next ? `${a.name} finished ${a.handoff} and sent her proposed changes to you.` : next ? `${a.name} handed ${a.handoff} to ${next.name}.` : `${a.name} handed ${a.handoff} to you.`, a.id, "handoff");
     renderStatus(); return true;
   } catch (e) {
     R.status[a.id] = "error"; chip(wc, "error"); sec.classList.remove("working"); out.innerHTML = `<p><strong>${esc(e.message)}</strong></p>`;
@@ -864,14 +900,26 @@ async function runAgent(idx, note) {
   }
 }
 async function runFrom(start, note) {
-  R.approvedAt = null; R.report = ""; R.state = "running"; $("runAll").disabled = true; renderAnswers(); renderStatus();
-  let ok = true;
-  for (let i = start; i < AGENTS.length && ok; i++) ok = await runAgent(i, i === start ? note : undefined);
-  $("runAll").disabled = false; R.state = ok ? "checkpoint" : "attention";
-  if (ok) log("All five agents finished. The checkpoint is waiting for you.", null, "you");
+  if (start <= OI) { R.decisions = null; R.proposals = []; }
+  R.approvedAt = null; R.report = ""; R.decision = ""; R.state = "running"; $("runAll").disabled = true; renderAnswers(); renderStatus();
+  let ok = true, paused = false;
+  for (let i = start; i < AGENTS.length && ok; i++) {
+    ok = await runAgent(i, i === start ? note : undefined);
+    // The run stops after the barrier review so the buyer can approve, reject or hold each proposed change.
+    if (ok && i === OI && i < AGENTS.length - 1) { R.proposals = proposalsOf(R.outputs.opendoor); if (R.proposals.length) { paused = true; break; } R.decisions = []; }
+  }
+  $("runAll").disabled = false; R.state = !ok ? "attention" : paused ? "review" : "checkpoint";
+  if (paused) log(`Olivia proposed ${R.proposals.length} change${R.proposals.length === 1 ? "" : "s"} to your requirements. The run is waiting for your approval.`, null, "you");
+  else if (ok) log("All five agents finished. The checkpoint is waiting for you.", null, "you");
   renderStatus();
-  if (ok) $("gate").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  if (ok) $(paused ? "gate1" : "gate").scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
+$("gate1Go").onclick = () => guarded(async () => {
+  R.decisions = readProps(R.proposals, "rp_dec"); const n = (d) => R.decisions.filter((x) => x.decision === d).length;
+  log(`You approved ${n("Approved")}, rejected ${n("Rejected")} and held ${n("Hold")} of Olivia's proposed changes. The barrier review and your decisions went to Sloane.`, null, "you");
+  await runFrom(OI + 1);
+});
+$("runDecision").innerHTML = DECISIONS.map((d) => `<option>${d}</option>`).join("");
 $("runAll").onclick = () => guarded(async () => {
   R = { ...blankRun(), id: runs.length + 1, started: Date.now(), at: now(), profile: PROFILES[activeProfile].name, trigger: "Started by you" };
   runs.push(R); renderAll(); log(`Run ${R.id} started on ${R.profile}.`, null, "start"); await runFrom(0);
@@ -885,18 +933,20 @@ $("sendBack").onclick = () => guarded(async () => {
 });
 $("approve").onclick = () => guarded(async () => {
   R.approvedAt = new Date().toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
-  log("You approved the agents' work.", null, "you"); R.state = "running"; renderStatus();
-  $("answers").hidden = false; $("answerStamp").textContent = `Approved by a human reviewer on ${R.approvedAt}. Verify each supplier before any outreach.`;
+  R.decision = $("runDecision").value; log(`You recorded your decision: ${R.decision}.`, null, "you"); R.state = "running"; renderStatus();
+  $("answers").hidden = false; $("answerStamp").textContent = `Decision recorded by a human reviewer on ${R.approvedAt}: ${R.decision}. Verify each candidate before any outreach.`;
   $("answerTags").innerHTML = usesTags(["need", "musts", "criteria", "smallbiz"]);
   const handoffs = AGENTS.map((a) => ({ name: `${a.name}, ${a.role}`, text: R.outputs[a.id] }));
+  if (R.decisions) handoffs.push({ name: "the buyer's decisions on proposed changes", text: decisionsText(R.decisions) });
+  handoffs.push({ name: "the buyer's decision at the checkpoint", text: R.decision });
   const t = await runInto({ kind: "report", handoffs }, $("answerOut"), null);
   R.report = t || "";
-  if (t) { R.state = "approved"; log("The decision report was written after your approval.", null, "done"); }
-  else { R.approvedAt = null; R.state = "checkpoint"; R.alerts.push({ at: now(), text: "The decision report did not finish. Approve again to retry." }); }
+  if (t) { R.state = "approved"; log("The decision report was written after your decision.", null, "done"); }
+  else { R.approvedAt = null; R.state = "checkpoint"; R.alerts.push({ at: now(), text: "The decision report did not finish. Record your decision again to retry." }); }
   renderStatus(); $("answers").scrollIntoView({ behavior: "smooth", block: "nearest" });
 });
 function record() {
-  const p = profile(); let t = `SOURCING DECISION RECORD\nApproved by a human reviewer on ${R.approvedAt}\n\nSOURCING PROFILE\n`;
+  const p = profile(); let t = `SOURCING DECISION RECORD\nDecision recorded by a human reviewer on ${R.approvedAt}: ${R.decision}\n${R.decisions && R.decisions.length ? "\nPROPOSED CHANGES AND YOUR DECISIONS\n" + R.decisions.map((x) => `${x.decision}: ${x.text}`).join("\n") + "\n" : ""}\nREQUIREMENTS\n`;
   FIELDS.forEach((f) => { if (p[f.id].trim()) t += `${f.label}\n${p[f.id].trim()}\n\n`; });
   t += `${"=".repeat(60)}\nDECISION REPORT\n${"=".repeat(60)}\n${R.report}\n\n`;
   AGENTS.forEach((a) => { t += `${"=".repeat(60)}\n${WORK[a.id].toUpperCase()} (${a.name}, ${a.role})\n${"=".repeat(60)}\n${R.outputs[a.id] || ""}\n\n`; });
@@ -1001,16 +1051,18 @@ const sheetNamer = () => { const used = new Set(); return (name) => { let n = na
 function runWorkbook() {
   const p = profile(); const sheets = []; const nm = sheetNamer();
   const add = (name, rows, widths, tab) => sheets.push({ name: nm(name), rows, widths, tab });
-  add("Summary", [[cell("My sourcing results", XF.title)], [cell("AI does the legwork. You make the call.", XF.sub)], [], H("Field", "Value"), [cell("Saved", XF.label), new Date().toLocaleString()], [cell("Profile", XF.label), PROFILES[activeProfile].name], [cell("Human decision", XF.label), R.approvedAt ? `Approved ${R.approvedAt}` : "Open"],
+  add("Summary", [[cell("My sourcing results", XF.title)], [cell("AI does the legwork. You make the call.", XF.sub)], [], H("Field", "Value"), [cell("Saved", XF.label), new Date().toLocaleString()], [cell("Profile", XF.label), PROFILES[activeProfile].name], [cell("Human decision", XF.label), R.approvedAt ? `${R.decision}. Recorded ${R.approvedAt}` : stepApprovedAt ? `${$("stepDecision").value}. Recorded ${stepApprovedAt}` : "Open"],
     ...FIELDS.map((f) => [cell(f.label, XF.label), p[f.id].trim()]), [], [cell("Every supplier and fact stays unverified until a person confirms it.", XF.note)]], [30, 110], "1F2A44");
   const full = [H("Source", "Output")];
   if (AGENTS.some((a) => R.outputs[a.id])) {
-    add("Document findings", sheetRows("docs")); add("Barriers", sheetRows("opendoor")); add("Vendors sourced", sheetRows("scout")); add("Evaluation", sheetRows("evaluator"));
+    add("Document findings", sheetRows("docs")); add("Barriers", sheetRows("opendoor"));
+    if (R.decisions && R.decisions.length) add("Approvals", [H("Proposed change", "Your decision"), ...R.decisions.map((x) => [x.text, x.decision])], [100, 18], "C9A24D"); add("Vendors sourced", sheetRows("scout")); add("Evaluation", sheetRows("evaluator"));
     if (R.report) add("Decision report", [H("Decision report"), ...R.report.split("\n").filter((l) => l.trim()).map((l) => /^#+\s/.test(l) ? [cell(l.replace(/^#+\s*/, ""), XF.label)] : [l.replace(/\*\*/g, "")])], [120], "C9A24D");
     add("Run timeline", [H("Elapsed", "Time", "Event"), ...R.events.map((e) => [clock(e.t), e.at, e.text])], [12, 16, 100], "6E7787");
     AGENTS.forEach((a) => { if (R.outputs[a.id]) full.push([cell(`Agent: ${a.name}, ${a.role}`, XF.label), R.outputs[a.id]]); });
   }
   STEPS.forEach((st, n) => { if (stepOut[st.id]) { add(`Step ${n + 1} ${st.keep}`, linesOrTables(stepOut[st.id])); full.push([cell(`Step ${n + 1}: ${st.title}`, XF.label), stepOut[st.id]]); } });
+  if (stepOut.incl && stepProposals.length) add("My approvals", [H("Proposed change", "Your decision"), ...stepDecisions().map((x) => [x.text, x.decision])], [100, 18], "C9A24D");
   if (stepReport) add("My decision report", [H("Decision report"), [cell(`Approved by you on ${stepApprovedAt}`, XF.note)], ...stepReport.split("\n").filter((l) => l.trim()).map((l) => /^#+\s/.test(l) ? [cell(l.replace(/^#+\s*/, ""), XF.label)] : [l.replace(/\*\*/g, "")])], [120], "C9A24D");
   schedRuns.forEach((t, i) => { add(`Weekly scan run ${i + 1}`, linesOrTables(t)); full.push([cell(`Weekly scan, run ${i + 1}`, XF.label), t]); });
   if (full.length === 1) return null;

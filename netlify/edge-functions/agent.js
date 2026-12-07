@@ -34,7 +34,7 @@ export default async (request) => {
 
   const payload = {
     model: Netlify.env.get("ANTHROPIC_MODEL") || "claude-sonnet-5-5",
-    max_tokens: 1800,
+    max_tokens: 3200,
     stream: true,
     system: built.system,
     messages: [{ role: "user", content: built.user }],
