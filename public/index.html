@@ -257,7 +257,10 @@ table.runs tr[data-r]:hover,table.runs tr[aria-selected=true]{background:#2A3757
 
 .wrap{display:block!important;max-width:1180px}
 .codebox{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#E6EAF0}
-.codebox input{width:150px;background:#fff}
+.codebox input{width:140px;background:#fff}
+.codebox{flex-wrap:wrap}
+#codeMsg{font-weight:700;min-width:120px}
+#codeMsg.ok{color:#8FD6C4}#codeMsg.bad{color:#F5B3A8}
 .modes{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;margin-bottom:6px}
 .mode{flex:1 1 220px;text-align:left;border:1.5px solid var(--navy);background:var(--off);color:var(--navy);border-radius:10px;padding:10px 14px;min-height:58px}
 .mode b{display:block;font-family:'Space Grotesk',Inter,sans-serif;font-size:17px}
@@ -289,7 +292,7 @@ table.runs tr[data-r]:hover,table.runs tr[aria-selected=true]{background:#2A3757
     <div class="sub">Smarter Sourcing. Stronger Supplier Networks.</div>
     <h1>AI-Powered Procurement Center</h1>
   </div>
-  <label class="codebox" for="code">Access code <input type="password" id="code" autocomplete="off"></label>
+  <div class="codebox"><label for="code">Access code</label><input type="password" id="code" autocomplete="off"><button class="btn small gold" id="codeGo" type="button">Enter</button><span id="codeMsg" role="status"></span></div>
 </header>
 <div class="notice"><strong>Use an example or general, shareable information.</strong> Keep confidential pricing, personal data and restricted documents in your own files. This page saves nothing you type.</div>
 
@@ -578,6 +581,20 @@ function loadProfile(key) {
 $("profileSwitch").onclick = (e) => { const b = e.target.closest("button"); if (b && !busy) { loadProfile(b.dataset.p); toast("Requirements loaded. Same steps, new answers."); } };
 FIELDS.forEach((f) => $("f_" + f.id).addEventListener("input", refresh));
 
+let codeOk = false;
+async function checkCode() {
+  const m = $("codeMsg"); const code = $("code").value.trim(); codeOk = false;
+  if (!code) { m.className = "bad"; m.textContent = "Type the code first"; $("code").focus(); return false; }
+  m.className = ""; m.textContent = "Checking ...";
+  try {
+    const res = await fetch("/api/agent", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind: "check", code }) });
+    codeOk = res.ok; m.className = codeOk ? "ok" : "bad"; m.textContent = codeOk ? "\u2713 Code accepted. You are ready." : "That code did not match";
+  } catch { m.className = "bad"; m.textContent = "Could not check the code. Try again."; }
+  return codeOk;
+}
+$("codeGo").onclick = checkCode;
+$("code").addEventListener("keydown", (e) => { if (e.key === "Enter") checkCode(); });
+$("code").addEventListener("input", () => { codeOk = false; $("codeMsg").className = ""; $("codeMsg").textContent = ""; });
 function ready() {
   if (busy) { toast("Something is still running"); return false; }
   if (!$("code").value.trim()) { toast("Enter the access code first"); $("code").focus(); return false; }
@@ -1121,7 +1138,7 @@ function refresh() {
 renderAll(); renderScore(); loadProfile("hvac");
 
 // Hook used while building and rehearsing: ?code=...&tab=...
-if (qs.get("code")) $("code").value = qs.get("code");
+if (qs.get("code")) { $("code").value = qs.get("code"); checkCode(); }
 if (qs.get("tab")) show(qs.get("tab"));
 window.__cc = { show, loadProfile };
 </script>

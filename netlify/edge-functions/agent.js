@@ -23,6 +23,8 @@ export default async (request) => {
     return json({ error: "That access code did not match." }, 401);
   }
 
+  // The page checks the access code as soon as it is entered, before anything runs.
+  if (body.kind === "check") return json({ ok: true }, 200);
   const key = Netlify.env.get("ANTHROPIC_API_KEY");
   if (!key) return json({ error: "The server is missing its API key." }, 500);
 
