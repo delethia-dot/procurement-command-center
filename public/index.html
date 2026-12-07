@@ -163,6 +163,8 @@ body.present .out,body.present .lead{font-size:17px}
     <label for="code" style="margin-top:14px">Access code</label>
     <input type="password" id="code" autocomplete="off">
     <p class="hint" style="margin-top:4px">Your facilitator will share the code.</p>
+    <button class="btn primary" id="saveWork" style="width:100%;margin-top:12px">Save my work to Excel</button>
+    <p class="hint" style="margin-top:4px">One workbook with everything you ran on this page.</p>
   </aside>
 
   <main>
@@ -723,24 +725,38 @@ function workbook(sheets) {
   ];
   return zip(files);
 }
-function runWorkbook() {
-  const p = profile();
-  return workbook([
-    { name: "Run summary", rows: [["Field", "Value"], ["Saved", new Date().toLocaleString()], ["Profile", PROFILES[activeProfile].name], ["Human decision", approvedAt ? `Approved ${approvedAt}` : "Open"], ...FIELDS.map((f) => [f.label, p[f.id].trim()]), [], ["Note", "Every supplier and fact stays unverified until a person confirms it."]] },
-    { name: "Vendors sourced", rows: sheetRows("scout") },
-    { name: "Evaluation", rows: sheetRows("evaluator") },
-    { name: "Barriers", rows: sheetRows("opendoor") },
-    { name: "Document findings", rows: sheetRows("docs") },
-    { name: "Decision report", rows: [["Decision report"], ...reportText.split("\n").map((l) => [l.replace(/^#+\s*/, "").replace(/\*\*/g, "")])] },
-    { name: "Activity log", rows: [["Time", "Event"], ...[...$("log").querySelectorAll("li")].reverse().map((li) => [li.querySelector("time").textContent, li.textContent.slice(li.querySelector("time").textContent.length)])] },
-    { name: "Full outputs", rows: [["Agent", "Role", "Output"], ...AGENTS.map((a) => [a.name, a.role, outputs[a.id] || ""])] },
-  ]);
+function linesOrTables(text) {
+  const t = tablesOf(text); const rows = [];
+  t.forEach((tb, i) => { if (i) rows.push([]); rows.push(...tb); });
+  if (rows.length) rows.push([]);
+  rows.push(["Full text"], ...String(text || "").split("\n").filter((l) => l.trim() && !/^\s*\|/.test(l)).map((l) => [l.replace(/^#+\s*/, "").replace(/\*\*/g, "")]));
+  return rows;
 }
-$("dlBook").onclick = () => {
-  const url = URL.createObjectURL(runWorkbook());
-  const a = Object.assign(document.createElement("a"), { href: url, download: "sourcing-run.xlsx" });
-  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); log("You saved this run to an Excel workbook.");
-};
+function runWorkbook() {
+  const p = profile(); const sheets = []; const used = new Set();
+  const add = (name, rows) => { let n = name.replace(/[\[\]:*?\/\\]/g, " ").slice(0, 31).trim(), k = 2; while (used.has(n)) n = name.slice(0, 28) + " " + k++; used.add(n); sheets.push({ name: n, rows }); };
+  add("Summary", [["Field", "Value"], ["Saved", new Date().toLocaleString()], ["Profile", PROFILES[activeProfile].name], ["Human decision", approvedAt ? `Approved ${approvedAt}` : "Open"], ...FIELDS.map((f) => [f.label, p[f.id].trim()]), [], ["Note", "Every supplier and fact stays unverified until a person confirms it."]]);
+  const full = [["Source", "Output"]];
+  if (AGENTS.some((a) => outputs[a.id])) {
+    add("Vendors sourced", sheetRows("scout")); add("Evaluation", sheetRows("evaluator")); add("Barriers", sheetRows("opendoor")); add("Document findings", sheetRows("docs"));
+    if (reportText) add("Decision report", [["Decision report"], ...reportText.split("\n").map((l) => [l.replace(/^#+\s*/, "").replace(/\*\*/g, "")])]);
+    add("Activity log", [["Time", "Event"], ...[...$("log").querySelectorAll("li")].reverse().map((li) => [li.querySelector("time").textContent, li.textContent.slice(li.querySelector("time").textContent.length)])]);
+    AGENTS.forEach((a) => { if (outputs[a.id]) full.push([`Agent: ${a.name}, ${a.role}`, outputs[a.id]]); });
+  }
+  Object.entries(promptOutputs).forEach(([id, t]) => { add(`Prompt ${P(id).title}`, linesOrTables(t)); full.push([`Prompt: ${P(id).title}`, t]); });
+  flowOut.forEach((t, i) => { add(`Workflow step ${i + 1}`, linesOrTables(t)); full.push([`Workflow step ${i + 1}: ${P(WORKFLOW[i]).title}`, t]); });
+  schedRuns.forEach((t, i) => { add(`Weekly scan run ${i + 1}`, linesOrTables(t)); full.push([`Weekly scan, run ${i + 1}`, t]); });
+  if (full.length === 1) return null;
+  add("Full outputs", full);
+  return workbook(sheets);
+}
+function saveWorkbook() {
+  const wb = runWorkbook(); if (!wb) { toast("Run a prompt, a workflow step or the agents first"); return; }
+  const url = URL.createObjectURL(wb);
+  const a = Object.assign(document.createElement("a"), { href: url, download: "my-sourcing-work.xlsx" });
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); log("You saved your work to an Excel workbook."); toast("Workbook saved");
+}
+$("dlBook").onclick = saveWorkbook; $("saveWork").onclick = saveWorkbook;
 
 // ---------- ask the agents ----------
 const history = [];
@@ -779,6 +795,8 @@ function kitItems() {
     { name: "Workflow: the four prompts in order", note: "Run them one after another in the same chat.", text: WORKFLOW.map((id, i) => `STEP ${i + 1}: ${P(id).title}\n\n${render(promptText(P(id)), p)}`).join("\n\n----------\n\n") },
     { name: "Scheduled task: weekly supplier intelligence", note: "Set it once and it reports every week.", text: `${schedSentence()}\n\n${render(promptText(P("E")), p)}` },
     ...AGENTS.map((a) => ({ name: `Agent instructions: ${a.name}, ${a.role} (your profile)`, note: a.job, text: render(agentInstructions(a), p) })),
+    { name: "All five agents in one chat (works in ChatGPT, Copilot, Claude and Gemini)", note: "One set of instructions that runs the five jobs in order and stops for your approval.", text: oneChat(p) },
+    { name: "Excel workbook layout", note: "Ask any AI tool for these tables, then paste each into its own sheet.", text: "After each step, ask: \"Give me that table again as plain rows I can paste into Excel.\"\n\nSheet 1, Summary: your Sourcing Profile and the date\nSheet 2, Vendors sourced: supplier, location, capabilities, business size status, ownership certification, evidence status, source, date\nSheet 3, Evaluation: supplier, each mandatory qualification with its evidence status, screening result, ratings, score\nSheet 4, Barriers: requirement, likely effect, alternative for review, trade-off, owner\nSheet 5, Document findings: clause, point of view, issue, question\nSheet 6, Decision: what you approved, when, and what you sent back" },
     { name: "Agent design canvas (blank)", note: "Ten questions to answer before you build any agent.", text: ["Purpose: [the one job this agent does]", "Inputs: [what a person must give it]", "Knowledge and policies: [documents and rules it must follow]", "Tools and access: [what it may search or open]", "Process steps: [the numbered steps, in order]", "Outputs: [the headings and tables it returns]", "Guardrails: [what it must never do]", "Tests: [the cases you will run before trusting it]", "Trigger: [what starts it: a person, a schedule or an event]", "Accountability: [who reviews it and who maintains it]"].join("\n") },
     { name: "Sourcing procedure (template)", note: "The ten-step procedure the agents follow.", text: SOP },
     { name: "Weighted scorecard (template)", note: "The fixed formula behind the Scorecard tab.", text: `Score = the sum of (weight x rating / 5) across criteria. Weights total 100. Ratings run 1 to 5.\nOnly suppliers with a preliminary pass and a rating on every criterion are ranked. Ties stay ties.\n\nCriterion | Weight | Rating (1 to 5) | Points\n${CRITERIA.map((c) => `${c.name} | ${c.weight} | [ ] | [ ]`).join("\n")}` },
@@ -790,6 +808,27 @@ function kitItems() {
     { name: "Readiness checklist", note: "Confirm each item before you deploy anything.", text: READINESS.map((r) => `[ ] ${r}`).join("\n") },
     { name: "30-day action plan", note: "One use case, four weeks.", text: PLAN30.map((w) => `${w[0]}: ${w[1]}`).join("\n") },
   ];
+}
+function oneChat(p) {
+  const steps = AGENTS.map((a, i) => `STAGE ${i + 1}: ${a.role.toUpperCase()}\n${a.instructions.split("STEPS")[1].split("OUTPUT")[0].trim()}\nReturn: ${a.instructions.split("OUTPUT")[1].trim()}`).join("\n\n");
+  return render(`You are my sourcing assistant. You will do five jobs in order, the way a team of five agents would. Finish one stage, show me the result, then go to the next.
+
+MY SOURCING PROFILE
+Sourcing need: {{need}}
+Mandatory qualifications: {{musts}}
+Evaluation criteria: {{criteria}}
+Small business participation: {{smallbiz}}
+Sample document: {{document}}
+
+${steps}
+
+CHECKPOINT
+After stage 5, stop and ask me: "Do you approve this work, or should I redo a stage?" Wait for my answer.
+
+AFTER I APPROVE
+Write two short sections: "How AI helped me better source vendors for my supply chain" and "How AI helped me get more small business vendors in my supply chain". Then give me each table again as plain rows I can paste into Excel.
+
+${RULES}`, p);
 }
 const kitAll = () => `AI-POWERED PROCUREMENT TOOLKIT\nInk & Prosper\n\n` + kitItems().map((k) => `${"=".repeat(64)}\n${k.name.toUpperCase()}\n${"=".repeat(64)}\n${k.text}`).join("\n\n");
 function renderKit() { $("kitList").innerHTML = kitItems().map((k, i) => `<div class="kitrow"><div><strong>${esc(k.name)}</strong><p>${esc(k.note)}</p></div><button class="btn small" data-k="${i}">Copy</button></div>`).join(""); }
