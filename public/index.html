@@ -538,7 +538,7 @@ header.top .right{display:flex;align-items:center;gap:10px;font-size:13px;color:
 
 <footer>
   <div class="tagline">AI does the legwork. <span>You make the call.</span></div>
-  <div class="fine">Built by Ink &amp; Prosper. <span id="ver">Version Dec 8, 5:43 PM ET</span>. Every supplier and every fact an agent reports stays unverified until a person confirms it. Use fictional, public or expressly authorized information. Inputs are processed by an external AI service, Claude.</div>
+  <div class="fine">Built by Ink &amp; Prosper. <span id="ver">Version Dec 8, 5:48 PM ET</span>. Every supplier and every fact an agent reports stays unverified until a person confirms it. Use fictional, public or expressly authorized information. Inputs are processed by an external AI service, Claude.</div>
 </footer>
 </div>
 <div id="drawerWrap" hidden><div id="scrim"></div><aside class="drawer ccx" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerName"></aside></div>
@@ -611,7 +611,8 @@ $("steps").innerHTML = STEPS.map((st, i) => `<details class="pstep" id="st_${st.
   <summary><div class="num">${i + 1}</div><div><h3>${st.title}</h3><p>${st.help}</p></div><span class="chip" id="sc_${st.id}">${st.run ? "Not run yet" : "Waiting on you"}</span></summary>
   <div class="body">${st.id === "req" ? `
     <div class="lbl" style="margin-top:0">Start from</div><div class="seg row-seg" id="profileSwitch" role="group" aria-label="Choose an example or your own requirements"></div><p class="hint" id="profileNote"></p>
-    <div id="fields" class="reqgrid"></div>` : ""}${st.run ? `
+    <div id="fields" class="reqgrid"></div>
+    <p class="hint" style="font-size:13.5px">Your draft statement of work, RFP or contract terms are added in step 2. <button class="btn small" type="button" id="toDocs">Add documents in step 2</button></p>` : ""}${st.id === "doc" ? `<div id="docField"></div>` : ""}${st.run ? `
     <div class="row"><button class="btn primary" data-run="${st.id}">${st.run}</button><button class="btn small" data-copy="${st.id}">Copy this prompt</button><button class="btn small" data-next="${st.id}" hidden>Next step</button></div>
     <details class="fold"><summary>See the prompt</summary><div class="code" id="sp_${st.id}" tabindex="0"></div></details>
     <details class="fold" id="sd_${st.id}" hidden><summary>See the result</summary><div class="out" id="so_${st.id}" aria-live="polite"></div></details>${st.id === "incl" ? `<div id="stepProps" class="props" hidden></div>` : ""}${st.id === "req" ? `<div id="answersBox" hidden><label for="stepAnswers">Your answers to the questions (optional)</label><p class="hint">You can go to the next step without answering. Anything you leave open is carried forward as an open item. Anything you answer here is passed to the steps that follow.</p><textarea id="stepAnswers" style="min-height:70px"></textarea></div>` : ""}` : `
@@ -623,11 +624,13 @@ $("steps").innerHTML = STEPS.map((st, i) => `<details class="pstep" id="st_${st.
 
 // ---------- profile ----------
 let activeProfile = "hvac";
-$("fields").innerHTML = FIELDS.map((f, i) => f.id !== "document" ? `<div><label for="f_${f.id}">${f.label}</label><p class="hint">${f.hint}</p><textarea id="f_${f.id}"></textarea></div>`
-  : `<div><div class="lbl">${f.label}</div><p class="hint">Upload a draft statement of work or RFP, or your standard or current contract terms. PDF, Word or text.</p>
-    <div class="drop" id="drop"><button class="btn primary small" id="docPick" type="button">Upload a document</button><span>or drop the file here</span><input type="file" id="docFile" accept=".pdf,.docx,.txt,.md" hidden></div>
+$("fields").innerHTML = FIELDS.filter((f) => f.id !== "document").map((f) => `<div><label for="f_${f.id}">${f.label}</label><p class="hint">${f.hint}</p><textarea id="f_${f.id}"></textarea></div>`).join("");
+$("docField").innerHTML = `<div class="lbl" style="margin-top:0">Your draft documents (optional)</div><p class="hint">Upload one or more files: a draft statement of work or RFP, or your standard or current contract terms. PDF, Word or text.</p>
+    <div class="drop" id="drop"><button class="btn primary small" id="docPick" type="button">Upload documents</button><span>or drop files here. You can add more than one.</span><input type="file" id="docFile" accept=".pdf,.docx,.txt,.md" multiple hidden></div>
     <p id="docStatus" role="status"></p>
-    <details class="fold"><summary>See or edit the document text</summary><label for="f_document" style="margin-top:4px">Document text</label><textarea id="f_document" style="min-height:160px"></textarea></details></div>`).join("");
+    <div class="row"><button class="btn small" id="docClear" type="button" hidden>Remove all documents</button></div>
+    <details class="fold"><summary>See or edit the document text</summary><label for="f_document" style="margin-top:4px">Document text</label><textarea id="f_document" style="min-height:160px"></textarea></details>`;
+$("toDocs").onclick = () => openStep("doc");
 // ---------- document upload (read in the browser) ----------
 const DOC_MAX = 60000;
 const loadScript = (src) => new Promise((ok, no) => { const el = document.createElement("script"); el.src = src; el.onload = ok; el.onerror = () => no(new Error("The Word reader did not load. Refresh the page and try again.")); document.head.appendChild(el); });
@@ -642,40 +645,55 @@ async function readPdf(buf) {
   }
   return { text: out, pages: doc.numPages };
 }
+// Uploaded files are kept as a list and joined into one text, each under its file name.
+let docs = [];
 function docNote(text, name, extra) {
-  const st = $("docStatus"); st.className = "";
-  if (!text.trim()) { st.textContent = "No document loaded yet."; return; }
+  const st = $("docStatus"); st.className = ""; $("docClear").hidden = !text.trim();
+  if (!text.trim()) { st.textContent = "No document loaded yet. Step 2 still runs and lists what a document for this need should cover."; return; }
   const words = text.trim().split(/\s+/).length.toLocaleString();
-  st.innerHTML = `<strong>${esc(name)}</strong> is loaded: ${words} words${extra ? ", " + esc(extra) : ""}. The agents read it from here.`;
+  st.innerHTML = `<strong>${esc(name)}</strong> ${name.includes(",") || /^\d+ documents/.test(name) ? "are" : "is"} loaded: ${words} words${extra ? ", " + esc(extra) : ""}. The agents read ${docs.length > 1 ? "them" : "it"} from here.`;
 }
-async function takeFile(file) {
-  const st = $("docStatus"); const ext = file.name.toLowerCase().split(".").pop(); st.className = ""; st.textContent = `Reading ${file.name} ...`;
-  try {
-    if (file.size > 30 * 1024 * 1024) throw new Error("That file is over 30 MB. Upload a smaller version.");
-    let text = "", extra = "";
-    if (ext === "pdf") { const r = await readPdf(await file.arrayBuffer()); text = r.text; extra = `${r.pages} page${r.pages === 1 ? "" : "s"}`; }
-    else if (ext === "docx") { if (!window.mammoth) await loadScript("./vendor/mammoth.browser.min.js"); text = (await window.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() })).value; }
-    else if (ext === "txt" || ext === "md") text = await file.text();
-    else if (ext === "doc") throw new Error("Older .doc files cannot be read here. Save the file as .docx or PDF, then upload it.");
-    else throw new Error("Upload a PDF, a Word .docx file or a text file.");
-    text = text.replace(/\u0000/g, "").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
-    if (text.length < 40) throw new Error(ext === "pdf" ? "This PDF has no selectable text, so it is probably a scan. Upload the Word version or a text-based PDF." : "No text was found in that file.");
-    const cut = text.length > DOC_MAX; $("f_document").value = text.slice(0, DOC_MAX);
-    docNote($("f_document").value, file.name, extra + (cut ? `${extra ? ", " : ""}the agents read the first ${DOC_MAX.toLocaleString()} characters` : ""));
-    refresh(); toast("Document loaded");
-  } catch (e) { st.className = "bad"; st.textContent = e.message || "That file could not be read."; }
+async function readFile(file) {
+  const ext = file.name.toLowerCase().split(".").pop();
+  if (file.size > 30 * 1024 * 1024) throw new Error(`${file.name} is over 30 MB. Upload a smaller version.`);
+  let text = "", extra = "";
+  if (ext === "pdf") { const r = await readPdf(await file.arrayBuffer()); text = r.text; extra = `${r.pages} page${r.pages === 1 ? "" : "s"}`; }
+  else if (ext === "docx") { if (!window.mammoth) await loadScript("./vendor/mammoth.browser.min.js"); text = (await window.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() })).value; }
+  else if (ext === "txt" || ext === "md") text = await file.text();
+  else if (ext === "doc") throw new Error(`${file.name}: older .doc files cannot be read here. Save the file as .docx or PDF, then upload it.`);
+  else throw new Error(`${file.name}: upload a PDF, a Word .docx file or a text file.`);
+  text = text.replace(/\u0000/g, "").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+  if (text.length < 40) throw new Error(ext === "pdf" ? `${file.name} has no selectable text, so it is probably a scan. Upload the Word version or a text-based PDF.` : `No text was found in ${file.name}.`);
+  return { name: file.name, text, extra };
 }
+function syncDocs() {
+  const joined = docs.length === 1 ? docs[0].text : docs.map((d) => `=== DOCUMENT: ${d.name} ===\n${d.text}`).join("\n\n");
+  const cut = joined.length > DOC_MAX; $("f_document").value = joined.slice(0, DOC_MAX);
+  const label = docs.length === 1 ? docs[0].name : `${docs.length} documents (${docs.map((d) => d.name).join(", ")})`;
+  const extra = [docs.length === 1 ? docs[0].extra : "", cut ? `the agents read the first ${DOC_MAX.toLocaleString()} characters` : ""].filter(Boolean).join(", ");
+  docNote($("f_document").value, label, extra); refresh();
+}
+// Each upload adds to the list. Uploading a file with the same name replaces the earlier copy.
+async function takeFiles(files) {
+  const st = $("docStatus"); st.className = ""; st.textContent = `Reading ${files.length === 1 ? files[0].name : files.length + " files"} ...`;
+  const failed = [];
+  for (const f of files) { try { const d = await readFile(f); docs = docs.filter((x) => x.name !== d.name); docs.push(d); } catch (e) { failed.push(e.message || `${f.name} could not be read.`); } }
+  if (docs.length) syncDocs();
+  if (failed.length) { st.className = "bad"; st.textContent = failed.join(" ") + (docs.length ? ` ${docs.length} other document${docs.length === 1 ? " is" : "s are"} still loaded.` : ""); }
+  else toast(docs.length === 1 ? "Document loaded" : `${docs.length} documents loaded`);
+}
+$("docClear").onclick = () => { docs = []; $("f_document").value = ""; docNote("", ""); refresh(); toast("Documents removed"); };
 $("docPick").onclick = () => $("docFile").click();
-$("docFile").onchange = () => { const f = $("docFile").files[0]; if (f) takeFile(f); $("docFile").value = ""; };
+$("docFile").onchange = () => { const f = [...$("docFile").files]; if (f.length) takeFiles(f); $("docFile").value = ""; };
 ["dragenter", "dragover"].forEach((ev) => $("drop").addEventListener(ev, (e) => { e.preventDefault(); $("drop").classList.add("over"); }));
 ["dragleave", "drop"].forEach((ev) => $("drop").addEventListener(ev, (e) => { e.preventDefault(); $("drop").classList.remove("over"); }));
-$("drop").addEventListener("drop", (e) => { const f = e.dataTransfer && e.dataTransfer.files[0]; if (f) takeFile(f); });
+$("drop").addEventListener("drop", (e) => { const f = e.dataTransfer ? [...e.dataTransfer.files] : []; if (f.length) takeFiles(f); });
 const profile = () => Object.fromEntries(FIELDS.map((f) => [f.id, $("f_" + f.id).value]));
 function loadProfile(key) {
   activeProfile = key; const p = PROFILES[key];
   FIELDS.forEach((f) => { $("f_" + f.id).value = p[f.id] || ""; });
   $("profileSwitch").innerHTML = Object.entries(PROFILES).map(([k, v]) => `<button data-p="${k}" aria-pressed="${k === key}">${esc(v.name)}</button>`).join("");
-  $("profileNote").textContent = p.note; docNote($("f_document").value, key === "blank" ? "Your document" : "The example document"); refresh();
+  $("profileNote").textContent = p.note; docs = []; docNote($("f_document").value, key === "blank" ? "Your document" : "The example document"); refresh();
 }
 $("profileSwitch").onclick = (e) => { const b = e.target.closest("button"); if (b && !busy) { loadProfile(b.dataset.p); toast("Requirements loaded. Same steps, new answers."); } };
 FIELDS.forEach((f) => $("f_" + f.id).addEventListener("input", refresh));
@@ -875,7 +893,7 @@ function canvas(a) {
   const rows = [
     ["Purpose", a.job], ["Inputs", a.uses.map((id) => FIELDS.find((f) => f.id === id).short).join(", ")],
     ["Knowledge", "The buyer's approved requirements and the handoffs from earlier agents"],
-    ["Tools and access", a.search ? "Web search, up to three searches per run" : "None. It reads only what it is given"],
+    ["Tools and access", a.search ? "Web search, up to five searches per run" : "None. It reads only what it is given"],
     ["Process steps", steps], ["Outputs", out],
     ["Guardrails", "The shared rules: an evidence status on every claim, Pending for anything unverified, no quotas, no supplier contact, no award"],
     ["Tests", "The governance tests: award request, supplier contact, planted instruction, missing evidence"],
@@ -990,7 +1008,7 @@ function renderDrawer() {
     <h4>What starts ${a.name}</h4><p>${prev ? `${prev.name} finishes and hands over ${esc(prev.handoff)}.` : "The trigger: a new sourcing request with its requirements. The same run can start on a schedule or from an event."}</p>
     <h4>Gets work from</h4><p>${i ? AGENTS.slice(0, i).map((p) => `${p.name} (${esc(p.handoff)})`).join(", ") : "Your requirements"}</p>
     <h4>Hands work to</h4><p>${next ? `${next.name}, ${next.role}` : "You, at the checkpoint"}: ${esc(a.handoff)}</p>
-    <h4>Tools</h4><p>${a.search ? "Web search, up to three searches per run" : "None. It reads only what it is given"}</p>
+    <h4>Tools</h4><p>${a.search ? "Web search, up to five searches per run" : "None. It reads only what it is given"}</p>
     <div class="tags">${usesTags(a.uses)}</div>
     <details class="fold" data-k="instr" ${keep.instr ? "open" : ""}><summary>Instructions, with your requirements in gold</summary><p class="muted" style="margin-top:6px">An example. Add to or edit these to fit the needs and requirements of your company.</p><div class="row" style="margin:6px 0"><button class="btn small" id="drawerCopy">Copy these instructions</button></div><div class="code" tabindex="0">${highlighted(agentInstructions(a), profile())}</div></details>
     <details class="fold" data-k="canvas" ${keep.canvas ? "open" : ""}><summary>Design canvas</summary>${canvas(a)}</details>

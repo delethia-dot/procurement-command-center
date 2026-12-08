@@ -42,7 +42,7 @@ export default async (request) => {
     messages: [{ role: "user", content: built.user }],
   };
   if (built.search) {
-    payload.tools = [{ type: "web_search_20250305", name: "web_search", max_uses: 3 }];
+    payload.tools = [{ type: "web_search_20250305", name: "web_search", max_uses: 5 }];
   }
 
   // Optional: set ANTHROPIC_THINKING to "off" in Netlify for faster, shorter runs.

@@ -143,7 +143,7 @@ You may also receive the buyer's decisions on Olivia's proposed changes. Apply o
 STEPS
 1. Write a search plan: the source types you will use (supplier directories, trade associations, local chambers, certification issuer registries, public websites) and three search strings the buyer can reuse.
 2. Search for suppliers that match the need and the location.
-3. List the suppliers you found, up to six. For each: name, location or service area, capabilities, business size status, ownership certification, evidence status, source link and date.
+3. List the suppliers you found, up to ten. Aim for at least ten when the market supports it, and include small businesses where you find them. For each: name, location or service area, capabilities, business size status, ownership certification, evidence status, source link and date.
 4. Say which sources you could not reach and what you could not confirm.
 
 OUTPUT
@@ -218,7 +218,7 @@ If earlier steps were run in this chat, use their results. If there are none, wo
 WHAT TO DO
 1. Identify any missing inputs first and list your questions.
 2. Write a search plan and three search strings I can reuse, including channels where small businesses are found.
-3. Research suppliers that match. Return the candidates you find, not a quota.
+3. Research suppliers that match. Return up to ten candidates. Report the ones you find, not a quota.
 4. For each candidate list: name, source, date, location or service area, capabilities, business size status and ownership certification (as separate facts), evidence for each mandatory qualification, unknowns and follow-up.
 5. Label supplier-reported claims and name any source you could not reach.
 
