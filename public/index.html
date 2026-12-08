@@ -313,6 +313,7 @@ table.runs tr[data-r]:hover,table.runs tr[aria-selected=true]{background:#2A3757
     <section id="v_steps" role="tabpanel">
       <p class="lead"><strong>You own AI. Don't let AI own you.</strong> See what is possible, from supplier discovery to document analysis to building a stronger supplier network. There are three ways to run the same process, so you can choose the one that fits your skills and what your company allows.</p>
       <p class="hint" style="font-size:13.5px;margin:-4px 0 12px">Open a step and run it. One step on its own is a prompt. The six steps in order, each building on the last, are a workflow. They cover the sourcing work that comes before a formal solicitation. Each run can take up to 60 seconds.</p>
+      <div class="row" style="justify-content:flex-end;margin:-4px 0 8px"><button class="btn small" id="stepsReset">Start over</button></div>
       <div id="steps"></div>
     </section>
 
@@ -722,6 +723,17 @@ $("steps").addEventListener("click", (e) => {
   if (b.dataset.next) openStep(STEPS[STEPS.findIndex((x) => x.id === b.dataset.next) + 1].id);
 });
 STEPS.forEach((st) => $("st_" + st.id).addEventListener("toggle", (e) => { if (e.target.open) STEPS.forEach((o) => { if (o !== st) $("st_" + o.id).open = false; }); }));
+// Start over: clears every result and decision in Step by step. The requirements stay as they are.
+$("stepsReset").onclick = () => {
+  if (busy) { toast("Wait for the current step to finish"); return; }
+  STEPS.forEach((st) => {
+    delete stepOut[st.id]; delete EXPORTS["step_" + st.id]; $("st_" + st.id).classList.remove("done"); chip($("sc_" + st.id), "waiting", st.run ? "Not run yet" : "Waiting on you");
+    if (st.run) { $("so_" + st.id).innerHTML = ""; const d = $("sd_" + st.id); d.hidden = true; d.open = false; d.querySelectorAll(".xrow").forEach((x) => x.remove()); $("st_" + st.id).querySelector("[data-next]").hidden = true; }
+  });
+  stepProposals = []; $("stepProps").hidden = true; $("stepProps").innerHTML = ""; stepReport = ""; stepApprovedAt = null; $("so_call").innerHTML = ""; $("stepDecision").selectedIndex = 0;
+  $("callHint").textContent = "Run at least one step first. To redo a step, open it and run it again.";
+  openStep("req"); toast("Cleared. Your requirements are still here.");
+};
 $("stepDecision").innerHTML = DECISIONS.map((d) => `<option>${d}</option>`).join("");
 $("stepApprove").onclick = () => { if (!Object.keys(stepOut).length) { toast("Run at least one step first"); return; } guarded(async () => {
   stepApprovedAt = new Date().toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
