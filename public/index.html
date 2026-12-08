@@ -312,7 +312,7 @@ table.runs tr[data-r]:hover,table.runs tr[aria-selected=true]{background:#2A3757
     <!-- STEP BY STEP -->
     <section id="v_steps" role="tabpanel">
       <p class="lead"><strong>You own AI. Don't let AI own you.</strong> See what is possible, from supplier discovery to document analysis to building a stronger supplier network. There are three ways to run the same process, so you can choose the one that fits your skills and what your company allows.</p>
-      <p class="hint" style="font-size:13.5px;margin:-4px 0 12px">Open a step and run it. One step on its own is a prompt. The six steps in order, each building on the last, are a workflow. They cover the sourcing work that comes before a formal solicitation. Each run can take up to 60 seconds.</p>
+      <p class="hint" style="font-size:13.5px;margin:-4px 0 12px">Open a step and run it. One step on its own is a prompt. The six steps in order, each building on the last, are a workflow. They cover the sourcing work that comes before a formal solicitation. Each run can take up to 60 seconds. Here, each step receives the results before it automatically. If you copy the prompts into another AI tool, run them in the same chat, in order, so each step can build on the last.</p>
       <div class="row" style="justify-content:flex-end;margin:-4px 0 8px"><button class="btn small" id="stepsReset">Start over</button></div>
       <div id="steps"></div>
     </section>
@@ -719,7 +719,7 @@ async function runStep(st) {
 $("steps").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.run) guarded(() => runStep(STEPS.find((x) => x.id === b.dataset.run)));
-  if (b.dataset.copy) copy(render(stepPrompt(STEPS.find((x) => x.id === b.dataset.copy)), profile()), "Prompt copied with your requirements filled in");
+  if (b.dataset.copy) copy(render(stepPrompt(STEPS.find((x) => x.id === b.dataset.copy)), profile()), "Prompt copied. In another AI tool, keep the steps in one chat.");
   if (b.dataset.next) openStep(STEPS[STEPS.findIndex((x) => x.id === b.dataset.next) + 1].id);
 });
 STEPS.forEach((st) => $("st_" + st.id).addEventListener("toggle", (e) => { if (e.target.open) STEPS.forEach((o) => { if (o !== st) $("st_" + o.id).open = false; }); }));

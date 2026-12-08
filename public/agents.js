@@ -211,6 +211,9 @@ You are a strategic sourcing researcher. You are helping me, a corporate procure
 
 ${PROFILE_BLOCK}
 
+EARLIER STEPS
+If earlier steps were run in this chat, use their results. If there are none, work from my requirements alone.
+
 WHAT TO DO
 1. Identify any missing inputs first and list your questions.
 2. Write a search plan and three search strings I can reuse, including channels where small businesses are found.
@@ -252,6 +255,9 @@ Small business participation: {{smallbiz}}
 Mandatory qualifications: {{musts}}
 Sample document: {{document}}
 
+EARLIER STEPS
+If earlier steps were run in this chat, use their results. If there are none, work from my requirements alone.
+
 WHAT TO DO
 1. Review my scope and requirements for anything that may limit small businesses out of proportion to the risk, with the clause or source.
 2. Propose alternatives for review, such as geographic lots, equivalent capability evidence, staged qualification or payment-term review.
@@ -272,6 +278,9 @@ Mandatory qualifications: {{musts}}
 
 THE DOCUMENT
 {{document}}
+
+EARLIER STEPS
+If earlier steps were run in this chat, use their results. If there are none, work from my requirements alone.
 
 WHAT TO DO
 1. Review the document from the buyer, supplier and risk points of view.
