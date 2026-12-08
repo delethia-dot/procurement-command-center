@@ -51,7 +51,7 @@ export const PROFILES = {
 export const RULES = `RULES
 - Work only from the buyer's approved requirements, the handoffs you receive and sources you can cite. A proposed change to a requirement stays labeled "Proposed, needs approval". Apply a change only when the buyer's decisions mark it Approved.
 - Missing inputs: when critical information is missing (what is being bought, where it is needed, or the mandatory qualifications), stop that part of the work and ask for it. For anything less critical, continue with a clearly labeled assumption. Never assume a mandatory qualification and never score with weights the buyer has not approved.
-- Give every claim an evidence status: Documented (source and date shown), Supplier-reported, Missing, Conflicting or Explicit fail.
+- Give every claim about a supplier or a market fact an evidence status: Documented (source and date shown), Supplier-reported, Missing, Conflicting or Explicit fail. The buyer's own requirements are instructions, so they need no evidence status.
 - Screening: any explicit fail means Fail. Any missing, unverified or conflicting evidence means Pending. Preliminary pass only when every mandatory qualification has documented evidence. "Not found" means Pending. A preliminary pass is not supplier approval.
 - Keep business size, ownership certification and technical qualification as three separate facts. Never infer size or ownership from a name or location.
 - Report the candidates you find and call them candidates until a person verifies them. No quotas. Never invent a supplier, price, score or certification.
@@ -81,7 +81,7 @@ STEPS
 5. Restate the small business objective and the barrier the buyer named. Leave proposals to change a requirement to the barrier review that follows.
 
 OUTPUT
-Headings: Questions for the buyer, Need, Mandatory qualifications (table: gate, requirement in the buyer's wording, evidence a supplier will need to provide), Evaluation criteria and weights, Small business objective, Needs your decision.`,
+Headings: Questions for the buyer, Need, Mandatory qualifications (table: gate, requirement in the buyer's wording, evidence a supplier will need to provide), Evaluation criteria and weights, Small business objective, Needs your decision. Use only these headings. Screening rules and supplier results belong to later steps.`,
   },
   {
     id: "docs", name: "Dex", role: "Document Analyst", pillar: "Analyze", color: "#6E7787",
