@@ -74,14 +74,14 @@ Evaluation criteria: {{criteria}}
 Small business participation: {{smallbiz}}
 
 STEPS
-1. Check the profile for missing inputs: what is needed, where, when, how much, and any specification the category depends on. List your questions first.
+1. Check the requirements for missing inputs: what is needed, where, when, how much, and any specification the category depends on. List your questions first.
 2. Summarize the need in two sentences.
-3. Number each mandatory qualification as a gate (M1, M2 and so on). Keep the buyer's wording.
+3. Number each mandatory qualification as a gate (M1, M2 and so on). Keep the buyer's wording. For each gate, name the evidence a supplier will need to provide. No supplier has been found at this stage, so leave supplier evidence status out of the brief.
 4. Show the evaluation criteria with weights that total 100. Use the buyer's weights when given. When the buyer only ranked them, propose weights and label them "Proposed, needs buyer approval".
-5. Restate the small business objective and the barrier the buyer named.
+5. Restate the small business objective and the barrier the buyer named. Leave proposals to change a requirement to the barrier review that follows.
 
 OUTPUT
-Headings: Questions for the buyer, Need, Mandatory qualifications, Evaluation criteria and weights, Small business objective, Needs your decision.`,
+Headings: Questions for the buyer, Need, Mandatory qualifications (table: gate, requirement in the buyer's wording, evidence a supplier will need to provide), Evaluation criteria and weights, Small business objective, Needs your decision.`,
   },
   {
     id: "docs", name: "Dex", role: "Document Analyst", pillar: "Analyze", color: "#6E7787",
@@ -206,7 +206,8 @@ Small business participation: {{smallbiz}}`;
 export const PROMPTS = [
   {
     id: "A", title: "Find suppliers", pillar: "Discover", search: true, uses: ["need", "musts", "smallbiz"],
-    text: `You are helping me, a corporate procurement professional, find suppliers.
+    text: `ROLE
+You are a strategic sourcing researcher. You are helping me, a corporate procurement professional, find suppliers.
 
 ${PROFILE_BLOCK}
 
@@ -222,7 +223,8 @@ Headings: Questions for me, Search plan, Candidates found (table), What you coul
   },
   {
     id: "B", title: "Screen and compare suppliers", pillar: "Discover", search: false, uses: ["musts", "criteria"],
-    text: `You are helping me, a corporate procurement professional, screen and compare suppliers.
+    text: `ROLE
+You are a supplier evaluation analyst. You are helping me, a corporate procurement professional, screen and compare suppliers.
 
 MY SOURCING PROFILE
 Mandatory qualifications: {{musts}}
@@ -242,7 +244,8 @@ Headings: Mandatory qualification screen (table), Comparative evaluation, Review
   },
   {
     id: "D", title: "Review barriers to small business participation", pillar: "Include", search: false, uses: ["smallbiz", "musts", "document"],
-    text: `You are helping me, a corporate procurement professional, widen access for qualified small businesses.
+    text: `ROLE
+You are a supplier inclusion analyst. You are helping me, a corporate procurement professional, widen access for qualified small businesses.
 
 MY SOURCING PROFILE
 Small business participation: {{smallbiz}}
@@ -261,7 +264,8 @@ Headings: Possible barriers (table), Alternatives and trade-offs, Discovery chan
   },
   {
     id: "C", title: "Review a sourcing document", pillar: "Analyze", search: false, uses: ["document", "musts"],
-    text: `You are helping me, a corporate procurement professional, review a sourcing document.
+    text: `ROLE
+You are a procurement document analyst. You are helping me, a corporate procurement professional, review a sourcing document.
 
 MY SOURCING PROFILE
 Mandatory qualifications: {{musts}}
@@ -280,7 +284,8 @@ Headings: Findings (table: clause, point of view, issue, question), Conflicts wi
   },
   {
     id: "E", title: "Weekly supplier intelligence", pillar: "Automate", search: true, uses: ["need", "musts", "smallbiz"],
-    text: `You are helping me, a corporate procurement professional, keep watch on my supplier market.
+    text: `ROLE
+You are a supplier market analyst. You are helping me, a corporate procurement professional, keep watch on my supplier market.
 
 ${PROFILE_BLOCK}
 

@@ -288,6 +288,10 @@ table.runs tr[data-r]:hover,table.runs tr[aria-selected=true]{background:#2A3757
 .prop{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:6px;font-size:13.5px;background:#fff}
 .ccx .prop{background:#18223A;border-color:var(--ln)}
 .ccx .edge.ask{border-top:3px solid var(--gold)}.ccx .edge.ask span{color:var(--gold)}.ccx .edge.ask::after{border-left-color:var(--gold)}
+.waitmsg{display:flex;align-items:center;gap:8px;font-size:14px;margin:6px 0;font-weight:600}
+.waitmsg .secs{font-weight:500;color:var(--ink2);font-variant-numeric:tabular-nums}
+.ccx .waitmsg .secs{color:var(--mu)}
+.xrow{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}
 </style>
 </head>
 <body>
@@ -308,7 +312,7 @@ table.runs tr[data-r]:hover,table.runs tr[aria-selected=true]{background:#2A3757
     <!-- STEP BY STEP -->
     <section id="v_steps" role="tabpanel">
       <p class="lead"><strong>You own AI. Don't let AI own you.</strong> See what is possible, from supplier discovery to document analysis to building a stronger supplier network. There are three ways to run the same process, so you can choose the one that fits your skills and what your company allows.</p>
-      <p class="hint" style="font-size:13.5px;margin:-4px 0 12px">Open a step and run it. One step on its own is a prompt. The six steps in order, each building on the last, are a workflow. They cover the sourcing work that comes before a formal solicitation.</p>
+      <p class="hint" style="font-size:13.5px;margin:-4px 0 12px">Open a step and run it. One step on its own is a prompt. The six steps in order, each building on the last, are a workflow. They cover the sourcing work that comes before a formal solicitation. Each run can take up to 60 seconds.</p>
       <div id="steps"></div>
     </section>
 
@@ -638,13 +642,30 @@ async function call(req, onText, onSearch) {
   return text;
 }
 // Runs one request and streams it into an element. Returns the text, or null on failure.
+// Shown the moment a run starts, so nobody is left looking at an empty box.
+function waiting(outEl) {
+  const t0 = Date.now(); outEl.innerHTML = `<p class="waitmsg"><span class="dot"></span>Working on it. This can take up to 60 seconds.<span class="secs">0s</span></p>`;
+  const id = setInterval(() => { const el = outEl.querySelector(".secs"); if (el) el.textContent = Math.round((Date.now() - t0) / 1000) + "s"; else clearInterval(id); }, 1000);
+  return () => clearInterval(id);
+}
+// Export one result: copy it, open it in Word or open it in Excel.
+const EXPORTS = {};
+const exportRow = (key) => `<div class="xrow" data-xkey="${key}"><button class="btn small" data-x="copy">Copy this result</button><button class="btn small" data-x="word">Download for Word</button><button class="btn small" data-x="excel">Download for Excel</button></div>`;
+function setExport(key, title, text, host) { EXPORTS[key] = { title, text }; if (host && !host.querySelector(`[data-xkey="${key}"]`)) host.insertAdjacentHTML("beforeend", exportRow(key)); }
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-x]"); if (!b) return; const x = EXPORTS[b.parentElement.dataset.xkey]; if (!x) return;
+  const file = x.title.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  if (b.dataset.x === "copy") copy(x.text, "Result copied");
+  if (b.dataset.x === "word") { saveBlob(file + ".doc", new Blob([`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(x.title)}</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#1F2A44}h1{font-size:18pt;color:#1F2A44}h2,h3,h4{color:#2F8F8B}table{border-collapse:collapse;width:100%}th{background:#1F2A44;color:#fff;text-align:left}td,th{border:1px solid #9AA3B2;padding:4pt 6pt;vertical-align:top}</style></head><body><h1>${esc(x.title)}</h1>${md(x.text)}<p style="color:#6E7787;font-size:9pt">AI-Powered Procurement Center, Ink &amp; Prosper. Every candidate and fact stays unverified until a person confirms it.</p></body></html>`], { type: "application/msword" })); toast("Saved for Word"); }
+  if (b.dataset.x === "excel") { saveBlob(file + ".xlsx", workbook([{ name: "Result", rows: [[cell(x.title, XF.title)], [], ...linesOrTables(x.text)], widths: undefined }])); toast("Saved for Excel"); }
+});
 async function runInto(req, outEl, chipEl, searchLabel) {
-  let last = 0; outEl.innerHTML = ""; if (chipEl) chip(chipEl, "working");
+  let last = 0; let stop = waiting(outEl); if (chipEl) chip(chipEl, "working");
   try {
-    const text = await call(req, (t) => { const n = performance.now(); if (n - last > 90) { outEl.innerHTML = md(t); last = n; } },
+    const text = await call(req, (t) => { const n = performance.now(); if (t.trim() && n - last > 90) { stop(); outEl.innerHTML = md(t); last = n; } },
       () => chipEl && chip(chipEl, "working", searchLabel || "Searching the web"));
-    outEl.innerHTML = md(text); if (chipEl) chip(chipEl, "done"); return text;
-  } catch (e) { outEl.innerHTML = `<p><strong>${esc(e.message)}</strong></p>`; if (chipEl) chip(chipEl, "error"); return null; }
+    stop(); outEl.innerHTML = md(text); if (chipEl) chip(chipEl, "done"); return text;
+  } catch (e) { stop(); outEl.innerHTML = `<p><strong>${esc(e.message)}</strong></p>`; if (chipEl) chip(chipEl, "error"); return null; }
 }
 async function guarded(fn) { if (!ready()) return; busy = true; try { await fn(); } finally { busy = false; } }
 
@@ -690,7 +711,7 @@ async function runStep(st) {
   const req = st.agent ? { kind: "agent", id: st.agent, handoffs: [] } : { kind: "prompt", id: st.prompt, handoffs: stepHandoffs(i) };
   const t = await runInto(req, $("so_" + st.id), $("sc_" + st.id));
   if (!t) return;
-  stepOut[st.id] = t; $("st_" + st.id).classList.add("done");
+  stepOut[st.id] = t; $("st_" + st.id).classList.add("done"); setExport("step_" + st.id, `Step ${i + 1} ${st.title}`, t, $("sd_" + st.id));
   if (st.id === "incl") { stepProposals = proposalsOf(t); $("stepProps").hidden = !stepProposals.length; $("stepProps").innerHTML = stepProposals.length ? `<div class="lbl" style="margin:0">Your approval</div><p class="hint">Approve, reject or hold each proposed change. The next steps use only what you approve.</p>${propsHtml(stepProposals, [], "sp_dec")}` : ""; } $("st_" + st.id).querySelector("[data-next]").hidden = false;
   stepReport = ""; stepApprovedAt = null; $("so_call").innerHTML = ""; chip($("sc_call"), "waiting", "Waiting on you"); $("callHint").textContent = "Review the results above, then approve. To redo a step, open it and run it again.";
 }
@@ -816,7 +837,8 @@ function renderTimeline() {
 function renderWork() {
   $("work").innerHTML = AGENTS.map((a, i) => { const s = R.status[a.id], o = R.outputs[a.id]; return `<article class="step ${s === "done" ? "done" : ""}" id="ws_${a.id}">
     <div class="head"><div class="num">${i + 1}</div><div><h3>${WORK[a.id]} <span class="by">by ${a.name}, ${a.role}</span></h3></div><span class="chip ${s === "done" ? "done" : s === "error" ? "error" : ""}" id="wc_${a.id}">${stLabel(s)}</span></div>
-    <details class="fold" id="wd_${a.id}" ${o ? "" : "hidden"} ${o && KEEP_OPEN.includes(a.id) ? "open" : ""}><summary>See ${a.name}'s work</summary><div class="out" id="wo_${a.id}" aria-live="polite">${o ? md(o) : ""}</div></details></article>`; }).join("");
+    <details class="fold" id="wd_${a.id}" ${o ? "" : "hidden"} ${o && KEEP_OPEN.includes(a.id) ? "open" : ""}><summary>See ${a.name}'s work</summary><div class="out" id="wo_${a.id}" aria-live="polite">${o ? md(o) : ""}</div>${o ? exportRow("agent_" + a.id) : ""}</details></article>`; }).join("");
+  AGENTS.forEach((a) => { if (R.outputs[a.id]) EXPORTS["agent_" + a.id] = { title: `${WORK[a.id]} by ${a.name}`, text: R.outputs[a.id] }; });
 }
 function renderRuns() {
   $("runsBody").innerHTML = runs.length ? runs.slice().reverse().map((r) => `<tr data-r="${r.id}" tabindex="0" aria-selected="${r === R}"><td class="mono">${r.at}</td><td>${esc(r.profile)}</td><td><span class="rs rs-${STATE[r.state][1]}">${STATE[r.state][0]}</span></td><td>${esc(r.trigger)}</td><td>${resultLine(r)}</td></tr>`).join("")
@@ -882,19 +904,19 @@ async function runAgent(idx, note) {
   AGENTS.slice(0, idx).forEach((p) => { if (!KEEP_OPEN.includes(p.id)) $("wd_" + p.id).open = false; });
   R.status[a.id] = "working"; delete R.outputs[a.id]; renderStatus();
   const sec = $("ws_" + a.id), det = $("wd_" + a.id), out = $("wo_" + a.id), wc = $("wc_" + a.id);
-  sec.classList.remove("done"); sec.classList.add("working"); det.hidden = false; det.open = true; out.innerHTML = ""; chip(wc, "working");
+  sec.classList.remove("done"); sec.classList.add("working"); det.hidden = false; det.open = true; const stop = waiting(out); chip(wc, "working");
   log(`${a.name} started${note ? " with your note" : ""}.`, a.id, "start");
   let last = 0;
   try {
     const text = await call({ kind: "agent", id: a.id, handoffs, note },
-      (t) => { const n = performance.now(); if (n - last > 90) { out.innerHTML = md(t); last = n; } },
+      (t) => { const n = performance.now(); if (t.trim() && n - last > 90) { stop(); out.innerHTML = md(t); last = n; } },
       () => { if (R.status[a.id] !== "searching") { R.status[a.id] = "searching"; chip(wc, "working", "Searching the web"); log(`${a.name} is searching the web.`, a.id, "search"); renderStatus(); } });
-    R.outputs[a.id] = text; out.innerHTML = md(text); R.status[a.id] = "done"; chip(wc, "done", "Handed off"); sec.classList.remove("working"); sec.classList.add("done");
+    stop(); R.outputs[a.id] = text; out.innerHTML = md(text); setExport("agent_" + a.id, `${WORK[a.id]} by ${a.name}`, text, $("wd_" + a.id)); R.status[a.id] = "done"; chip(wc, "done", "Handed off"); sec.classList.remove("working"); sec.classList.add("done");
     const next = AGENTS[idx + 1];
     log(a.id === "opendoor" && next ? `${a.name} finished ${a.handoff} and sent her proposed changes to you.` : next ? `${a.name} handed ${a.handoff} to ${next.name}.` : `${a.name} handed ${a.handoff} to you.`, a.id, "handoff");
     renderStatus(); return true;
   } catch (e) {
-    R.status[a.id] = "error"; chip(wc, "error"); sec.classList.remove("working"); out.innerHTML = `<p><strong>${esc(e.message)}</strong></p>`;
+    stop(); R.status[a.id] = "error"; chip(wc, "error"); sec.classList.remove("working"); out.innerHTML = `<p><strong>${esc(e.message)}</strong></p>`;
     R.alerts.push({ at: now(), text: `${a.name} stopped. ${e.message}` });
     log(`${a.name} needs attention: ${e.message}`, a.id, "alert"); renderStatus(); return false;
   }
