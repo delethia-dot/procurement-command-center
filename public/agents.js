@@ -399,7 +399,8 @@ function handoffText(handoffs, note) {
   let m = "";
   if (handoffs && handoffs.length) {
     m += "HANDOFFS FROM EARLIER STEPS\n";
-    for (const h of handoffs.slice(0, 8)) m += `--- From ${clip(h.name, 80)} ---\n${clip(h.text, 7000)}\n`;
+    // Earlier results are passed on whole. A complete document review can run past 10,000 characters.
+    for (const h of handoffs.slice(0, 8)) m += `--- From ${clip(h.name, 80)} ---\n${clip(h.text, 30000)}\n`;
   }
   if (note) m += `\nNOTE FROM THE BUYER (sent back for another pass): ${clip(note, 1000)}\n`;
   return m;
