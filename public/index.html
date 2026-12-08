@@ -319,7 +319,7 @@ table.runs tr[data-r]:hover,table.runs tr[aria-selected=true]{background:#2A3757
 
     <!-- RUNG 2 -->
     <section id="v_sched" role="tabpanel" hidden>
-      <p class="lead"><strong>A scheduled task runs the same work on a timer.</strong> You write it once. It reports back every week and tells you what changed since the last run.</p>
+      <p class="lead"><strong>A scheduled task repeats the part of the process that changes over time.</strong> Your requirements and your decisions happen once. The supplier market keeps moving, so step 4, the supplier search, is the step worth repeating. You write it once. It reports back every week and tells you what changed since the last run.</p>
       <p class="runon">Running on <strong class="runOnName"></strong><button class="btn small editReq">Edit requirements</button></p>
       <p class="hint" style="font-size:13px;margin:-4px 0 12px"><strong>This view is a demonstration of a scheduled task.</strong> Each run here is a real AI run that you start. In daily use, a scheduling tool starts it on the day and time you set. A weekly run is a periodic check, so it reports what it finds at that moment.</p>
       <div class="panel">
@@ -675,7 +675,7 @@ async function guarded(fn) { if (!ready()) return; busy = true; try { await fn()
 // ---------- ways to run the process ----------
 const TABS = [
   { id: "steps", name: "Step by step", small: "You run each prompt, in order. That is a workflow." },
-  { id: "sched", name: "On a schedule", small: "The same work runs on a timer and reports what changed." },
+  { id: "sched", name: "On a schedule", small: "Step 4, the supplier search, repeats on a timer and reports what changed." },
   { id: "agents", name: "Agents", small: "Agents run the steps, hand off and stop for your decision." },
   { id: "studio", name: "How the agents are built", minor: true }, { id: "score", name: "Scorecard example", minor: true },
   { id: "gov", name: "Rules, tests and risks", minor: true }, { id: "kit", name: "Prompt library", minor: true },
