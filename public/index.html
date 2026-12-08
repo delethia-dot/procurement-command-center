@@ -534,7 +534,7 @@ $("steps").innerHTML = STEPS.map((st, i) => `<details class="pstep" id="st_${st.
     <div id="fields" class="reqgrid"></div>` : ""}${st.run ? `
     <div class="row"><button class="btn primary" data-run="${st.id}">${st.run}</button><button class="btn small" data-copy="${st.id}">Copy this prompt</button><button class="btn small" data-next="${st.id}" hidden>Next step</button></div>
     <details class="fold"><summary>See the prompt</summary><div class="code" id="sp_${st.id}" tabindex="0"></div></details>
-    <details class="fold" id="sd_${st.id}" hidden><summary>See the result</summary><div class="out" id="so_${st.id}" aria-live="polite"></div></details>${st.id === "incl" ? `<div id="stepProps" class="props" hidden></div>` : ""}` : `
+    <details class="fold" id="sd_${st.id}" hidden><summary>See the result</summary><div class="out" id="so_${st.id}" aria-live="polite"></div></details>${st.id === "incl" ? `<div id="stepProps" class="props" hidden></div>` : ""}${st.id === "req" ? `<div id="answersBox" hidden><label for="stepAnswers">Your answers to the questions (optional)</label><p class="hint">You can go to the next step without answering. Anything you leave open is carried forward as an open item. Anything you answer here is passed to the steps that follow.</p><textarea id="stepAnswers" style="min-height:70px"></textarea></div>` : ""}` : `
     <label for="stepDecision" style="margin-top:0">Your decision</label><select id="stepDecision" style="max-width:520px"></select>
     <div class="row"><button class="btn gold" id="stepApprove">Record my decision and write the report</button><button class="btn" id="saveWork">Save my results to Excel</button></div>
     <p class="hint" id="callHint">Run at least one step first. To redo a step, open it and run it again.</p>
@@ -706,13 +706,15 @@ const readProps = (list, pre) => list.map((p, k) => ({ text: p, decision: $(pre 
 const decisionsText = (d) => d.length ? d.map((x) => `${x.decision}: ${x.text}`).join("\n") + "\nApply only the changes marked Approved. Rejected and held proposals leave the requirements as written." : "No proposed changes were approved. The requirements stand as written.";
 let stepProposals = [];
 const stepDecisions = () => readProps(stepProposals, "sp_dec");
-const stepHandoffs = (upto) => { const h = STEPS.slice(0, upto).filter((x) => stepOut[x.id]).map((x) => ({ name: `step ${STEPS.indexOf(x) + 1}: ${x.title}`, text: stepOut[x.id] })); if (stepOut.incl && upto > STEPS.findIndex((x) => x.id === "incl")) h.push({ name: "the buyer's decisions on proposed changes", text: decisionsText(stepDecisions()) }); return h; };
+const stepHandoffs = (upto) => { const h = STEPS.slice(0, upto).filter((x) => stepOut[x.id]).map((x) => ({ name: `step ${STEPS.indexOf(x) + 1}: ${x.title}`, text: stepOut[x.id] }));
+  if (stepOut.req && upto > 0 && $("stepAnswers").value.trim()) h.push({ name: "the buyer's answers to the open questions from step 1", text: $("stepAnswers").value.trim() }); if (stepOut.incl && upto > STEPS.findIndex((x) => x.id === "incl")) h.push({ name: "the buyer's decisions on proposed changes", text: decisionsText(stepDecisions()) }); return h; };
 async function runStep(st) {
   const i = STEPS.indexOf(st); $("sd_" + st.id).hidden = false; $("sd_" + st.id).open = true;
   const req = st.agent ? { kind: "agent", id: st.agent, handoffs: [] } : { kind: "prompt", id: st.prompt, handoffs: stepHandoffs(i) };
   const t = await runInto(req, $("so_" + st.id), $("sc_" + st.id));
   if (!t) return;
   stepOut[st.id] = t; $("st_" + st.id).classList.add("done"); setExport("step_" + st.id, `Step ${i + 1} ${st.title}`, t, $("sd_" + st.id));
+  if (st.id === "req") $("answersBox").hidden = false;
   if (st.id === "incl") { stepProposals = proposalsOf(t); $("stepProps").hidden = !stepProposals.length; $("stepProps").innerHTML = stepProposals.length ? `<div class="lbl" style="margin:0">Your approval</div><p class="hint">Approve, reject or hold each proposed change. The next steps use only what you approve.</p>${propsHtml(stepProposals, [], "sp_dec")}` : ""; } $("st_" + st.id).querySelector("[data-next]").hidden = false;
   stepReport = ""; stepApprovedAt = null; $("so_call").innerHTML = ""; chip($("sc_call"), "waiting", "Waiting on you"); $("callHint").textContent = "Review the results above, then approve. To redo a step, open it and run it again.";
 }
@@ -730,7 +732,7 @@ $("stepsReset").onclick = () => {
     delete stepOut[st.id]; delete EXPORTS["step_" + st.id]; $("st_" + st.id).classList.remove("done"); chip($("sc_" + st.id), "waiting", st.run ? "Not run yet" : "Waiting on you");
     if (st.run) { $("so_" + st.id).innerHTML = ""; const d = $("sd_" + st.id); d.hidden = true; d.open = false; d.querySelectorAll(".xrow").forEach((x) => x.remove()); $("st_" + st.id).querySelector("[data-next]").hidden = true; }
   });
-  stepProposals = []; $("stepProps").hidden = true; $("stepProps").innerHTML = ""; stepReport = ""; stepApprovedAt = null; $("so_call").innerHTML = ""; $("stepDecision").selectedIndex = 0;
+  $("answersBox").hidden = true; $("stepAnswers").value = ""; stepProposals = []; $("stepProps").hidden = true; $("stepProps").innerHTML = ""; stepReport = ""; stepApprovedAt = null; $("so_call").innerHTML = ""; $("stepDecision").selectedIndex = 0;
   $("callHint").textContent = "Run at least one step first. To redo a step, open it and run it again.";
   openStep("req"); toast("Cleared. Your requirements are still here.");
 };
