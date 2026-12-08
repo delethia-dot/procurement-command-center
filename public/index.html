@@ -538,7 +538,7 @@ header.top .right{display:flex;align-items:center;gap:10px;font-size:13px;color:
 
 <footer>
   <div class="tagline">AI does the legwork. <span>You make the call.</span></div>
-  <div class="fine">Built by Ink &amp; Prosper. <span id="ver">Version Dec 8, 5:32 PM ET</span>. Every supplier and every fact an agent reports stays unverified until a person confirms it. Use fictional, public or expressly authorized information. Inputs are processed by an external AI service, Claude.</div>
+  <div class="fine">Built by Ink &amp; Prosper. <span id="ver">Version Dec 8, 5:43 PM ET</span>. Every supplier and every fact an agent reports stays unverified until a person confirms it. Use fictional, public or expressly authorized information. Inputs are processed by an external AI service, Claude.</div>
 </footer>
 </div>
 <div id="drawerWrap" hidden><div id="scrim"></div><aside class="drawer ccx" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerName"></aside></div>
@@ -601,7 +601,7 @@ const now = () => new Date().toLocaleTimeString([], { hour: "numeric", minute: "
 // ---------- the six process steps ----------
 const STEPS = [
   { id: "req", title: "Set the requirements", help: "AI checks your requirements for gaps and turns them into a sourcing brief.", run: "Check my requirements", keep: "Sourcing brief", agent: "brief" },
-  { id: "doc", title: "Analyze the document", help: "AI reviews your statement of work or contract from the buyer, supplier and risk points of view before it goes to market.", run: "Review the document", keep: "Document findings", prompt: "C" },
+  { id: "doc", title: "Analyze the document", help: "AI reviews your draft statement of work, RFP or contract terms from the buyer, supplier and risk points of view before they go to market.", run: "Review the document", keep: "Document findings", prompt: "C" },
   { id: "incl", title: "Open the door to small business", help: "AI flags requirements that shut capable small firms out and proposes alternatives for review.", run: "Review for barriers", keep: "Barrier review", prompt: "D" },
   { id: "find", title: "Discover suppliers", help: "AI researches sources, including the small business channels from step 3, and builds a longlist of candidates with a source for each one.", run: "Find suppliers", keep: "Vendors sourced", prompt: "A" },
   { id: "eval", title: "Screen and evaluate suppliers", help: "AI gives each candidate a preliminary screen against your mandatory qualifications, then compares the ones that pass on your criteria.", run: "Screen and compare", keep: "Evaluation", prompt: "B" },
@@ -624,7 +624,7 @@ $("steps").innerHTML = STEPS.map((st, i) => `<details class="pstep" id="st_${st.
 // ---------- profile ----------
 let activeProfile = "hvac";
 $("fields").innerHTML = FIELDS.map((f, i) => f.id !== "document" ? `<div><label for="f_${f.id}">${f.label}</label><p class="hint">${f.hint}</p><textarea id="f_${f.id}"></textarea></div>`
-  : `<div><div class="lbl">${f.label}</div><p class="hint">Upload a contract, statement of work or RFP. PDF, Word or text.</p>
+  : `<div><div class="lbl">${f.label}</div><p class="hint">Upload a draft statement of work or RFP, or your standard or current contract terms. PDF, Word or text.</p>
     <div class="drop" id="drop"><button class="btn primary small" id="docPick" type="button">Upload a document</button><span>or drop the file here</span><input type="file" id="docFile" accept=".pdf,.docx,.txt,.md" hidden></div>
     <p id="docStatus" role="status"></p>
     <details class="fold"><summary>See or edit the document text</summary><label for="f_document" style="margin-top:4px">Document text</label><textarea id="f_document" style="min-height:160px"></textarea></details></div>`).join("");
@@ -1234,14 +1234,14 @@ $("askChips").onclick = (e) => { const b = e.target.closest("button"); if (b) { 
 function kitItems() {
   const p = profile();
   return [
-    { name: "Sourcing Profile (your profile)", note: "Your pre-work answers in one block to paste into any AI tool.", text: FIELDS.map((f) => `${f.label}:\n${p[f.id].trim() || "[your answer]"}`).join("\n\n") },
-    { name: "Sourcing Profile (blank)", note: "The questions to answer for any new sourcing need.", text: FIELDS.map((f) => `${f.label}: [${f.hint}]`).join("\n\n") },
+    { name: "My requirements (filled in)", note: "Your pre-work answers in one block to paste into any AI tool.", text: FIELDS.map((f) => `${f.label}:\n${p[f.id].trim() || "[your answer]"}`).join("\n\n") },
+    { name: "My requirements (blank)", note: "The questions to answer for any new sourcing need.", text: FIELDS.map((f) => `${f.label}: [${f.hint}]`).join("\n\n") },
     ...PROMPTS.map((x) => ({ name: `Prompt: ${x.title} (your profile)`, note: `${x.pillar}. A detailed prompt you can run today.`, text: render(promptText(x), p) })),
     { name: "Workflow: the four prompts in order", note: "Run them one after another in the same chat.", text: WORKFLOW.map((id, i) => `STEP ${i + 1}: ${P(id).title}\n\n${render(promptText(P(id)), p)}`).join("\n\n----------\n\n") },
     { name: "Scheduled task: weekly supplier intelligence", note: "Set it once and it reports every week.", text: `${schedSentence()}\n\n${render(promptText(P("E")), p)}` },
     ...AGENTS.map((a) => ({ name: `Agent instructions: ${a.name}, ${a.role} (your profile)`, note: a.job, text: render(agentInstructions(a), p) })),
     { name: "All five agents in one chat (works in ChatGPT, Copilot, Claude and Gemini)", note: "One set of instructions that runs the five jobs in order and stops for your approval.", text: oneChat(p) },
-    { name: "Excel workbook layout", note: "Ask any AI tool for these tables, then paste each into its own sheet.", text: "After each step, ask: \"Give me that table again as plain rows I can paste into Excel.\"\n\nSheet 1, Summary: your Sourcing Profile and the date\nSheet 2, Vendors sourced: supplier, location, capabilities, business size status, ownership certification, evidence status, source, date\nSheet 3, Evaluation: supplier, each mandatory qualification with its evidence status, screening result, ratings, score\nSheet 4, Barriers: requirement, likely effect, alternative for review, trade-off, owner\nSheet 5, Document findings: clause, point of view, issue, question\nSheet 6, Decision: what you approved, when, and what you sent back" },
+    { name: "Excel workbook layout", note: "Ask any AI tool for these tables, then paste each into its own sheet.", text: "After each step, ask: \"Give me that table again as plain rows I can paste into Excel.\"\n\nSheet 1, Summary: your requirements and the date\nSheet 2, Vendors sourced: supplier, location, capabilities, business size status, ownership certification, evidence status, source, date\nSheet 3, Evaluation: supplier, each mandatory qualification with its evidence status, screening result, ratings, score\nSheet 4, Barriers: requirement, likely effect, alternative for review, trade-off, owner\nSheet 5, Document findings: clause, point of view, issue, question\nSheet 6, Decision: what you approved, when, and what you sent back" },
     { name: "Agent design canvas (blank)", note: "Ten questions to answer before you build any agent.", text: ["Purpose: [the one job this agent does]", "Inputs: [what a person must give it]", "Knowledge and policies: [documents and rules it must follow]", "Tools and access: [what it may search or open]", "Process steps: [the numbered steps, in order]", "Outputs: [the headings and tables it returns]", "Guardrails: [what it must never do]", "Tests: [the cases you will run before trusting it]", "Trigger: [what starts it: a person, a schedule or an event]", "Accountability: [who reviews it and who maintains it]"].join("\n") },
     { name: "Sourcing procedure (template)", note: "The ten-step procedure the agents follow.", text: SOP },
     { name: "Weighted scorecard (template)", note: "The fixed formula behind the Scorecard tab.", text: `Score = the sum of (weight x rating / 5) across criteria. Weights total 100. Ratings run 1 to 5.\nOnly suppliers with a preliminary pass and a rating on every criterion are ranked. Ties stay ties.\n\nCriterion | Weight | Rating (1 to 5) | Points\n${CRITERIA.map((c) => `${c.name} | ${c.weight} | [ ] | [ ]`).join("\n")}` },
@@ -1258,12 +1258,12 @@ function oneChat(p) {
   const steps = AGENTS.map((a, i) => `STAGE ${i + 1}: ${a.role.toUpperCase()}\n${a.instructions.split("STEPS")[1].split("OUTPUT")[0].trim()}\nReturn: ${a.instructions.split("OUTPUT")[1].trim()}`).join("\n\n");
   return render(`You are my sourcing agent. You will do five jobs in order, the way a team of five agents would. Finish one stage, show me the result, then go to the next.
 
-MY SOURCING PROFILE
+MY REQUIREMENTS
 Sourcing need: {{need}}
 Mandatory qualifications: {{musts}}
 Evaluation criteria: {{criteria}}
 Small business participation: {{smallbiz}}
-Sample document: {{document}}
+Draft document: {{document}}
 
 ${steps}
 

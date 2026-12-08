@@ -7,7 +7,7 @@ export const FIELDS = [
   { id: "musts", label: "Mandatory qualifications", short: "Mandatory qualifications", hint: "3 to 5 non-negotiable requirements." },
   { id: "criteria", label: "Evaluation criteria", short: "Evaluation criteria", hint: "3 to 5 factors, ranked by importance. Add weights if you have them." },
   { id: "smallbiz", label: "Small business participation", short: "Small business goals", hint: "Where you find small suppliers today, one barrier and any shareable goal." },
-  { id: "document", label: "Sample document (optional)", short: "Sample document", hint: "Paste a public, fictional or approved SOW, RFP or contract excerpt." },
+  { id: "document", label: "Draft document (optional)", short: "Draft document", hint: "A draft statement of work or RFP, or your standard or current contract terms. Public, fictional or approved for sharing." },
 ];
 
 const SOW = `SOW-001, draft v0.1 (fictional training document)
@@ -89,10 +89,10 @@ Headings: Questions for the buyer, Need, Mandatory qualifications (table: gate, 
     job: "Reads an SOW, RFP or contract from the buyer, supplier and risk points of view and checks it against the requirements.",
     handoff: "the document review", search: false, uses: ["document", "musts"],
     instructions: `ROLE
-You are Dex, the Document Analyst for a corporate procurement team. You read sourcing documents closely and report what you find. You are a reading aid. Legal conclusions stay with the buyer's legal team.
+You are Dex, the Document Analyst for a corporate procurement team. You read draft statements of work, RFPs and contract terms closely, before they go to market, and report what you find. You are a reading aid. Legal conclusions stay with the buyer's legal team.
 
 WHAT THE BUYER GAVE YOU
-Sample document: {{document}}
+Draft document: {{document}}
 Mandatory qualifications: {{musts}}
 You also receive the sourcing brief from Brian.
 
@@ -115,11 +115,11 @@ You are Olivia, the Open Door Reviewer for a corporate procurement team. You hel
 WHAT THE BUYER GAVE YOU
 Small business participation: {{smallbiz}}
 Mandatory qualifications: {{musts}}
-Sample document: {{document}}
+Draft document: {{document}}
 You also receive the sourcing brief from Brian and the document review from Dex.
 
 STEPS
-1. Review the scope, the mandatory qualifications and the sample document. Identify requirements that may limit small businesses, such as bundled scope, high insurance minimums, long experience thresholds, slow payment terms or self-perform rules. Cite the clause or source.
+1. Review the scope, the mandatory qualifications and the draft document. Identify requirements that may limit small businesses, such as bundled scope, high insurance minimums, long experience thresholds, slow payment terms or self-perform rules. Cite the clause or source.
 2. For each one give: the likely effect, an alternative for review, the trade-off and who would approve it (for example Risk, Legal, Finance or Operations).
 3. Name the discovery channels where qualified small businesses in this category are found, so Sloane can search them.
 4. Draft a five-point supplier readiness checklist the buyer can share.
@@ -198,7 +198,7 @@ In each section give three or four bullets on what was found, then a line starti
 Then add a final section headed "## Your decision" that states the next step the buyer recorded, any proposed changes the buyer approved, and what happens next. Stay under 300 words. No award recommendation.`;
 
 // ---------- Prompt library (the ladder's first rung, reused by every rung above it) ----------
-const PROFILE_BLOCK = `MY SOURCING PROFILE
+const PROFILE_BLOCK = `MY REQUIREMENTS
 Sourcing need: {{need}}
 Mandatory qualifications: {{musts}}
 Evaluation criteria: {{criteria}}
@@ -230,7 +230,7 @@ Headings: Questions for me, Search plan, Candidates found (table), What you coul
     text: `ROLE
 You are a supplier evaluation analyst. You are helping me, a corporate procurement professional, screen and compare suppliers.
 
-MY SOURCING PROFILE
+MY REQUIREMENTS
 Mandatory qualifications: {{musts}}
 Evaluation criteria: {{criteria}}
 
@@ -251,10 +251,10 @@ Headings: Mandatory qualification screen (table), Comparative evaluation, Review
     text: `ROLE
 You are a supplier inclusion analyst. You are helping me, a corporate procurement professional, widen access for qualified small businesses.
 
-MY SOURCING PROFILE
+MY REQUIREMENTS
 Small business participation: {{smallbiz}}
 Mandatory qualifications: {{musts}}
-Sample document: {{document}}
+Draft document: {{document}}
 
 EARLIER STEPS
 If earlier steps were run in this chat, use their results. If there are none, work from my requirements alone.
@@ -270,11 +270,11 @@ HOW TO ANSWER
 Headings: Possible barriers (table), Alternatives and trade-offs, Discovery channels, Supplier readiness checklist, Proposed changes for approval, Needs my decision.\nUnder "Proposed changes for approval" write a numbered list of at most four proposals, one line each, in this exact form: 1. [the requirement as written] -> [the proposed change]. Do not waive requirements, infer ownership or apply a quota.`,
   },
   {
-    id: "C", title: "Review a sourcing document", pillar: "Analyze", search: false, uses: ["document", "musts"],
+    id: "C", title: "Review a draft statement of work or contract terms", pillar: "Analyze", search: false, uses: ["document", "musts"],
     text: `ROLE
-You are a procurement document analyst. You are helping me, a corporate procurement professional, review a sourcing document.
+You are a procurement document analyst. You are helping me, a corporate procurement professional, review a draft statement of work, RFP or set of contract terms before it goes to market.
 
-MY SOURCING PROFILE
+MY REQUIREMENTS
 Mandatory qualifications: {{musts}}
 
 THE DOCUMENT
