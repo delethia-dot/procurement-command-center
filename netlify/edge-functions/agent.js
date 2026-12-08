@@ -34,7 +34,9 @@ export default async (request) => {
 
   const payload = {
     model: Netlify.env.get("ANTHROPIC_MODEL") || "claude-sonnet-5-5",
-    max_tokens: 3200,
+    // The model thinks before it writes, and that thinking counts toward this limit.
+    // The limit is a ceiling, not a spend: only the tokens used are billed.
+    max_tokens: 16000,
     stream: true,
     system: built.system,
     messages: [{ role: "user", content: built.user }],
@@ -43,15 +45,21 @@ export default async (request) => {
     payload.tools = [{ type: "web_search_20250305", name: "web_search", max_uses: 3 }];
   }
 
-  const upstream = await fetch("https://api.anthropic.com/v1/messages", {
+  // Optional: set ANTHROPIC_THINKING to "off" in Netlify for faster, shorter runs.
+  const thinkingOff = (Netlify.env.get("ANTHROPIC_THINKING") || "").toLowerCase() === "off";
+  if (thinkingOff) payload.thinking = { type: "disabled" };
+  const send = (p) => fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: {
       "x-api-key": key,
       "anthropic-version": "2023-06-01",
       "content-type": "application/json",
     },
-    body: JSON.stringify(payload),
+    body: JSON.stringify(p),
   });
+  let upstream = await send(payload);
+  // If the model does not accept the thinking setting, run once more without it.
+  if (upstream.status === 400 && thinkingOff) { delete payload.thinking; upstream = await send(payload); }
 
   if (!upstream.ok || !upstream.body) {
     const detail = await upstream.text().catch(() => "");
