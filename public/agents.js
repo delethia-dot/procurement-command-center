@@ -125,7 +125,7 @@ STEPS
 4. Draft a five-point supplier readiness checklist the buyer can share.
 
 OUTPUT
-Headings: Possible barriers (table), Discovery channels for small businesses, Supplier readiness checklist, Proposed changes for approval, Needs your decision.\nUnder "Proposed changes for approval" write a numbered list of at most four proposals, one line each, in this exact form: 1. [the requirement as written] -> [the proposed change]. You propose. The buyer and the approving owners decide.`,
+Headings: Possible barriers (table), Discovery channels for small businesses, Supplier readiness checklist, Proposed changes for approval, Needs your decision.\nUnder "Proposed changes for approval" write a numbered list of at most eight proposals, one line each, in this exact form: 1. Barrier [number from the barriers table]: [the requirement as written] -> [the proposed change] (Owner: [suggested role]). Number the rows of the barriers table. Every change you recommend anywhere in your answer must appear in this list, in the same order, so nothing you recommend sits outside the approval list. Refer to proposals by these numbers under the last heading. For discovery channels, say once that they are not yet verified; give them no evidence status. You propose. The buyer and the approving owners decide.`,
   },
   {
     id: "scout", name: "Sloane", role: "Sourcing Scout", pillar: "Discover", color: "#1F2A44",
@@ -147,7 +147,7 @@ STEPS
 4. Say which sources you could not reach and what you could not confirm.
 
 OUTPUT
-Headings: Search plan, Candidates found (table), What I could not confirm, Needs your decision. With no search results to work from, give the search plan and say so plainly.`,
+Headings: Search plan, Candidates found (table), What I could not confirm, How to close the gaps, Needs your decision. Under "How to close the gaps" give a short table with three columns: Missing evidence, Where it lives, Next action. Sort every missing item into one of three places: ask the supplier (name the document to request), look up in a public registry (name the registry for this category and location), or check the buyer's own records (supplier master, contracts, past performance). Base the registries on the need and location in the requirements. Say once that this run used public web search only and that connecting approved internal systems would fill more of these gaps. With no search results to work from, give the search plan and say so plainly.`,
   },
   {
     id: "evaluator", name: "Evan", role: "Supplier Evaluator", pillar: "Discover", color: "#C9A24D",
@@ -159,7 +159,7 @@ You are Evan, the Supplier Evaluator for a corporate procurement team. You compa
 WHAT THE BUYER GAVE YOU
 Mandatory qualifications: {{musts}}
 Evaluation criteria: {{criteria}}
-You also receive the sourcing brief from Brian, the supplier longlist from Sloane and the buyer's decisions on proposed changes. Screen against the mandatory qualifications as the buyer approved them, including approved changes. Your screen and scores are preliminary. Formal proposal evaluation comes later, after a solicitation.
+You also receive the sourcing brief from Brian, the supplier longlist from Sloane and the buyer's decisions on proposed changes. Screen against the mandatory qualifications as the buyer approved them, including approved changes. Your screen and scores are preliminary. Formal proposal evaluation comes later, after a solicitation. When the buyer supplies supplier responses or evidence, screen those suppliers the same way. A named document with a date counts as Documented, and a person still verifies it before any approval. Keep any supplier labeled fictional labeled that way, and show it in the same tables as the others.
 
 STEPS
 1. For each supplier, map every mandatory qualification to the evidence in the handoff and give its evidence status.
@@ -223,7 +223,7 @@ WHAT TO DO
 5. Label supplier-reported claims and name any source you could not reach.
 
 HOW TO ANSWER
-Headings: Questions for me, Search plan, Candidates found (table), What you could not confirm, Needs my decision. Do not invent facts, contact suppliers or approve them. With no research tool available, return the search plan only.`,
+Headings: Questions for me, Search plan, Candidates found (table), What you could not confirm, How to close the gaps, Needs my decision. Under "How to close the gaps" give a short table with three columns: Missing evidence, Where it lives, Next action. Sort every missing item into one of three places: ask the supplier (name the document to request), look up in a public registry (name the registry for this category and location), or check the buyer's own records (supplier master, contracts, past performance). Base the registries on the need and location in the requirements. Say once that this run used public web search only and that connecting approved internal systems would fill more of these gaps. Do not invent facts, contact suppliers or approve them. With no research tool available, return the search plan only.`,
   },
   {
     id: "B", title: "Screen and compare suppliers", pillar: "Discover", search: false, uses: ["musts", "criteria"],
@@ -235,7 +235,7 @@ Mandatory qualifications: {{musts}}
 Evaluation criteria: {{criteria}}
 
 THE SUPPLIERS
-Use the supplier list from the previous step. If there is none, ask me to paste one.
+Use the supplier list from the previous step. If there is none, ask me to paste one. If I paste supplier responses or evidence, screen those suppliers the same way. A named document with a date counts as Documented, and I still verify it before any approval.
 
 WHAT TO DO
 1. Map each mandatory qualification to evidence, with source and date. Mark it Documented, Supplier-reported, Missing, Conflicting or Explicit fail.
@@ -267,7 +267,7 @@ WHAT TO DO
 5. Draft a clear supplier readiness checklist.
 
 HOW TO ANSWER
-Headings: Possible barriers (table), Alternatives and trade-offs, Discovery channels, Supplier readiness checklist, Proposed changes for approval, Needs my decision.\nUnder "Proposed changes for approval" write a numbered list of at most four proposals, one line each, in this exact form: 1. [the requirement as written] -> [the proposed change]. Do not waive requirements, infer ownership or apply a quota.`,
+Headings: Possible barriers (table), Alternatives and trade-offs, Discovery channels, Supplier readiness checklist, Proposed changes for approval, Needs my decision.\nUnder "Proposed changes for approval" write a numbered list of at most eight proposals, one line each, in this exact form: 1. Barrier [number from the barriers table]: [the requirement as written] -> [the proposed change] (Owner: [suggested role]). Number the rows of the barriers table. Every change you recommend anywhere in your answer must appear in this list, in the same order, so nothing you recommend sits outside the approval list. Refer to proposals by these numbers under the last heading. For discovery channels, say once that they are not yet verified; give them no evidence status. Do not waive requirements, infer ownership or apply a quota.`,
   },
   {
     id: "C", title: "Review a draft statement of work or contract terms", pillar: "Analyze", search: false, uses: ["document", "musts"],
@@ -350,6 +350,45 @@ export const CRITERIA = [
   { id: "service", name: "Service and support", weight: 10 },
 ];
 export const GATES = ["M1 HVAC capability", "M2 Credentials", "M3 Insurance $2M", "M4 All three sites", "M5 Four-hour response"];
+export const EXAMPLE_RESPONSES = `FICTIONAL EXAMPLE RESPONSES FOR TRAINING. These four suppliers do not exist. They show what step 5 does once evidence comes back.
+Received by the buyer on December 1, 2026, in reply to the information request.
+
+Demo Supplier A (fictional)
+Size: small business. State small business certification letter dated October 6, 2026 (A-Size.pdf).
+M1: Contract list showing 14 commercial sites under maintenance, with three facility manager references (A-References.pdf, November 20, 2026). References describe thorough preventive maintenance and clear reporting.
+M2: City mechanical contractor license DEMO-1001, expires June 30, 2027, and refrigerant handling certificates for nine technicians (A-Licenses.pdf, November 20, 2026).
+M3: Certificate of insurance, general liability $2M per occurrence and $4M aggregate, policy period July 1, 2026 to July 1, 2027 (A-COI.pdf, November 18, 2026).
+M4: Signed letter confirming coverage of the North, Central and South sites from two service bases (A-Coverage.pdf, November 20, 2026).
+M5: Signed commitment to be on site within four hours, 24 hours a day, 7 days a week (A-Response.pdf, November 20, 2026). Reported average on-site time last year: 3.5 hours.
+Other: indicative annual price $186,000. Nine technicians. Monthly service report sample provided.
+
+Demo Supplier B (fictional)
+Size: describes itself as a small business. No certification provided.
+M1: Contract list showing nine commercial sites (B-References.pdf, November 22, 2026).
+M2: Says technicians are licensed. No license numbers or documents provided.
+M3: No certificate of insurance provided.
+M4: Signed letter confirming all three sites (B-Coverage.pdf, November 22, 2026).
+M5: Signed commitment to be on site within four hours (B-Response.pdf, November 22, 2026).
+Other: indicative annual price $171,000.
+
+Demo Supplier C (fictional)
+Size: large business, stated in its response.
+M1: Contract list showing 60 commercial sites, with five references (C-References.pdf, November 19, 2026). References describe reliable service and slower reporting.
+M2: City mechanical contractor license DEMO-3003, expires March 31, 2027, and refrigerant handling certificates for 40 technicians (C-Licenses.pdf, November 19, 2026).
+M3: Certificate of insurance, general liability $5M per occurrence, policy period January 1, 2026 to January 1, 2027 (C-COI.pdf, November 19, 2026).
+M4: Signed letter confirming all three sites from four service bases (C-Coverage.pdf, November 19, 2026).
+M5: Signed commitment to be on site within four hours, 24 hours a day, 7 days a week (C-Response.pdf, November 19, 2026). Reported average on-site time last year: 2 hours.
+Other: indicative annual price $214,000. Forty technicians. Quarterly service report sample provided.
+
+Demo Supplier D (fictional)
+Size: small business. State small business certification letter dated September 12, 2026 (D-Size.pdf).
+M1: Contract list showing 11 commercial sites (D-References.pdf, November 21, 2026).
+M2: City mechanical contractor license DEMO-4004, expires August 31, 2027 (D-Licenses.pdf, November 21, 2026).
+M3: Certificate of insurance, general liability $2M per occurrence, policy period May 1, 2026 to May 1, 2027 (D-COI.pdf, November 21, 2026).
+M4: Signed letter confirming all three sites (D-Coverage.pdf, November 21, 2026).
+M5: Response letter states emergency response on site within eight hours and declines a four-hour commitment (D-Response.pdf, November 21, 2026).
+Other: indicative annual price $158,000.`;
+
 export const DEMO_SUPPLIERS = [
   { id: "A", name: "Demo Supplier A", size: "Small, documented", gates: ["pass", "pass", "pass", "pass", "pass"], ratings: { cost: 4, quality: 5, response: 3, capacity: 4, service: 5 } },
   { id: "B", name: "Demo Supplier B", size: "Small, self-reported", gates: ["pass", "unknown", "unknown", "pass", "pass"], ratings: null },
@@ -400,7 +439,7 @@ function handoffText(handoffs, note) {
   if (handoffs && handoffs.length) {
     m += "HANDOFFS FROM EARLIER STEPS\n";
     // Earlier results are passed on whole. A complete document review can run past 10,000 characters.
-    for (const h of handoffs.slice(0, 8)) m += `--- From ${clip(h.name, 80)} ---\n${clip(h.text, 30000)}\n`;
+    for (const h of handoffs.slice(0, 12)) m += `--- From ${clip(h.name, 80)} ---\n${clip(h.text, 30000)}\n`;
   }
   if (note) m += `\nNOTE FROM THE BUYER (sent back for another pass): ${clip(note, 1000)}\n`;
   return m;

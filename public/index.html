@@ -391,7 +391,7 @@ header.top .right{display:flex;align-items:center;gap:10px;font-size:13px;color:
     <!-- STEP BY STEP -->
     <section id="v_steps" role="tabpanel" hidden>
       <div class="stepbar"><div class="dots" id="stepDots" role="group" aria-label="Steps"></div><button class="btn small" id="stepsReset">Start over</button></div>
-      <p class="hint" style="font-size:13.5px;margin:0 0 10px">Run the step, read the result, then go to the next step. Each step receives the results before it. A run can take up to 60 seconds. If you copy a prompt into another AI tool, keep the steps in one chat, in order.</p>
+      <p class="hint" style="font-size:13.5px;margin:0 0 10px">Run the step, read the result, then go to the next step. Each step receives the results before it, plus any answers or notes you add. A run can take up to 60 seconds. If you copy a prompt into another AI tool, keep the steps in one chat, in order.</p>
       <div id="steps"></div>
       <div class="stepnav"><button class="btn" id="stepPrev">&larr; Previous step</button><button class="btn primary" id="stepNext">Next step &rarr;</button></div>
     </section>
@@ -399,7 +399,7 @@ header.top .right{display:flex;align-items:center;gap:10px;font-size:13px;color:
     <!-- RUNG 2 -->
     <section id="v_sched" role="tabpanel" hidden>
       <p class="lead"><strong>A scheduled task repeats the part of the process that changes over time.</strong> Your requirements and your decisions happen once. The supplier market keeps moving, so step 4, the supplier search, is the step worth repeating. You write it once. It reports back every week and tells you what changed since the last run.</p>
-      <p class="runon">Running on <strong class="runOnName"></strong><button class="btn small editReq">Edit requirements</button></p>
+      <p class="runon">Running on <strong class="runOnName"></strong><button class="btn small editReq">Edit requirements</button><button class="btn small editDocs">Add or change documents</button></p>
       <p class="hint" style="font-size:13px;margin:-4px 0 12px"><strong>This view is a demonstration of a scheduled task.</strong> Each run here is a real AI run that you start. In daily use, a scheduling tool starts it on the day and time you set. A weekly run is a periodic check, so it reports what it finds at that moment.</p>
       <div class="panel">
         <div class="row">
@@ -418,7 +418,7 @@ header.top .right{display:flex;align-items:center;gap:10px;font-size:13px;color:
     <!-- RUNG 4 -->
     <section id="v_agents" role="tabpanel" hidden>
       <p class="lead"><strong>Agents run the same six steps for you.</strong> Each agent owns one step, hands its work to the next and stops at the checkpoint for your decision.</p>
-      <p class="runon">Running on <strong class="runOnName"></strong><button class="btn small editReq">Edit requirements</button></p>
+      <p class="runon">Running on <strong class="runOnName"></strong><button class="btn small editReq">Edit requirements</button><button class="btn small editDocs">Add or change documents</button></p>
       <div class="ccx">
         <header class="cc-top">
           <div><div class="eyebrow">Ink &amp; Prosper · Procurement</div><h2 class="cc-h1">Agent Command Center</h2></div>
@@ -538,14 +538,14 @@ header.top .right{display:flex;align-items:center;gap:10px;font-size:13px;color:
 
 <footer>
   <div class="tagline">AI does the legwork. <span>You make the call.</span></div>
-  <div class="fine">Built by Ink &amp; Prosper. <span id="ver">Version Dec 8, 5:48 PM ET</span>. Every supplier and every fact an agent reports stays unverified until a person confirms it. Use fictional, public or expressly authorized information. Inputs are processed by an external AI service, Claude.</div>
+  <div class="fine">Built by Ink &amp; Prosper. Every supplier and every fact an agent reports stays unverified until a person confirms it. Use fictional, public or expressly authorized information. Inputs are processed by an external AI service, Claude.</div>
 </footer>
 </div>
 <div id="drawerWrap" hidden><div id="scrim"></div><aside class="drawer ccx" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerName"></aside></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script type="module">
-import { AGENTS, FIELDS, PROFILES, PROMPTS, WORKFLOW, TESTS, RISKS, RULES, CRITERIA, GATES, DEMO_SUPPLIERS, EXAMPLE_BRIEF,
+import { AGENTS, FIELDS, PROFILES, PROMPTS, WORKFLOW, TESTS, RISKS, RULES, CRITERIA, GATES, DEMO_SUPPLIERS, EXAMPLE_RESPONSES, EXAMPLE_BRIEF,
   LADDER, PROCESS, BARRIERS, FUNNEL, SOP, READINESS, PLAN30, DOC_CHECKLIST,
   parts, render, agentInstructions, promptText, screen, score, weightsValid } from "./agents.js";
 
@@ -603,7 +603,7 @@ const STEPS = [
   { id: "req", title: "Set the requirements", help: "AI checks your requirements for gaps and turns them into a sourcing brief.", run: "Check my requirements", keep: "Sourcing brief", agent: "brief" },
   { id: "doc", title: "Analyze the document", help: "AI reviews your draft statement of work, RFP or contract terms from the buyer, supplier and risk points of view before they go to market.", run: "Review the document", keep: "Document findings", prompt: "C" },
   { id: "incl", title: "Open the door to small business", help: "AI flags requirements that shut capable small firms out and proposes alternatives for review.", run: "Review for barriers", keep: "Barrier review", prompt: "D" },
-  { id: "find", title: "Discover suppliers", help: "AI researches sources, including the small business channels from step 3, and builds a longlist of candidates with a source for each one.", run: "Find suppliers", keep: "Vendors sourced", prompt: "A" },
+  { id: "find", title: "Discover suppliers", help: "AI researches sources, including the small business channels from step 3, and builds a longlist of candidates with a source for each one. This step uses public web search only. Evidence that is not public, such as insurance certificates, comes from the supplier or from your own records.", run: "Find suppliers", keep: "Vendors sourced", prompt: "A" },
   { id: "eval", title: "Screen and evaluate suppliers", help: "AI gives each candidate a preliminary screen against your mandatory qualifications, then compares the ones that pass on your criteria.", run: "Screen and compare", keep: "Evaluation", prompt: "B" },
   { id: "call", title: "You make the call", help: "You choose the next step or run a step again. AI writes the decision report only after you decide." },
 ];
@@ -612,14 +612,18 @@ $("steps").innerHTML = STEPS.map((st, i) => `<details class="pstep" id="st_${st.
   <div class="body">${st.id === "req" ? `
     <div class="lbl" style="margin-top:0">Start from</div><div class="seg row-seg" id="profileSwitch" role="group" aria-label="Choose an example or your own requirements"></div><p class="hint" id="profileNote"></p>
     <div id="fields" class="reqgrid"></div>
-    <p class="hint" style="font-size:13.5px">Your draft statement of work, RFP or contract terms are added in step 2. <button class="btn small" type="button" id="toDocs">Add documents in step 2</button></p>` : ""}${st.id === "doc" ? `<div id="docField"></div>` : ""}${st.run ? `
+    <p class="hint" style="font-size:13.5px">Step 1 checks these four answers for anything missing or unclear. It does not read a document. Your draft statement of work, RFP or contract terms come in at step 2.</p>` : ""}${st.id === "doc" ? `<div id="docField"></div>` : ""}${st.id === "eval" ? `
+    <label for="stepResponses" style="margin-top:0">Supplier responses and evidence (optional)</label>
+    <p class="hint">Step 4 finds candidates from public web pages, so most evidence starts as missing. When suppliers reply, paste what they sent here and run this step again. Suppliers with complete documented evidence are scored against your weights.</p>
+    <textarea id="stepResponses" style="min-height:90px" placeholder="Paste supplier replies, certificate details, license numbers and dates"></textarea>
+    <div class="row" style="margin:6px 0 12px"><button class="btn small" id="loadResponses">Load fictional example responses</button><button class="btn small" id="clearResponses">Clear</button></div>` : ""}${st.run ? `
     <div class="row"><button class="btn primary" data-run="${st.id}">${st.run}</button><button class="btn small" data-copy="${st.id}">Copy this prompt</button><button class="btn small" data-next="${st.id}" hidden>Next step</button></div>
     <details class="fold"><summary>See the prompt</summary><div class="code" id="sp_${st.id}" tabindex="0"></div></details>
-    <details class="fold" id="sd_${st.id}" hidden><summary>See the result</summary><div class="out" id="so_${st.id}" aria-live="polite"></div></details>${st.id === "incl" ? `<div id="stepProps" class="props" hidden></div>` : ""}${st.id === "req" ? `<div id="answersBox" hidden><label for="stepAnswers">Your answers to the questions (optional)</label><p class="hint">You can go to the next step without answering. Anything you leave open is carried forward as an open item. Anything you answer here is passed to the steps that follow.</p><textarea id="stepAnswers" style="min-height:70px"></textarea></div>` : ""}` : `
+    <details class="fold" id="sd_${st.id}" hidden><summary>See the result</summary><div class="out" id="so_${st.id}" aria-live="polite"></div></details>${st.id === "incl" ? `<div id="stepProps" class="props" hidden></div>` : ""}<div class="ansBox" id="ab_${st.id}" hidden><label for="an_${st.id}">Your answers or notes (optional)</label><p class="hint">You can go to the next step without answering. Anything you leave open is carried forward as an open item. Anything you write here is passed to the steps that follow.</p><textarea id="an_${st.id}" style="min-height:70px"></textarea></div>` : `
     <label for="stepDecision" style="margin-top:0">Your decision</label><select id="stepDecision" style="max-width:520px"></select>
-    <div class="row"><button class="btn gold" id="stepApprove">Record my decision and write the report</button><button class="btn" id="saveWork">Save my results to Excel</button></div>
+    <div class="row"><button class="btn gold" id="stepApprove">Record my decision and write the report</button><button class="btn" id="saveWork">Save all my results to Excel</button></div>
     <p class="hint" id="callHint">Run at least one step first. To redo a step, open it and run it again.</p>
-    <div class="out" id="so_call" aria-live="polite"></div>`}
+    <div class="out" id="so_call" aria-live="polite"></div><div id="callX"></div>`}
   </div></details>`).join("");
 
 // ---------- profile ----------
@@ -630,7 +634,6 @@ $("docField").innerHTML = `<div class="lbl" style="margin-top:0">Your draft docu
     <p id="docStatus" role="status"></p>
     <div class="row"><button class="btn small" id="docClear" type="button" hidden>Remove all documents</button></div>
     <details class="fold"><summary>See or edit the document text</summary><label for="f_document" style="margin-top:4px">Document text</label><textarea id="f_document" style="min-height:160px"></textarea></details>`;
-$("toDocs").onclick = () => openStep("doc");
 // ---------- document upload (read in the browser) ----------
 const DOC_MAX = 60000;
 const loadScript = (src) => new Promise((ok, no) => { const el = document.createElement("script"); el.src = src; el.onload = ok; el.onerror = () => no(new Error("The Word reader did not load. Refresh the page and try again.")); document.head.appendChild(el); });
@@ -808,6 +811,8 @@ $("stepPrev").onclick = () => { const i = STEPS.findIndex((x) => x.id === curSte
 $("stepNext").onclick = () => { const i = STEPS.findIndex((x) => x.id === curStep); if (i < STEPS.length - 1) openStep(STEPS[i + 1].id); };
 function editReq() { show("steps"); openStep("req"); $("f_need").focus(); }
 document.querySelectorAll(".editReq").forEach((b) => { b.onclick = editReq; });
+$("loadResponses").onclick = () => { $("stepResponses").value = EXAMPLE_RESPONSES; }; $("clearResponses").onclick = () => { $("stepResponses").value = ""; };
+document.querySelectorAll(".editDocs").forEach((b) => { b.onclick = () => { show("steps"); openStep("doc"); }; });
 
 // ---------- step by step: each step is a prompt, the steps in order are a workflow ----------
 const P = (id) => PROMPTS.find((p) => p.id === id);
@@ -817,26 +822,26 @@ function renderStepPrompts() { STEPS.forEach((st) => { if (st.run) $("sp_" + st.
 const DECISIONS = ["Proceed to verify the candidates", "Prepare supplier engagement or a request for information", "Revise the requirements", "Expand the research", "Refer to Legal, Risk, Finance or Operations", "Hold"];
 // Proposed changes come from the barrier review. Nothing changes the requirements until the buyer approves it.
 function proposalsOf(text) {
-  const m = String(text || "").split(/proposed changes for approval/i)[1]; if (!m) return [];
-  const out = []; for (const l of m.split("\n").slice(1)) { const x = l.trim(); if (!x) { if (out.length) break; continue; } const hit = x.match(/^(?:[-*]\s*)?\(?\d+[.)]\s+(.*)$/); if (hit) out.push(hit[1].replace(/\*\*/g, "").trim()); else if (out.length) break; }
-  return out.slice(0, 4);
+  const all = String(text || "").split("\n"); const at = all.findIndex((l) => /^[#*\s]*proposed changes for approval[*:\s]*$/i.test(l)); if (at < 0) return [];
+  const out = []; for (const l of all.slice(at + 1)) { const x = l.trim(); if (!x) { if (out.length) break; continue; } const hit = x.match(/^(?:[-*]\s*)?\(?\d+[.)]\s+(.*)$/); if (hit) out.push(hit[1].replace(/\*\*/g, "").trim()); else if (out.length) break; }
+  return out.slice(0, 8);
 }
-const propsHtml = (list, picked, pre) => list.map((p, k) => `<div class="prop"><span>${esc(p)}</span><select id="${pre}${k}" aria-label="Decision on proposal ${k + 1}">${["Hold", "Approved", "Rejected"].map((o) => `<option${(picked[k] || "Hold") === o ? " selected" : ""}>${o}</option>`).join("")}</select></div>`).join("");
+const propsHtml = (list, picked, pre) => list.map((p, k) => `<div class="prop"><span><b>${k + 1}.</b> ${esc(p)}</span><select id="${pre}${k}" aria-label="Decision on proposal ${k + 1}">${["Hold", "Approved", "Rejected"].map((o) => `<option${(picked[k] || "Hold") === o ? " selected" : ""}>${o}</option>`).join("")}</select></div>`).join("");
 const readProps = (list, pre) => list.map((p, k) => ({ text: p, decision: $(pre + k) ? $(pre + k).value : "Hold" }));
-const decisionsText = (d) => d.length ? d.map((x) => `${x.decision}: ${x.text}`).join("\n") + "\nApply only the changes marked Approved. Rejected and held proposals leave the requirements as written." : "No proposed changes were approved. The requirements stand as written.";
+const decisionsText = (d) => d.length ? `The buyer decided on ${d.length} proposed change${d.length === 1 ? "" : "s"}:\n` + d.map((x) => `${x.decision}: ${x.text}`).join("\n") + "\nApply only the changes marked Approved. Rejected and held proposals leave the requirements as written." : "No proposed changes were approved. The requirements stand as written.";
 let stepProposals = [];
 const stepDecisions = () => readProps(stepProposals, "sp_dec");
 const stepHandoffs = (upto) => { const h = STEPS.slice(0, upto).filter((x) => stepOut[x.id]).map((x) => ({ name: `step ${STEPS.indexOf(x) + 1}: ${x.title}`, text: stepOut[x.id] }));
-  if (stepOut.req && upto > 0 && $("stepAnswers").value.trim()) h.push({ name: "the buyer's answers to the open questions from step 1", text: $("stepAnswers").value.trim() }); if (stepOut.incl && upto > STEPS.findIndex((x) => x.id === "incl")) h.push({ name: "the buyer's decisions on proposed changes", text: decisionsText(stepDecisions()) }); return h; };
+  STEPS.slice(0, upto).forEach((x, n) => { const a = $("an_" + x.id); if (a && stepOut[x.id] && a.value.trim()) h.push({ name: `the buyer's answers and notes on step ${n + 1}`, text: a.value.trim() }); }); if (upto >= STEPS.findIndex((x) => x.id === "eval") && $("stepResponses").value.trim()) h.push({ name: "supplier responses and evidence received by the buyer", text: $("stepResponses").value.trim() }); if (stepOut.incl && upto > STEPS.findIndex((x) => x.id === "incl")) h.push({ name: "the buyer's decisions on proposed changes", text: decisionsText(stepDecisions()) }); return h; };
 async function runStep(st) {
   const i = STEPS.indexOf(st); $("sd_" + st.id).hidden = false; $("sd_" + st.id).open = true;
   const req = st.agent ? { kind: "agent", id: st.agent, handoffs: [] } : { kind: "prompt", id: st.prompt, handoffs: stepHandoffs(i) };
   const t = await runInto(req, $("so_" + st.id), $("sc_" + st.id));
   if (!t) return;
   stepOut[st.id] = t; $("st_" + st.id).classList.add("done"); renderDots(); setExport("step_" + st.id, `Step ${i + 1} ${st.title}`, t, $("sd_" + st.id));
-  if (st.id === "req") $("answersBox").hidden = false;
+  $("ab_" + st.id).hidden = false;
   if (st.id === "incl") { stepProposals = proposalsOf(t); $("stepProps").hidden = !stepProposals.length; $("stepProps").innerHTML = stepProposals.length ? `<div class="lbl" style="margin:0">Your approval</div><p class="hint">Approve, reject or hold each proposed change. The next steps use only what you approve.</p>${propsHtml(stepProposals, [], "sp_dec")}` : ""; } $("st_" + st.id).querySelector("[data-next]").hidden = false;
-  stepReport = ""; stepApprovedAt = null; $("so_call").innerHTML = ""; chip($("sc_call"), "waiting", "Waiting on you"); $("callHint").textContent = "Review the results above, then approve. To redo a step, open it and run it again.";
+  stepReport = ""; stepApprovedAt = null; $("so_call").innerHTML = ""; $("callX").innerHTML = ""; chip($("sc_call"), "waiting", "Waiting on you"); $("callHint").textContent = "Review the results above, then approve. To redo a step, open it and run it again.";
 }
 $("steps").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
@@ -852,7 +857,7 @@ $("stepsReset").onclick = () => {
     delete stepOut[st.id]; delete EXPORTS["step_" + st.id]; $("st_" + st.id).classList.remove("done"); chip($("sc_" + st.id), "waiting", st.run ? "Not run yet" : "Waiting on you");
     if (st.run) { $("so_" + st.id).innerHTML = ""; const d = $("sd_" + st.id); d.hidden = true; d.open = false; d.querySelectorAll(".xrow").forEach((x) => x.remove()); $("st_" + st.id).querySelector("[data-next]").hidden = true; }
   });
-  $("answersBox").hidden = true; $("stepAnswers").value = ""; stepProposals = []; $("stepProps").hidden = true; $("stepProps").innerHTML = ""; stepReport = ""; stepApprovedAt = null; $("so_call").innerHTML = ""; $("stepDecision").selectedIndex = 0;
+  document.querySelectorAll(".ansBox").forEach((b) => { b.hidden = true; b.querySelector("textarea").value = ""; }); stepProposals = []; $("stepProps").hidden = true; $("stepProps").innerHTML = ""; stepReport = ""; stepApprovedAt = null; $("so_call").innerHTML = ""; $("callX").innerHTML = ""; $("stepDecision").selectedIndex = 0;
   $("callHint").textContent = "Run at least one step first. To redo a step, open it and run it again.";
   openStep("req"); toast("Cleared. Your requirements are still here.");
 };
@@ -860,7 +865,7 @@ $("stepDecision").innerHTML = DECISIONS.map((d) => `<option>${d}</option>`).join
 $("stepApprove").onclick = () => { if (!Object.keys(stepOut).length) { toast("Run at least one step first"); return; } guarded(async () => {
   stepApprovedAt = new Date().toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
   const t = await runInto({ kind: "report", handoffs: [...stepHandoffs(STEPS.length), { name: "the buyer's decision at the checkpoint", text: $("stepDecision").value }] }, $("so_call"), $("sc_call"));
-  stepReport = t || ""; if (t) { chip($("sc_call"), "done", "Decided"); $("st_call").classList.add("done"); renderDots(); $("callHint").textContent = `Decision recorded by you on ${stepApprovedAt}: ${$("stepDecision").value}. Verify each candidate before any outreach.`; } else stepApprovedAt = null;
+  stepReport = t || ""; if (t) { setExport("step_call", "Step 6 Decision report", t, $("callX")); chip($("sc_call"), "done", "Decided"); $("st_call").classList.add("done"); renderDots(); $("callHint").textContent = `Decision recorded by you on ${stepApprovedAt}: ${$("stepDecision").value}. Verify each candidate before any outreach.`; } else stepApprovedAt = null;
 }); };
 
 // ---------- rung 2: scheduled task ----------
@@ -1035,6 +1040,7 @@ async function runAgent(idx, note) {
   const a = AGENTS[idx];
   const handoffs = AGENTS.slice(0, idx).filter((p) => R.outputs[p.id]).map((p) => ({ name: `${p.name}, ${p.role}`, text: R.outputs[p.id] }));
   if (idx > OI && R.decisions) handoffs.push({ name: "the buyer's decisions on proposed changes", text: decisionsText(R.decisions) });
+  if (a.id === "evaluator" && $("stepResponses").value.trim()) handoffs.push({ name: "supplier responses and evidence received by the buyer", text: $("stepResponses").value.trim() });
   AGENTS.slice(0, idx).forEach((p) => { if (!KEEP_OPEN.includes(p.id)) $("wd_" + p.id).open = false; });
   R.status[a.id] = "working"; delete R.outputs[a.id]; renderStatus();
   const sec = $("ws_" + a.id), det = $("wd_" + a.id), out = $("wo_" + a.id), wc = $("wc_" + a.id);
