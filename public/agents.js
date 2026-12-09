@@ -293,7 +293,7 @@ HOW TO ANSWER
 Headings: Findings (table: clause, point of view, issue, question), Conflicts with my requirements, Needs my decision. Give no legal conclusions and leave the document unchanged. Route material issues for human review.`,
   },
   {
-    id: "E", title: "Weekly supplier intelligence", pillar: "Automate", search: true, uses: ["need", "musts", "smallbiz"],
+    id: "E", title: "Weekly supplier search (step 4 on a schedule)", pillar: "Automate", search: true, uses: ["need", "musts", "smallbiz"],
     text: `ROLE
 You are a supplier market analyst. You are helping me, a corporate procurement professional, keep watch on my supplier market.
 
@@ -307,7 +307,7 @@ WHAT TO DO
 5. For each item give the source, date, evidence status, likely impact and recommended follow-up.
 
 HOW TO ANSWER
-Title the answer "Weekly Supplier Intelligence Brief". Headings: New candidates, Changes since the last run, Market and risk signals, Sources I could not reach, Needs my decision. No supplier contact, qualification or award.`,
+Title the answer "Weekly supplier search update". Headings: Candidates this week (table), Changes since the last run, Market and risk signals, Sources I could not reach, Needs my decision. Use the same candidate table as a supplier search: candidate, location or service area, capabilities, business size, ownership certification, evidence status, source and date. Add a first column, Status, showing New, Changed or Unchanged. No supplier contact, qualification or award.`,
   },
 ];
 
@@ -473,7 +473,7 @@ export function buildRequest(body) {
 }
 
 // A finished example of a recurring report, from the fictional facilities case.
-export const EXAMPLE_BRIEF = `## Weekly Supplier Intelligence Brief (example, fictional data)
+export const EXAMPLE_BRIEF = `## Weekly supplier search update (example, fictional data)
 Run 2 of the facilities maintenance profile. Window: one week. Reviewer: Procurement lead.
 
 | Report area | What changed | Review action |

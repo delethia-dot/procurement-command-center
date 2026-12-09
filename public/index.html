@@ -57,7 +57,7 @@ textarea:focus,input:focus,select:focus,button:focus-visible,summary:focus-visib
 .code mark{background:#FBF3DF;border-bottom:2px solid var(--gold);color:var(--navy);padding:0 1px}
 details.fold{margin-top:8px}
 details.fold>summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--dteal);padding:4px 0}
-.out{font-size:14px}
+.out{font-size:14px}.out.clamp{max-height:440px;overflow:auto;border-bottom:1px solid rgba(154,163,178,.35)}
 .out h4{font-size:14.5px;margin:10px 0 4px}
 .out p{margin:4px 0}
 .out ul,.out ol{margin:4px 0;padding-left:20px}
@@ -410,9 +410,20 @@ header.top .right{display:flex;align-items:center;gap:10px;font-size:13px;color:
         <div class="tags" id="schedTags"></div>
         <div class="row" style="margin-top:8px"><button class="btn primary" id="schedRun">Run this week's scan</button><button class="btn" id="schedNext" disabled>Run next week's scan</button><button class="btn" id="schedCopy">Copy this scheduled task</button><span class="chip" id="schedChip" hidden></span></div>
         <details class="fold"><summary>See the prompt it runs</summary><div class="code" id="schedText" tabindex="0"></div></details>
-        <details class="fold"><summary>See a finished example of a second weekly brief</summary><div class="out" id="schedExample"></div></details>
+        <details class="fold"><summary>See a fictional example of a second week, showing what changed</summary><div class="out" id="schedExample"></div></details>
       </div>
       <div id="schedRuns"></div>
+      <div class="panel" style="margin-top:14px">
+        <div class="lbl" style="margin:0 0 6px">Set this up in your own AI tool</div>
+        <p class="hint" style="font-size:13.5px;margin:0 0 8px">This page shows what a scheduled task produces. The real one lives in the AI tool your company approves. Three moves: get the prompt working once, select <strong>Copy this scheduled task</strong> above, then paste it into your tool's scheduler and choose the day and time.</p>
+        <div class="out"><table><thead><tr><th>Tool</th><th>Where to set it</th><th>Good to know</th></tr></thead><tbody>
+          <tr><td><strong>ChatGPT</strong></td><td>Open Scheduled in the sidebar and choose New task. Enter what to do and when. You can also ask for a task inside a chat.</td><td>The number of active tasks depends on your plan.</td></tr>
+          <tr><td><strong>Claude</strong></td><td>Open Scheduled in the sidebar and choose New task. Create it with Claude or set it up manually.</td><td>Paid plans.</td></tr>
+          <tr><td><strong>Gemini</strong></td><td>Type your prompt and say when and how often it should run. Manage it under Scheduled in the sidebar.</td><td>Up to 10 active. Needs a paid or qualifying Workspace plan.</td></tr>
+          <tr><td><strong>Microsoft 365 Copilot</strong></td><td>In Copilot Chat, hover over a prompt you ran and choose Schedule this prompt. Set when and how often, then save.</td><td>Up to 10. Needs a Copilot license.</td></tr>
+        </tbody></table></div>
+        <p class="hint" style="margin:8px 0 0">Menus change often, so check your tool's help page. Your company's administrator may turn scheduling on or off.</p>
+      </div>
     </section>
 
     <!-- RUNG 4 -->
@@ -812,6 +823,7 @@ $("stepPrev").onclick = () => { const i = STEPS.findIndex((x) => x.id === curSte
 $("stepNext").onclick = () => { const i = STEPS.findIndex((x) => x.id === curStep); if (i < STEPS.length - 1) openStep(STEPS[i + 1].id); };
 function editReq() { show("steps"); openStep("req"); $("f_need").focus(); }
 document.querySelectorAll(".editReq").forEach((b) => { b.onclick = editReq; });
+document.addEventListener("click", (e) => { const b = e.target.closest("button[data-clamp]"); if (!b) return; const o = b.previousElementSibling; const open = o.classList.toggle("clamp"); b.textContent = open ? "Show the full result" : "Show less"; });
 $("loadResponses").onclick = () => { $("stepResponses").value = EXAMPLE_RESPONSES; }; $("clearResponses").onclick = () => { $("stepResponses").value = ""; };
 document.querySelectorAll(".editDocs").forEach((b) => { b.onclick = () => { show("steps"); openStep("doc"); }; });
 
@@ -871,7 +883,7 @@ $("stepApprove").onclick = () => { if (!Object.keys(stepOut).length) { toast("Ru
 
 // ---------- rung 2: scheduled task ----------
 const schedRuns = [];
-const schedSentence = () => `Every ${$("schedDay").value} at ${$("schedTime").value} Eastern, run this prompt and send me the brief.`;
+const schedSentence = () => `Every ${$("schedDay").value} at ${$("schedTime").value} Eastern, run this prompt and send me the results.`;
 function renderSched() {
   $("schedLine").textContent = schedSentence();
   $("schedTags").innerHTML = `<span class="pchip">Automate</span>` + usesTags(P("E").uses);
@@ -887,7 +899,7 @@ async function schedRun() {
   $("schedRuns").prepend(box);
   const handoffs = prev ? [{ name: `the previous run (run ${n - 1})`, text: prev }] : [];
   const t = await runInto({ kind: "prompt", id: "E", handoffs }, box.querySelector(".out"), box.querySelector(".chip"));
-  if (t) { schedRuns.push(t); $("schedNext").disabled = false; }
+  if (t) { schedRuns.push(t); $("schedNext").disabled = false; setExport("sched_" + n, `Weekly supplier search run ${n}`, t, box); }
 }
 $("schedRun").onclick = () => guarded(async () => { schedRuns.length = 0; $("schedRuns").innerHTML = ""; await schedRun(); });
 $("schedNext").onclick = () => guarded(schedRun);
@@ -977,7 +989,7 @@ function renderTimeline() {
 function renderWork() {
   $("work").innerHTML = AGENTS.map((a, i) => { const s = R.status[a.id], o = R.outputs[a.id]; return `<article class="step ${s === "done" ? "done" : ""}" id="ws_${a.id}">
     <div class="head"><div class="num">${i + 1}</div><div><h3>${WORK[a.id]} <span class="by">by ${a.name}, ${a.role}</span></h3></div><span class="chip ${s === "done" ? "done" : s === "error" ? "error" : ""}" id="wc_${a.id}">${stLabel(s)}</span></div>
-    <details class="fold" id="wd_${a.id}" ${o ? "" : "hidden"} ${o && KEEP_OPEN.includes(a.id) ? "open" : ""}><summary>See ${a.name}'s work</summary><div class="out" id="wo_${a.id}" aria-live="polite">${o ? md(o) : ""}</div>${o ? exportRow("agent_" + a.id) : ""}</details></article>`; }).join("");
+    <details class="fold" id="wd_${a.id}" ${o ? "" : "hidden"} ${o && KEEP_OPEN.includes(a.id) ? "open" : ""}><summary>See ${a.name}'s work</summary><div class="out clamp" id="wo_${a.id}" aria-live="polite">${o ? md(o) : ""}</div><button class="btn small" data-clamp style="margin-top:6px">Show the full result</button>${o ? exportRow("agent_" + a.id) : ""}</details></article>`; }).join("");
   AGENTS.forEach((a) => { if (R.outputs[a.id]) EXPORTS["agent_" + a.id] = { title: `${WORK[a.id]} by ${a.name}`, text: R.outputs[a.id] }; });
 }
 function renderRuns() {
@@ -1277,7 +1289,7 @@ function kitItems() {
     { name: "My requirements (blank)", note: "The questions to answer for any new sourcing need.", text: FIELDS.map((f) => `${f.label}: [${f.hint}]`).join("\n\n") },
     ...PROMPTS.map((x) => ({ name: `Prompt: ${x.title} (your profile)`, note: `${x.pillar}. A detailed prompt you can run today.`, text: render(promptText(x), p) })),
     { name: "Workflow: the four prompts in order", note: "Run them one after another in the same chat.", text: WORKFLOW.map((id, i) => `STEP ${i + 1}: ${P(id).title}\n\n${render(promptText(P(id)), p)}`).join("\n\n----------\n\n") },
-    { name: "Scheduled task: weekly supplier intelligence", note: "Set it once and it reports every week.", text: `${schedSentence()}\n\n${render(promptText(P("E")), p)}` },
+    { name: "Scheduled task: weekly supplier search", note: "Set it once and it reports every week.", text: `${schedSentence()}\n\n${render(promptText(P("E")), p)}` },
     ...AGENTS.map((a) => ({ name: `Agent instructions: ${a.name}, ${a.role} (your profile)`, note: a.job, text: render(agentInstructions(a), p) })),
     { name: "All five agents in one chat (works in ChatGPT, Copilot, Claude and Gemini)", note: "One set of instructions that runs the five jobs in order and stops for your approval.", text: oneChat(p) },
     { name: "Excel workbook layout", note: "Ask any AI tool for these tables, then paste each into its own sheet.", text: "After each step, ask: \"Give me that table again as plain rows I can paste into Excel.\"\n\nSheet 1, Summary: your requirements and the date\nSheet 2, Vendors sourced: supplier, location, capabilities, business size status, ownership certification, evidence status, source, date\nSheet 3, Evaluation: supplier, each mandatory qualification with its evidence status, screening result, ratings, score\nSheet 4, Barriers: requirement, likely effect, alternative for review, trade-off, owner\nSheet 5, Document findings: clause, point of view, issue, question\nSheet 6, Decision: what you approved, when, and what you sent back" },
