@@ -430,7 +430,7 @@ header.top .right{display:flex;align-items:center;gap:10px;font-size:13px;color:
     <!-- RUNG 4 -->
     <section id="v_agents" role="tabpanel" hidden>
       <p class="lead"><strong>Agents run the same six steps for you.</strong> Each agent owns one step, hands its work to the next and stops at the checkpoint for your decision.</p>
-      <p class="runon">Running on <strong class="runOnName"></strong><button class="btn small editReq">Edit requirements</button><button class="btn small editDocs">Add or change documents</button></p>
+      <p class="runon">Running on <strong class="runOnName"></strong><button class="btn small editReq">Edit requirements</button><button class="btn small editDocs">Add or change documents</button><button class="btn small" id="editRecs">Add supplier records</button></p>
       <div class="ccx">
         <header class="cc-top">
           <div><div class="eyebrow">Ink &amp; Prosper · Procurement</div><h2 class="cc-h1">Agent Command Center</h2></div>
@@ -625,9 +625,10 @@ $("steps").innerHTML = STEPS.map((st, i) => `<details class="pstep" id="st_${st.
     <div class="lbl" style="margin-top:0">Start from</div><div class="seg row-seg" id="profileSwitch" role="group" aria-label="Choose an example or your own requirements"></div><p class="hint" id="profileNote"></p>
     <div id="fields" class="reqgrid"></div>
     <p class="hint" style="font-size:13.5px">Step 1 checks these four answers for anything missing or unclear. It does not read a document. Your draft statement of work, RFP or contract terms come in at step 2.</p>` : ""}${st.id === "doc" ? `<div id="docField"></div>` : ""}${st.id === "eval" ? `
-    <label for="stepResponses" style="margin-top:0">Supplier responses and evidence (optional)</label>
-    <p class="hint">Step 4 finds candidates from public web pages, so most evidence starts as missing. When suppliers reply, paste what they sent here and run this step again. Suppliers with complete documented evidence are scored against your weights.</p>
-    <textarea id="stepResponses" style="min-height:90px" placeholder="Paste supplier replies, certificate details, license numbers and dates"></textarea>
+    <label for="stepResponses" style="margin-top:0">Supplier records and evidence (optional)</label>
+    <p class="hint">Step 4 searches public web pages, so most evidence starts as missing. Add what you already hold, such as an export from your supplier system, certificates or supplier replies, then run this step again. Suppliers with complete documented evidence are scored against your weights.</p>
+    <div class="row" style="margin:0 0 8px"><button class="btn small primary" id="respPick" type="button">Upload a file</button><span class="hint" id="respStatus" style="margin:0">PDF, Word, .csv or text.</span><input type="file" id="respFile" accept=".pdf,.docx,.txt,.md,.csv" multiple hidden></div>
+    <textarea id="stepResponses" style="min-height:90px" placeholder="Upload a file above, or paste supplier records, certificate details, license numbers and dates"></textarea>
     <div class="row" style="margin:6px 0 12px"><button class="btn small" id="loadResponses">Load fictional example responses</button><button class="btn small" id="clearResponses">Clear</button></div>` : ""}${st.run ? `
     <div class="row"><button class="btn primary" data-run="${st.id}">${st.run}</button><button class="btn small" data-copy="${st.id}">Copy this prompt</button><button class="btn small" data-next="${st.id}" hidden>Next step</button></div>
     <details class="fold"><summary>See the prompt</summary><div class="code" id="sp_${st.id}" tabindex="0"></div></details>
@@ -642,7 +643,7 @@ $("steps").innerHTML = STEPS.map((st, i) => `<details class="pstep" id="st_${st.
 let activeProfile = "hvac";
 $("fields").innerHTML = FIELDS.filter((f) => f.id !== "document").map((f) => `<div><label for="f_${f.id}">${f.label}</label><p class="hint">${f.hint}</p><textarea id="f_${f.id}"></textarea></div>`).join("");
 $("docField").innerHTML = `<div class="lbl" style="margin-top:0">Your draft documents (optional)</div><p class="hint">Upload one or more files: a draft statement of work or RFP, or your standard or current contract terms. PDF, Word or text.</p>
-    <div class="drop" id="drop"><button class="btn primary small" id="docPick" type="button">Upload documents</button><span>or drop files here. You can add more than one.</span><input type="file" id="docFile" accept=".pdf,.docx,.txt,.md" multiple hidden></div>
+    <div class="drop" id="drop"><button class="btn primary small" id="docPick" type="button">Upload documents</button><span>or drop files here. You can add more than one.</span><input type="file" id="docFile" accept=".pdf,.docx,.txt,.md,.csv" multiple hidden></div>
     <p id="docStatus" role="status"></p>
     <div class="row"><button class="btn small" id="docClear" type="button" hidden>Remove all documents</button></div>
     <details class="fold"><summary>See or edit the document text</summary><label for="f_document" style="margin-top:4px">Document text</label><textarea id="f_document" style="min-height:160px"></textarea></details>`;
@@ -674,9 +675,9 @@ async function readFile(file) {
   let text = "", extra = "";
   if (ext === "pdf") { const r = await readPdf(await file.arrayBuffer()); text = r.text; extra = `${r.pages} page${r.pages === 1 ? "" : "s"}`; }
   else if (ext === "docx") { if (!window.mammoth) await loadScript("./vendor/mammoth.browser.min.js"); text = (await window.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() })).value; }
-  else if (ext === "txt" || ext === "md") text = await file.text();
+  else if (ext === "txt" || ext === "md" || ext === "csv") text = await file.text();
   else if (ext === "doc") throw new Error(`${file.name}: older .doc files cannot be read here. Save the file as .docx or PDF, then upload it.`);
-  else throw new Error(`${file.name}: upload a PDF, a Word .docx file or a text file.`);
+  else throw new Error(`${file.name}: upload a PDF, a Word .docx file, a .csv export or a text file.`);
   text = text.replace(/\u0000/g, "").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
   if (text.length < 40) throw new Error(ext === "pdf" ? `${file.name} has no selectable text, so it is probably a scan. Upload the Word version or a text-based PDF.` : `No text was found in ${file.name}.`);
   return { name: file.name, text, extra };
@@ -825,6 +826,11 @@ $("stepNext").onclick = () => { const i = STEPS.findIndex((x) => x.id === curSte
 function editReq() { show("steps"); openStep("req"); $("f_need").focus(); }
 document.querySelectorAll(".editReq").forEach((b) => { b.onclick = editReq; });
 document.addEventListener("click", (e) => { const b = e.target.closest("button[data-clamp]"); if (!b) return; const o = b.previousElementSibling; const open = o.classList.toggle("clamp"); b.textContent = open ? "Show the full result" : "Show less"; });
+$("editRecs").onclick = () => { show("steps"); openStep("eval"); };
+$("respPick").onclick = () => $("respFile").click();
+$("respFile").onchange = async (e) => { const st = $("respStatus"); const files = [...e.target.files]; e.target.value = ""; if (!files.length) return; st.textContent = "Reading ..."; const bad = []; let n = 0;
+  for (const f of files) { try { const d = await readFile(f); const box = $("stepResponses"); box.value = (box.value.trim() ? box.value.trim() + "\n\n" : "") + `=== FILE: ${d.name} ===\n${d.text}`; n++; } catch (err) { bad.push(err.message || `${f.name} could not be read.`); } }
+  st.textContent = bad.length ? bad.join(" ") : `${n} file${n === 1 ? "" : "s"} added. Run this step to use ${n === 1 ? "it" : "them"}.`; if (n) toast(n === 1 ? "File added" : `${n} files added`); };
 $("loadResponses").onclick = () => { $("stepResponses").value = EXAMPLE_RESPONSES; }; $("clearResponses").onclick = () => { $("stepResponses").value = ""; };
 document.querySelectorAll(".editDocs").forEach((b) => { b.onclick = () => { show("steps"); openStep("doc"); }; });
 
