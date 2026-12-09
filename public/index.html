@@ -470,7 +470,7 @@ header.top .right{display:flex;align-items:center;gap:10px;font-size:13px;color:
               <p class="hint" id="answerStamp" style="margin:0"></p>
               <div class="tags" id="answerTags"></div>
               <div class="out" id="answerOut" aria-live="polite"></div>
-              <div class="row"><button class="btn primary small" id="dlBook">Save this run to an Excel workbook</button><button class="btn small" id="copyRecord">Copy the decision record</button><button class="btn small" id="dlRecord">Download as text</button></div>
+              <div class="row"><button class="btn primary small" id="dlBook">Download all results for Excel</button><button class="btn primary small" id="dlWordAll">Download all results for Word</button><button class="btn small" id="copyRecord">Copy the decision record</button><button class="btn small" id="dlRecord">Download as text</button></div>
               <p class="hint" style="margin:0">A full system saves every run to a database so the team can search it later. Here the same records go into a workbook you keep: the vendors sourced, the evaluation, the barriers, the document findings, your decision and the run timeline, each on its own sheet.</p>
             </section>
 
@@ -621,7 +621,7 @@ $("steps").innerHTML = STEPS.map((st, i) => `<details class="pstep" id="st_${st.
     <details class="fold"><summary>See the prompt</summary><div class="code" id="sp_${st.id}" tabindex="0"></div></details>
     <details class="fold" id="sd_${st.id}" hidden><summary>See the result</summary><div class="out" id="so_${st.id}" aria-live="polite"></div></details>${st.id === "incl" ? `<div id="stepProps" class="props" hidden></div>` : ""}<div class="ansBox" id="ab_${st.id}" hidden><label for="an_${st.id}">Your answers or notes (optional)</label><p class="hint">You can go to the next step without answering. Anything you leave open is carried forward as an open item. Anything you write here is passed to the steps that follow.</p><textarea id="an_${st.id}" style="min-height:70px"></textarea></div>` : `
     <label for="stepDecision" style="margin-top:0">Your decision</label><select id="stepDecision" style="max-width:520px"></select>
-    <div class="row"><button class="btn gold" id="stepApprove">Record my decision and write the report</button><button class="btn" id="saveWork">Save all my results to Excel</button></div>
+    <div class="row"><button class="btn gold" id="stepApprove">Record my decision and write the report</button><button class="btn" id="saveWork">Download all results for Excel</button><button class="btn" id="saveWord">Download all results for Word</button></div>
     <p class="hint" id="callHint">Run at least one step first. To redo a step, open it and run it again.</p>
     <div class="out" id="so_call" aria-live="polite"></div><div id="callX"></div>`}
   </div></details>`).join("");
@@ -761,9 +761,10 @@ document.addEventListener("click", (e) => {
   const b = e.target.closest("button[data-x]"); if (!b) return; const x = EXPORTS[b.parentElement.dataset.xkey]; if (!x) return;
   const file = x.title.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "");
   if (b.dataset.x === "copy") copy(x.text, "Result copied");
-  if (b.dataset.x === "word") { saveBlob(file + ".doc", new Blob([`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(x.title)}</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#1F2A44}h1{font-size:18pt;color:#1F2A44}h2,h3,h4{color:#2F8F8B}table{border-collapse:collapse;width:100%}th{background:#1F2A44;color:#fff;text-align:left}td,th{border:1px solid #9AA3B2;padding:4pt 6pt;vertical-align:top}</style></head><body><h1>${esc(x.title)}</h1>${md(x.text)}<p style="color:#6E7787;font-size:9pt">AI-Powered Procurement Center, Ink &amp; Prosper. Every candidate and fact stays unverified until a person confirms it.</p></body></html>`], { type: "application/msword" })); toast("Saved for Word"); }
+  if (b.dataset.x === "word") wordDoc(file, x.title, x.text);
   if (b.dataset.x === "excel") { saveBlob(file + ".xlsx", workbook([{ name: "Result", rows: [[cell(x.title, XF.title)], [], ...linesOrTables(x.text)], widths: undefined }])); toast("Saved for Excel"); }
 });
+function wordDoc(file, title, text) { saveBlob(file + ".doc", new Blob([`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#1F2A44}h1{font-size:18pt;color:#1F2A44}h2,h3,h4{color:#2F8F8B}table{border-collapse:collapse;width:100%}th{background:#1F2A44;color:#fff;text-align:left}td,th{border:1px solid #9AA3B2;padding:4pt 6pt;vertical-align:top}</style></head><body><h1>${esc(title)}</h1>${md(text)}<p style="color:#6E7787;font-size:9pt">AI-Powered Procurement Center, Ink &amp; Prosper. Every candidate and fact stays unverified until a person confirms it.</p></body></html>`], { type: "application/msword" })); toast("Saved for Word"); }
 async function runInto(req, outEl, chipEl, searchLabel) {
   let last = 0; let stop = waiting(outEl); if (chipEl) chip(chipEl, "working");
   try {
@@ -1210,32 +1211,46 @@ function linesOrTables(text) {
   return rows;
 }
 const sheetNamer = () => { const used = new Set(); return (name) => { let n = name.replace(/[\[\]:*?\/\\]/g, " ").slice(0, 31).trim(), k = 2; while (used.has(n)) n = name.slice(0, 28) + " " + k++; used.add(n); return n; }; };
-function runWorkbook() {
+function runWorkbook(scope) {
+  const wantA = scope !== "steps", wantS = scope !== "agents";
   const p = profile(); const sheets = []; const nm = sheetNamer();
   const add = (name, rows, widths, tab) => sheets.push({ name: nm(name), rows, widths, tab });
-  add("Summary", [[cell("My sourcing results", XF.title)], [cell("AI does the legwork. You make the call.", XF.sub)], [], H("Field", "Value"), [cell("Saved", XF.label), new Date().toLocaleString()], [cell("Profile", XF.label), PROFILES[activeProfile].name], [cell("Human decision", XF.label), R.approvedAt ? `${R.decision}. Recorded ${R.approvedAt}` : stepApprovedAt ? `${$("stepDecision").value}. Recorded ${stepApprovedAt}` : "Open"],
+  add("Summary", [[cell("My sourcing results", XF.title)], [cell("AI does the legwork. You make the call.", XF.sub)], [], H("Field", "Value"), [cell("Saved", XF.label), new Date().toLocaleString()], [cell("Profile", XF.label), PROFILES[activeProfile].name], [cell("Results from", XF.label), scope === "agents" ? "Agent run" : scope === "steps" ? "Step by Step" : "All"], [cell("Human decision", XF.label), wantA && R.approvedAt ? `${R.decision}. Recorded ${R.approvedAt}` : wantS && stepApprovedAt ? `${$("stepDecision").value}. Recorded ${stepApprovedAt}` : "Open"],
     ...FIELDS.map((f) => [cell(f.label, XF.label), p[f.id].trim()]), [], [cell("Every supplier and fact stays unverified until a person confirms it.", XF.note)]], [30, 110], "1F2A44");
   const full = [H("Source", "Output")];
-  if (AGENTS.some((a) => R.outputs[a.id])) {
-    add("Document findings", sheetRows("docs")); add("Barriers", sheetRows("opendoor"));
+  if (wantA && AGENTS.some((a) => R.outputs[a.id])) {
+    add("Sourcing brief", sheetRows("brief")); add("Document findings", sheetRows("docs")); add("Barriers", sheetRows("opendoor"));
     if (R.decisions && R.decisions.length) add("Approvals", [H("Proposed change", "Your decision"), ...R.decisions.map((x) => [x.text, x.decision])], [100, 18], "C9A24D"); add("Vendors sourced", sheetRows("scout")); add("Evaluation", sheetRows("evaluator"));
     if (R.report) add("Decision report", [H("Decision report"), ...R.report.split("\n").filter((l) => l.trim()).map((l) => /^#+\s/.test(l) ? [cell(l.replace(/^#+\s*/, ""), XF.label)] : [l.replace(/\*\*/g, "")])], [120], "C9A24D");
     add("Run timeline", [H("Elapsed", "Time", "Event"), ...R.events.map((e) => [clock(e.t), e.at, e.text])], [12, 16, 100], "6E7787");
     AGENTS.forEach((a) => { if (R.outputs[a.id]) full.push([cell(`Agent: ${a.name}, ${a.role}`, XF.label), R.outputs[a.id]]); });
   }
-  STEPS.forEach((st, n) => { if (stepOut[st.id]) { add(`Step ${n + 1} ${st.keep}`, linesOrTables(stepOut[st.id])); full.push([cell(`Step ${n + 1}: ${st.title}`, XF.label), stepOut[st.id]]); } });
-  if (stepOut.incl && stepProposals.length) add("My approvals", [H("Proposed change", "Your decision"), ...stepDecisions().map((x) => [x.text, x.decision])], [100, 18], "C9A24D");
-  if (stepReport) add("My decision report", [H("Decision report"), [cell(`Approved by you on ${stepApprovedAt}`, XF.note)], ...stepReport.split("\n").filter((l) => l.trim()).map((l) => /^#+\s/.test(l) ? [cell(l.replace(/^#+\s*/, ""), XF.label)] : [l.replace(/\*\*/g, "")])], [120], "C9A24D");
-  schedRuns.forEach((t, i) => { add(`Weekly scan run ${i + 1}`, linesOrTables(t)); full.push([cell(`Weekly scan, run ${i + 1}`, XF.label), t]); });
+  if (wantS) STEPS.forEach((st, n) => { if (stepOut[st.id]) { add(`Step ${n + 1} ${st.keep}`, linesOrTables(stepOut[st.id])); full.push([cell(`Step ${n + 1}: ${st.title}`, XF.label), stepOut[st.id]]); } });
+  if (wantS && stepOut.incl && stepProposals.length) add("My approvals", [H("Proposed change", "Your decision"), ...stepDecisions().map((x) => [x.text, x.decision])], [100, 18], "C9A24D");
+  if (wantS && stepReport) add("My decision report", [H("Decision report"), [cell(`Approved by you on ${stepApprovedAt}`, XF.note)], ...stepReport.split("\n").filter((l) => l.trim()).map((l) => /^#+\s/.test(l) ? [cell(l.replace(/^#+\s*/, ""), XF.label)] : [l.replace(/\*\*/g, "")])], [120], "C9A24D");
+  if (wantS) schedRuns.forEach((t, i) => { add(`Weekly scan run ${i + 1}`, linesOrTables(t)); full.push([cell(`Weekly scan, run ${i + 1}`, XF.label), t]); });
   if (full.length === 1) return null;
   add("Full outputs", full, [34, 130], "6E7787");
   return workbook(sheets);
 }
-function saveWorkbook() {
-  const wb = runWorkbook(); if (!wb) { toast("Run a step or the agents first"); return; }
-  saveBlob("my-sourcing-work.xlsx", wb); if (R.id) log("You saved your work to an Excel workbook.", null, "you"); toast("Workbook saved");
+function allText(scope) {
+  const p = profile(); let t = "## Requirements\n\n" + FIELDS.filter((f) => f.id !== "document").map((f) => `**${f.label}**\n\n${p[f.id].trim() || "Not provided"}`).join("\n\n") + "\n\n"; let any = false;
+  const sec = (title, body) => { if (body && body.trim()) { any = true; t += `\n# ${title}\n\n${body.trim()}\n\n`; } };
+  if (scope === "agents") {
+    AGENTS.forEach((a) => { sec(`${a.name}, ${a.role}`, R.outputs[a.id]); if (a.id === "opendoor" && R.outputs[a.id] && R.decisions && R.decisions.length) t += `\n## Your decisions on the proposed changes\n\n${R.decisions.map((x, k) => `${k + 1}. ${x.decision}: ${x.text}`).join("\n")}\n\n`; });
+    sec("Decision report", R.report ? `Decision recorded by you on ${R.approvedAt}: ${R.decision}\n\n${R.report}` : "");
+  } else {
+    STEPS.forEach((st, n) => { sec(`Step ${n + 1}: ${st.title}`, stepOut[st.id]); if (st.id === "incl" && stepOut.incl && stepProposals.length) t += `\n## Your decisions on the proposed changes\n\n${stepDecisions().map((x, k) => `${k + 1}. ${x.decision}: ${x.text}`).join("\n")}\n\n`; });
+    sec("Step 6: Decision report", stepReport ? `Decision recorded by you on ${stepApprovedAt}: ${$("stepDecision").value}\n\n${stepReport}` : "");
+  }
+  return any ? t : "";
 }
-$("dlBook").onclick = saveWorkbook; $("saveWork").onclick = saveWorkbook;
+function saveAllWord(scope) { const t = allText(scope); if (!t) { toast(scope === "agents" ? "Run the agents first" : "Run a step first"); return; } wordDoc(scope === "agents" ? "agent-run-results" : "step-by-step-results", scope === "agents" ? "Agent run: all results" : "Step by Step: all results", t); }
+function saveWorkbook(scope) {
+  const wb = runWorkbook(scope); if (!wb) { toast(scope === "agents" ? "Run the agents first" : "Run a step first"); return; }
+  saveBlob(scope === "agents" ? "agent-run-results.xlsx" : "step-by-step-results.xlsx", wb); if (R.id) log("You saved your work to an Excel workbook.", null, "you"); toast("Workbook saved");
+}
+$("dlBook").onclick = () => saveWorkbook("agents"); $("saveWork").onclick = () => saveWorkbook("steps"); $("dlWordAll").onclick = () => saveAllWord("agents"); $("saveWord").onclick = () => saveAllWord("steps");
 
 // ---------- ask the agents ----------
 const history = [];
