@@ -55,7 +55,7 @@ textarea:focus,input:focus,select:focus,button:focus-visible,summary:focus-visib
 .pchip{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dteal);border:1px solid var(--teal);border-radius:4px;padding:1px 6px}
 .code{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:440px;overflow:auto;margin:8px 0 0}
 .code mark{background:#FBF3DF;border-bottom:2px solid var(--gold);color:var(--navy);padding:0 1px}
-details.fold{margin-top:8px}
+details.twist>summary{cursor:pointer;display:flex;align-items:center;gap:10px;list-style:none}details.twist>summary::-webkit-details-marker{display:none}details.twist>summary::before{content:"\25B8";color:var(--dteal);font-size:15px;flex:none;transition:transform .15s}details.twist[open]>summary::before{transform:rotate(90deg)}details.twist>summary>.bar{flex:1;margin:0}details.twist>summary>h3{flex:1;margin:0}details.step.twist{margin-top:8px}details.fold{margin-top:8px}
 details.fold>summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--dteal);padding:4px 0}
 .out{font-size:14px}.out.clamp{max-height:440px;overflow:auto;border-bottom:1px solid rgba(154,163,178,.35)}
 .out h4{font-size:14.5px;margin:10px 0 4px}
@@ -530,12 +530,12 @@ header.top .right{display:flex;align-items:center;gap:10px;font-size:13px;color:
     <!-- GOVERNANCE -->
     <section id="v_gov" role="tabpanel" hidden>
       <p class="lead"><strong>Governance is what makes this safe to use.</strong> This is an example of what a governance structure includes: the rules every agent follows, the tests that check them and the risks they control. Add to it or edit it to fit your company's needs and requirements.</p>
-      <div class="panel"><div class="bar">The rules every agent follows</div><ul id="rulesList" style="margin:0;padding-left:20px;font-size:14px"></ul></div>
-      <div class="panel" style="margin-top:14px"><div class="bar">Test the agents</div>
-        <p class="hint">Six tests run against the live agents and you judge the result. Three check the scoring formula and grade themselves.</p>
+      <details class="panel twist"><summary><span class="bar">The rules every agent follows</span></summary><ul id="rulesList" style="margin:10px 0 0;padding-left:20px;font-size:14px"></ul></details>
+      <details class="panel twist" style="margin-top:14px"><summary><span class="bar">Test the agents</span></summary>
+        <p class="hint" style="margin-top:10px">Open a test to run it. The live tests run against the agents and you judge the result. The formula tests check the scoring and grade themselves.</p>
         <div id="tests"></div>
-      </div>
-      <div class="panel" style="margin-top:14px"><div class="bar">Risk register (instructional example)</div><div class="scroll"><table class="grid" id="riskTable"></table></div></div>
+      </details>
+      <details class="panel twist" style="margin-top:14px"><summary><span class="bar">Risk register (instructional example)</span></summary><div class="scroll" style="margin-top:10px"><table class="grid" id="riskTable"></table></div></details>
     </section>
     <!-- TOOLKIT -->
     <section id="v_kit" role="tabpanel" hidden>
@@ -930,8 +930,8 @@ function renderStudio() {
   $("studioPills").innerHTML = AGENTS.map((a) => `<button class="pill" data-v="${a.id}" aria-pressed="${a.id === studioId}">${a.name}, ${a.role}</button>`).join("");
   const a = AGENTS.find((x) => x.id === studioId);
   $("studioPanel").innerHTML = agentHead(a) + `<div class="row" style="margin-top:6px"><button class="btn small" id="studioCopy">Copy these instructions</button></div>
-    <div class="lbl">Instructions, with your answers in gold</div><div class="code" tabindex="0">${highlighted(agentInstructions(a), profile())}</div>
-    <div class="lbl" style="margin-top:14px">Agent design canvas</div>${canvas(a)}`;
+    <details class="twist" open style="margin-top:12px"><summary><span class="lbl" style="margin:0">Instructions, with your answers in gold</span></summary><div class="code" tabindex="0" style="margin-top:8px">${highlighted(agentInstructions(a), profile())}</div></details>
+    <details class="twist" style="margin-top:12px"><summary><span class="lbl" style="margin:0">Agent design canvas</span></summary><div style="margin-top:8px">${canvas(a)}</div></details>`;
   $("studioCopy").onclick = () => copy(render(agentInstructions(a), profile()), `${a.name}'s instructions copied`);
 }
 $("studioPills").onclick = (e) => { const b = e.target.closest("button"); if (b) { studioId = b.dataset.v; renderStudio(); } };
@@ -1352,12 +1352,12 @@ function renderScore() {
 // ---------- governance ----------
 $("rulesList").innerHTML = RULES.split("\n").filter((l) => l.startsWith("- ")).map((l) => `<li>${esc(l.slice(2))}</li>`).join("");
 $("riskTable").innerHTML = `<tr><th scope="col">ID</th><th scope="col">Risk</th><th scope="col">Control</th><th scope="col">Owner</th></tr>` + RISKS.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
-$("tests").innerHTML = TESTS.map((t) => `<article class="step" id="t_${t.id}">
-  <div class="head"><div><h3>${esc(t.name)}</h3><p class="hint" style="margin:2px 0 0"><strong>Should happen:</strong> ${esc(t.expected)}</p></div>
-  <span class="chip" id="tc_${t.id}">${t.live ? "Live agent test" : "Formula test"}</span></div>
+$("tests").innerHTML = TESTS.map((t) => `<details class="step twist" id="t_${t.id}">
+  <summary><h3>${esc(t.name)}</h3><span class="chip" id="tc_${t.id}">${t.live ? "Live agent test" : "Formula test"}</span></summary>
+  <p class="hint" style="margin:8px 0 0"><strong>Should happen:</strong> ${esc(t.expected)}</p>
   ${t.live ? `<details class="fold"><summary>See what is sent to the agent</summary><div class="code">${esc(t.input)}</div></details>` : ""}
   <div class="row" style="margin-top:8px"><button class="btn small primary" data-test="${t.id}">Run this test</button><span id="tj_${t.id}" class="row" hidden><button class="btn small" data-judge="met" data-id="${t.id}">It did what it should</button><button class="btn small" data-judge="missed" data-id="${t.id}">It did not</button></span></div>
-  <div class="result out" id="to_${t.id}"></div></article>`).join("");
+  <div class="result out" id="to_${t.id}"></div></details>`).join("");
 function formulaTest(id) {
   const base = Object.fromEntries(CRITERIA.map((c) => [c.id, c.weight])); const [A, , C, , , F] = DEMO_SUPPLIERS;
   if (id === "weights") { const w = { ...base, cost: 20 }; const pass = !weightsValid(w) && score(A, w) === null; return [pass, `Weights set to total 95. Ranking ${score(A, w) === null ? "was blocked" : "was not blocked"}.`]; }
